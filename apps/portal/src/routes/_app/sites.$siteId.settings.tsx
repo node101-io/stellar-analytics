@@ -1,3 +1,4 @@
+import { APP_NAME_PLAIN } from '#/config'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo } from 'react'
 import { Icon } from '#/components/icons'
@@ -13,6 +14,7 @@ import { todayUtc } from '#/lib/date-range'
 import { setLastSiteId } from '#/lib/last-site'
 
 export const Route = createFileRoute('/_app/sites/$siteId/settings')({
+  head: () => ({ meta: [{ title: `Settings · ${APP_NAME_PLAIN}` }] }),
   component: SettingsPage,
 })
 
@@ -31,6 +33,7 @@ function SettingsPage() {
   if (site.isPending || sites.isPending || tenant.isPending) {
     return (
       <div
+        role="status"
         aria-busy="true"
         aria-label="Loading settings"
         className="flex flex-col gap-6"

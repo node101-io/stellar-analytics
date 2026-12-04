@@ -77,7 +77,7 @@ export function TeamSection({ members }: { members: Member[] }) {
       description="Owners manage members, erase data and delete sites. Members can view dashboards and events."
     >
       <div className="overflow-hidden rounded-[14px] border border-hairline">
-        <Table label="Team members">
+        <Table label="Team member list">
           <THead>
             <Tr>
               <Th>Member</Th>

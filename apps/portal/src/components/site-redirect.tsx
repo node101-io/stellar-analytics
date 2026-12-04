@@ -16,7 +16,7 @@ export function SiteRedirect({
   const sites = useSites()
   if (sites.isPending) {
     return (
-      <div aria-busy="true" aria-label="Loading">
+      <div role="status" aria-busy="true" aria-label="Loading">
         <Skeleton className="h-24" />
       </div>
     )

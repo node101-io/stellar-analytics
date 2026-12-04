@@ -1,3 +1,4 @@
+import { APP_NAME_PLAIN } from '#/config'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo } from 'react'
 import { BreakdownCard, TechCard } from '#/components/dashboard/breakdown-card'
@@ -24,6 +25,7 @@ import {
 import type { StatsQuery } from '@n101/schemas'
 
 export const Route = createFileRoute('/_app/sites/$siteId/')({
+  head: () => ({ meta: [{ title: `Dashboard · ${APP_NAME_PLAIN}` }] }),
   validateSearch: statsSearchSchema,
   component: DashboardPage,
 })
@@ -44,6 +46,7 @@ function DashboardPage() {
   if (site.isPending) {
     return (
       <div
+        role="status"
         aria-busy="true"
         aria-label="Loading dashboard"
         className="flex flex-col gap-5"
@@ -164,6 +167,7 @@ function Traffic({ query }: { query: StatsQuery }) {
   if (series.isPending) {
     return (
       <div
+        role="status"
         aria-busy="true"
         aria-label="Loading traffic chart"
         className="rounded-lg border border-hairline bg-card p-6"

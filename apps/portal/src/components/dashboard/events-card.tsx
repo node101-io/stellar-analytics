@@ -43,6 +43,7 @@ export function EventsCard({ query }: { query: StatsQuery }) {
       </header>
       {events.isPending ? (
         <div
+          role="status"
           aria-busy="true"
           aria-label="Loading custom events"
           className="flex flex-col gap-3 pb-4"

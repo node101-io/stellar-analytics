@@ -33,6 +33,7 @@ export function toRankedRows(
 function CardSkeleton({ title }: { title: string }) {
   return (
     <Card
+      role="status"
       aria-busy="true"
       aria-label={`Loading ${title}`}
       className="flex flex-col gap-3 p-6"

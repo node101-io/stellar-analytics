@@ -1,3 +1,4 @@
+import { APP_NAME_PLAIN } from '#/config'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { Icon } from '#/components/icons'
@@ -13,6 +14,7 @@ const searchSchema = z.object({
 })
 
 export const Route = createFileRoute('/_app/sites/')({
+  head: () => ({ meta: [{ title: `Sites · ${APP_NAME_PLAIN}` }] }),
   validateSearch: searchSchema,
   component: SitesPage,
 })
@@ -70,6 +72,7 @@ function SitesPage() {
 
       {sites.isPending ? (
         <div
+          role="status"
           aria-busy="true"
           aria-label="Loading sites"
           className="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-6"

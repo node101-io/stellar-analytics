@@ -1,3 +1,4 @@
+import { APP_NAME_PLAIN } from '#/config'
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { AuthCard } from '#/components/auth/auth-card'
@@ -11,6 +12,7 @@ const searchSchema = z.object({
 })
 
 export const Route = createFileRoute('/login')({
+  head: () => ({ meta: [{ title: `Log in · ${APP_NAME_PLAIN}` }] }),
   validateSearch: searchSchema,
   beforeLoad: () => {
     if (getSession()) throw redirect({ to: '/' })

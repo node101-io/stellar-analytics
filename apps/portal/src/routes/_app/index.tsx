@@ -1,3 +1,4 @@
+import { APP_NAME_PLAIN, CONSENT_PILL, REGION_CLAIM } from '#/config'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { getStartedSteps, progressText } from '#/components/home/get-started'
 import { Icon } from '#/components/icons'
@@ -10,12 +11,14 @@ import { Card } from '#/components/ui/card'
 import { ChecklistRow } from '#/components/ui/checklist'
 import { Pill } from '#/components/ui/pill'
 import { ErrorState, Skeleton } from '#/components/ui/states'
-import { CONSENT_PILL, REGION_CLAIM } from '#/config'
 import { useSites } from '#/data/queries'
 import { greeting } from '#/lib/greeting'
 import { cn } from '#/lib/cn'
 
-export const Route = createFileRoute('/_app/')({ component: HomePage })
+export const Route = createFileRoute('/_app/')({
+  head: () => ({ meta: [{ title: `Home · ${APP_NAME_PLAIN}` }] }),
+  component: HomePage,
+})
 
 const NEVER: Array<{ icon: IconName; title: string; body: string }> = [
   { icon: 'eyeOff', title: 'IP addresses', body: 'Never stored.' },

@@ -55,6 +55,7 @@ export function MetricsGrid({
   if (summary.isPending) {
     return (
       <div
+        role="status"
         aria-busy="true"
         aria-label="Loading metrics"
         className="flex flex-col gap-5"

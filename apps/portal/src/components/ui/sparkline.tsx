@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { cn } from '#/lib/cn'
 import { paddedRange, smoothPath } from '#/lib/charts'
 
 interface SparklineProps {
@@ -7,6 +8,7 @@ interface SparklineProps {
   height?: number
   /** Dashed flat line, for sites with no data yet. */
   flat?: boolean
+  className?: string
 }
 
 /** Decorative trend line (the exact numbers are always shown next to it). */
@@ -15,6 +17,7 @@ export function Sparkline({
   width = 112,
   height = 40,
   flat,
+  className,
 }: SparklineProps) {
   const spark = useMemo(() => {
     const [lo, hi] = paddedRange(points)
@@ -29,7 +32,7 @@ export function Sparkline({
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         aria-hidden
-        className="flex-none"
+        className={cn('flex-none', className)}
       >
         <line
           x1="2"
@@ -50,7 +53,7 @@ export function Sparkline({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       aria-hidden
-      className="flex-none overflow-visible"
+      className={cn('flex-none overflow-visible', className)}
     >
       <path d={spark.area} fill="var(--n101-chart-2)" fillOpacity=".1" />
       <path

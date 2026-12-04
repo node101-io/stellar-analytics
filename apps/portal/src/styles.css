@@ -396,3 +396,26 @@
     background: none;
   }
 }
+
+/* Skip link: off-screen until it receives keyboard focus (see AppShell). */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--n101-brown);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+  color: #fff;
+}
+#main:focus {
+  outline: none;
+}

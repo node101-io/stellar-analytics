@@ -45,7 +45,7 @@ export function ErrorState({
         <Icon name="alert" size={20} />
       </span>
       <div className="min-w-0 flex-1">
-        <h3 className="text-base font-semibold">{title}</h3>
+        <p className="text-base font-semibold">{title}</p>
         <p className="mt-0.5 text-sm text-muted-strong">
           {message ??
             'We could not load this data. Your numbers are safe. Try again in a moment.'}

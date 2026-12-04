@@ -34,6 +34,9 @@ export function AppShell({
 
   return (
     <TooltipProvider>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <div className="flex min-h-screen bg-sky text-ink">
         <div className="hidden min-[860px]:block">
           <Sidebar active={active} account={account} onSignOut={onSignOut} />
@@ -73,6 +76,7 @@ export function AppShell({
 
           <main
             id="main"
+            tabIndex={-1}
             className="mx-3 mb-3 flex min-h-[calc(100vh-76px)] flex-1 animate-fade-up flex-col rounded-xl bg-panel px-4 pt-[22px] pb-7 min-[860px]:m-6 min-[860px]:ml-0 min-[860px]:min-h-[calc(100vh-48px)] min-[860px]:px-10 min-[860px]:pt-7 min-[860px]:pb-9"
           >
             <div className="flex-1">{children}</div>

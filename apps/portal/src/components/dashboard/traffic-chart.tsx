@@ -1,5 +1,5 @@
 import type { TimeseriesPoint, TrustFilter } from '@n101/schemas'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Area,
   CartesianGrid,
@@ -64,9 +64,13 @@ function TooltipCard({
  */
 export function TrafficChart({ data, trust }: TrafficChartProps) {
   const showSuspect = trust === 'all'
+  // Fewer x-axis labels on narrow screens so they never overlap.
+  const [width, setWidth] = useState(1000)
+  const maxTicks = width < 520 ? 4 : width < 760 ? 5 : 7
   const ticks = useMemo(
-    () => evenTickIndexes(data.length, 7).map((i) => data[i]?.date ?? ''),
-    [data],
+    () =>
+      evenTickIndexes(data.length, maxTicks).map((i) => data[i]?.date ?? ''),
+    [data, maxTicks],
   )
   const few = data.length <= 2
 
@@ -104,7 +108,11 @@ export function TrafficChart({ data, trust }: TrafficChartProps) {
       </header>
 
       <div className="h-[264px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer
+          width="100%"
+          height="100%"
+          onResize={(w) => setWidth(w)}
+        >
           <ComposedChart
             data={data}
             margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
@@ -196,25 +204,27 @@ export function TrafficChart({ data, trust }: TrafficChartProps) {
         </ResponsiveContainer>
       </div>
 
-      <table className="sr-only-clip">
-        <caption>Page views per day</caption>
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Verified page views</th>
-            {showSuspect ? <th scope="col">Suspect page views</th> : null}
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((p) => (
-            <tr key={p.date}>
-              <th scope="row">{p.date}</th>
-              <td>{p.pageViews}</td>
-              {showSuspect ? <td>{p.suspectPageViews}</td> : null}
+      <div className="sr-only-clip">
+        <table>
+          <caption>Page views per day</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Verified page views</th>
+              {showSuspect ? <th scope="col">Suspect page views</th> : null}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((p) => (
+              <tr key={p.date}>
+                <th scope="row">{p.date}</th>
+                <td>{p.pageViews}</td>
+                {showSuspect ? <td>{p.suspectPageViews}</td> : null}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Card>
   )
 }

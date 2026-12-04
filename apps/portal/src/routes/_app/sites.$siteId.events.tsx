@@ -1,3 +1,4 @@
+import { APP_NAME_PLAIN } from '#/config'
 import type { StatsQuery } from '@n101/schemas'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useMemo, useEffect } from 'react'
@@ -29,6 +30,7 @@ import {
 } from '#/lib/stats-search'
 
 export const Route = createFileRoute('/_app/sites/$siteId/events')({
+  head: () => ({ meta: [{ title: `Custom events · ${APP_NAME_PLAIN}` }] }),
   validateSearch: statsSearchSchema,
   component: EventsPage,
 })
@@ -191,6 +193,7 @@ function EventsContent({
   if (current.isPending) {
     return (
       <div
+        role="status"
         aria-busy="true"
         aria-label="Loading custom events"
         className="flex flex-col gap-5"

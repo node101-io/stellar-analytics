@@ -1,3 +1,4 @@
+import { APP_NAME_PLAIN } from '#/config'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { AddSiteFlow } from '#/components/sites/add-site-flow'
@@ -11,6 +12,7 @@ const searchSchema = z.object({
 })
 
 export const Route = createFileRoute('/_app/sites/new')({
+  head: () => ({ meta: [{ title: `Add site · ${APP_NAME_PLAIN}` }] }),
   validateSearch: searchSchema,
   component: AddSitePage,
 })
