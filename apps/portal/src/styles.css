@@ -3,74 +3,292 @@
 @import '@fontsource/ibm-plex-sans/400.css';
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/400-italic.css';
+@import '@fontsource/ibm-plex-sans/600-italic.css';
 @import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 @import '@fontsource/unbounded/500.css';
 
-/* Placeholder base. The full token set and Tailwind theme land in step 1.2. */
+/*
+ * Design tokens. Source of truth: docs/DESIGN.md and design/canvas/Tokens.dc.html.
+ * Components use the Tailwind names below (bg-sky, text-ink, rounded-lg ...),
+ * never raw hex.
+ */
 :root {
-  --n101-font: 'IBM Plex Sans', system-ui, sans-serif;
-  --n101-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --n101-font-display: '101 Display', 'Unbounded', sans-serif;
+  /* surfaces */
+  --n101-sky: #d7eaf1;
+  --n101-panel: #fafafa;
+  --n101-card: #ffffff;
+  --n101-hairline: #ece5e0;
+  --n101-input-border: #9a8a81;
+
+  /* text and actions */
+  --n101-text: #491b08;
+  --n101-brown: #2b1408;
+  --n101-brown-hover: #43210f;
+  --n101-muted: #7a6c65;
+  --n101-muted-strong: #6b5a52;
+  --n101-focus: #1d6fa0;
+
+  /* data and charts */
+  --n101-data-card: #eaf4f8;
+  --n101-data-border: #bfd9e5;
+  --n101-data-value: #2b1408;
+  --n101-data-accent: #1d6fa0;
+  --n101-data-bar: #d7eaf1;
+  --n101-chart: #ff9404;
+  --n101-chart-2: #2f9fd0;
+  --n101-chart-grid: #efe9e5;
+
+  /* status */
+  --n101-ok-dot: #1f9e82;
+  --n101-ok-bg: #e3f2ee;
+  --n101-ok-text: #0f5c4a;
+  --n101-warn-dot: #ff9404;
+  --n101-warn-bg: #ffebd0;
+  --n101-warn-text: #8a4b00;
+  --n101-danger: #a3320b;
+  --n101-danger-border: #e6b7a3;
+  --n101-danger-hover: #fff3ee;
+  --n101-neutral-bg: #f0ebe7;
+  --n101-neutral-text: #5f5347;
+  --n101-sky-text: #17587d;
+
+  /* component literals the design uses repeatedly */
+  --n101-line: #d9cec7;
+  --n101-line-hover: #b8a9a0;
+  --n101-row-hover: #fbf9f7;
+  --n101-row-line: #f1ece8;
+  --n101-menu-border: #e3dad5;
+  --n101-skeleton-a: #eee8e4;
+  --n101-skeleton-b: #f8f5f2;
+  --n101-hero-from: #c9e3ee;
+  --n101-hero-to: #e6f3f8;
+
+  /* code block */
+  --n101-code-text: #f4e9e2;
+  --n101-code-tag: #ffb86b;
+  --n101-code-attr: #9fd6ee;
+  --n101-code-string: #ffd9a8;
+  --n101-code-comment: #b9a79c;
+
+  /* type */
+  --n101-font:
+    'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --n101-font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --n101-font-display: '101 Display', 'Unbounded', 'Syne', sans-serif;
+
+  /* radius, elevation, motion */
+  --n101-radius-xs: 8px;
+  --n101-radius-sm: 10px;
+  --n101-radius-md: 12px;
+  --n101-radius-lg: 16px;
+  --n101-radius-xl: 24px;
+  --n101-shadow-hover: 0 10px 28px rgba(43, 20, 8, 0.08);
+  --n101-shadow-menu: 0 14px 36px rgba(43, 20, 8, 0.14);
+  --n101-shadow-tooltip: 0 8px 24px rgba(43, 20, 8, 0.25);
+  --n101-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@theme inline {
+  --color-sky: var(--n101-sky);
+  --color-panel: var(--n101-panel);
+  --color-card: var(--n101-card);
+  --color-hairline: var(--n101-hairline);
+  --color-input-border: var(--n101-input-border);
+  --color-ink: var(--n101-text);
+  --color-brown: var(--n101-brown);
+  --color-brown-hover: var(--n101-brown-hover);
+  --color-muted: var(--n101-muted);
+  --color-muted-strong: var(--n101-muted-strong);
+  --color-focus: var(--n101-focus);
+  --color-data-card: var(--n101-data-card);
+  --color-data-border: var(--n101-data-border);
+  --color-data-value: var(--n101-data-value);
+  --color-data-accent: var(--n101-data-accent);
+  --color-data-bar: var(--n101-data-bar);
+  --color-chart: var(--n101-chart);
+  --color-chart-2: var(--n101-chart-2);
+  --color-chart-grid: var(--n101-chart-grid);
+  --color-ok-dot: var(--n101-ok-dot);
+  --color-ok-bg: var(--n101-ok-bg);
+  --color-ok-text: var(--n101-ok-text);
+  --color-warn-dot: var(--n101-warn-dot);
+  --color-warn-bg: var(--n101-warn-bg);
+  --color-warn-text: var(--n101-warn-text);
+  --color-danger: var(--n101-danger);
+  --color-danger-border: var(--n101-danger-border);
+  --color-danger-hover: var(--n101-danger-hover);
+  --color-neutral-bg: var(--n101-neutral-bg);
+  --color-neutral-text: var(--n101-neutral-text);
+  --color-sky-text: var(--n101-sky-text);
+  --color-line: var(--n101-line);
+  --color-line-hover: var(--n101-line-hover);
+  --color-row-hover: var(--n101-row-hover);
+  --color-row-line: var(--n101-row-line);
+  --color-menu-border: var(--n101-menu-border);
+  --color-code-text: var(--n101-code-text);
+  --color-code-tag: var(--n101-code-tag);
+  --color-code-attr: var(--n101-code-attr);
+  --color-code-string: var(--n101-code-string);
+  --color-code-comment: var(--n101-code-comment);
+
+  --font-sans: var(--n101-font);
+  --font-mono: var(--n101-font-mono);
+  --font-display: var(--n101-font-display);
+
+  --radius-xs: var(--n101-radius-xs);
+  --radius-sm: var(--n101-radius-sm);
+  --radius-md: var(--n101-radius-md);
+  --radius-lg: var(--n101-radius-lg);
+  --radius-xl: var(--n101-radius-xl);
+
+  --shadow-hover: var(--n101-shadow-hover);
+  --shadow-menu: var(--n101-shadow-menu);
+  --shadow-tooltip: var(--n101-shadow-tooltip);
+
+  --animate-fade-up: fade-up 0.4s ease both;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-spin-slow: spin 1s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
 }
 
-html,
-body,
-#app {
-  min-height: 100%;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--n101-font);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--n101-text);
+    background: var(--n101-sky);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  figure {
+    margin: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: var(--n101-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--n101-focus);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
 }
 
-body {
-  margin: 0;
-  font-family: var(--n101-font);
-  color: #491b08;
-  background: #d7eaf1;
-  -webkit-font-smoothing: antialiased;
-  line-height: 1.5;
-}
-
-:focus-visible {
-  outline: 2px solid #1d6fa0;
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-.app-ground {
-  min-height: 100vh;
-  padding: 24px;
-}
-
-.app-panel {
-  min-height: calc(100vh - 48px);
-  padding: 28px 40px 36px;
-  background: #fafafa;
-  border-radius: 24px;
-}
-
-.eyebrow {
+/* Type roles from the token sheet */
+@utility eyebrow {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6b5a52;
+  color: var(--n101-muted-strong);
 }
 
-.app-title {
-  margin: 8px 0 0;
+@utility text-h1 {
   font-size: 30px;
   font-weight: 500;
   letter-spacing: -0.75px;
   line-height: 1.15;
 }
 
-.app-lead {
-  margin: 12px 0 0;
-  color: #6b5a52;
+@utility text-h2 {
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.9px;
+  line-height: 1.12;
+}
+
+@utility text-metric {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility emph {
+  font-style: italic;
+  font-weight: 600;
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility font-display-hero {
+  font-family: var(--n101-font-display);
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+
+@utility sr-only-clip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
