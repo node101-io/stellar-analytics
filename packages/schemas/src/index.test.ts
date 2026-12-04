@@ -48,8 +48,12 @@ describe('Site', () => {
       createdAt: '2026-12-01',
       verificationToken: 't',
       firstEventAt: null,
+      storedEvents: 0,
     }
     expect(Site.safeParse({ ...base, key: 'st_7Kq2Xm' }).success).toBe(true)
+    expect(
+      Site.safeParse({ ...base, key: 'st_7Kq2Xm', storedEvents: -1 }).success,
+    ).toBe(false)
     expect(Site.safeParse({ ...base, key: '7Kq2Xm' }).success).toBe(false)
   })
 })

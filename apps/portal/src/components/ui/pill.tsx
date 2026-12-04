@@ -21,6 +21,8 @@ interface PillProps {
   /** Show the leading status dot (ok and warn only). */
   dot?: boolean
   className?: string
+  /** `sm` is the compact pill used inside menus and selects. */
+  size?: 'md' | 'sm'
   /** Native tooltip, for extra context on hover. */
   title?: string
   children: ReactNode
@@ -31,6 +33,7 @@ export function Pill({
   variant = 'neutral',
   dot,
   className,
+  size = 'md',
   title,
   children,
 }: PillProps) {
@@ -39,7 +42,10 @@ export function Pill({
     <span
       title={title}
       className={cn(
-        'inline-flex h-[22px] items-center gap-1.5 rounded-full px-[9px] text-[11px] font-medium tracking-[0.08em] whitespace-nowrap uppercase',
+        'inline-flex items-center gap-1.5 rounded-full font-medium tracking-[0.08em] whitespace-nowrap uppercase',
+        size === 'sm'
+          ? 'h-5 px-2 text-[10px]'
+          : 'h-[22px] px-[9px] text-[11px]',
         variants[variant],
         className,
       )}

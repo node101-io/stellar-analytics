@@ -220,6 +220,24 @@ describe('MockRepository: events', () => {
   })
 })
 
+describe('MockRepository: stored events', () => {
+  it('sites with traffic report how many events are stored; others report none', async () => {
+    const sites = await repo().listSites()
+    const by = Object.fromEntries(sites.map((s) => [s.id, s.storedEvents]))
+    expect(by['s_aquila']).toBeGreaterThan(100_000)
+    expect(by['s_aquila_app']).toBeGreaterThan(0)
+    expect(by['s_aquila_app']).toBeLessThan(by['s_aquila'] ?? 0)
+    expect(by['s_aquila_testnet']).toBe(0)
+  })
+  it('is deterministic and zero when nothing has been received', async () => {
+    expect((await repo().listSites())[0]?.storedEvents).toBe(
+      (await repo().listSites())[0]?.storedEvents,
+    )
+    for (const s of await repo('empty').listSites())
+      expect(s.storedEvents).toBe(0)
+  })
+})
+
 describe('MockRepository: tenant', () => {
   it('returns the tenant and members', async () => {
     const { tenant, members } = await repo().getTenant()

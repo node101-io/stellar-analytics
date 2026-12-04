@@ -322,3 +322,17 @@ export function customEvents(
     .map((r) => ({ ...r, sharePct: total ? (r.count / total) * 100 : 0 }))
     .sort((a, b) => b.count - a.count)
 }
+
+/** Events stored for a site up to `today`: every page view, verified and suspect. */
+export function storedEventCount(
+  siteKey: string,
+  profile: SiteProfile,
+  today: string,
+): number {
+  let total = 0
+  for (const date of eachDay({ from: profile.startDate, to: today })) {
+    const d = dayStats(siteKey, profile, date)
+    total += d.verified.pageViews + d.suspect.pageViews
+  }
+  return total
+}

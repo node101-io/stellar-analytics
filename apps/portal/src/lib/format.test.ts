@@ -3,6 +3,7 @@ import {
   formatCompact,
   formatDate,
   formatDuration,
+  formatEventCount,
   formatLastSeen,
   formatMetric,
   formatNumber,
@@ -58,5 +59,14 @@ describe('formatLastSeen', () => {
   })
   it('formats decimals', () => {
     expect(formatMetric(0.6612, 'decimal')).toBe('0.66')
+  })
+})
+
+describe('formatEventCount', () => {
+  it('shortens counts', () => {
+    expect(formatEventCount(1_234_567)).toBe('1.2M events')
+    expect(formatEventCount(486_200)).toBe('486k events')
+    expect(formatEventCount(42)).toBe('42 events')
+    expect(formatEventCount(1)).toBe('1 event')
   })
 })

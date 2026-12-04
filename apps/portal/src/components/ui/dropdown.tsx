@@ -82,16 +82,20 @@ export const MenuTrigger = Menu.Trigger
 export function MenuContent({
   children,
   align = 'end',
+  width,
 }: {
   children: React.ReactNode
   align?: 'start' | 'end'
+  width?: number
 }) {
   return (
     <Menu.Portal>
       <Menu.Content
         align={align}
         sideOffset={6}
-        className="z-40 min-w-[200px] origin-[var(--radix-dropdown-menu-content-transform-origin)] rounded-[14px] border border-menu-border bg-white p-1.5 shadow-menu data-[state=closed]:animate-menu-out data-[state=open]:animate-menu-in"
+        collisionPadding={12}
+        style={{ width, maxWidth: 'calc(100vw - 24px)' }}
+        className="z-40 min-w-[200px] origin-[var(--radix-dropdown-menu-content-transform-origin)] rounded-[14px] border border-menu-border bg-white p-1.5 shadow-[0_1px_2px_rgba(43,20,8,0.06),0_16px_40px_rgba(43,20,8,0.14)] data-[state=closed]:animate-menu-out data-[state=open]:animate-menu-in"
       >
         {children}
       </Menu.Content>
@@ -99,23 +103,38 @@ export function MenuContent({
   )
 }
 
+export function MenuSeparator() {
+  return <Menu.Separator className="mx-1 my-1.5 h-px bg-row-line" />
+}
+
 export function MenuItem({
   children,
   onSelect,
   danger,
+  icon,
 }: {
   children: React.ReactNode
   onSelect?: () => void
   danger?: boolean
+  icon?: IconName
 }) {
   return (
     <Menu.Item
       onSelect={onSelect}
       className={cn(
-        'flex h-[38px] cursor-pointer items-center gap-3 rounded-[9px] px-3 text-sm outline-none transition-colors duration-100 data-[highlighted]:bg-[#f5f1ee]',
-        danger && 'text-danger',
+        'flex min-h-10 cursor-pointer items-center gap-2.5 rounded-[9px] px-2.5 py-[9px] text-sm outline-none transition-colors duration-100',
+        danger
+          ? 'text-danger data-[highlighted]:bg-danger-hover'
+          : 'text-ink data-[highlighted]:bg-[#f5f1ee] data-[highlighted]:text-brown',
       )}
     >
+      {icon ? (
+        <Icon
+          name={icon}
+          size={16}
+          className={danger ? 'text-danger' : 'text-muted-strong'}
+        />
+      ) : null}
       {children}
     </Menu.Item>
   )

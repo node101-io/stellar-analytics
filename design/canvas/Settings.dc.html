@@ -96,6 +96,44 @@ a{color:#491B08}a:hover{color:#2B1408}
 .sel{position:relative;display:block}
 .sel select{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0 40px 0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px}
 .sel svg{position:absolute;right:14px;top:14px;pointer-events:none;color:#6B5A52}
+.dsel{position:relative}
+.dsel-btn{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.dsel-btn:hover{border-color:#6B5A52}
+.dsel-btn[aria-expanded="true"]{border-color:#2B1408;box-shadow:0 0 0 3px rgba(43,20,8,.08)}
+.dsel-btn .chev{margin-left:auto;color:#6B5A52;transition:transform .15s}
+.dsel-btn[aria-expanded="true"] .chev{transform:rotate(180deg);color:#2B1408}
+.scrim{position:fixed;inset:0;z-index:29}
+.pop{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #E3DAD5;border-radius:14px;box-shadow:0 1px 2px rgba(43,20,8,.06),0 16px 40px rgba(43,20,8,.14);animation:popIn .14s ease both;transform-origin:top}
+.pop.end{left:auto;right:0}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.pop-h{padding:8px 10px 6px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7A6C65}
+.pop-o{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:9px 10px;border:0;border-radius:9px;background:transparent;font-size:14px;text-align:left;text-decoration:none;cursor:pointer;color:#491B08}
+.pop-o:hover,.pop-o:focus-visible{background:#F5F1EE;outline:none;color:#2B1408}
+.pop-o[aria-selected="true"]{background:#F0EBE7}
+.pop-o.top{align-items:flex-start}
+.pop-o .ico{color:#6B5A52;flex:none}
+.pop-o .ck{margin-left:auto;color:#2B1408;flex:none;align-self:center}
+.pop-o .ot{font-weight:500}
+.pop-o .os{font-size:12.5px;color:#6B5A52;margin-top:2px;line-height:1.4}
+.pop-o.danger,.pop-o.danger .ico{color:#A3320B}
+.pop-o.danger:hover{background:#FFF3EE;color:#A3320B}
+.pop-sep{height:1px;background:#F1ECE8;margin:6px 4px}
+.pill-sm{height:20px;padding:0 8px;font-size:10px}
+.iconbtn:disabled{opacity:.35;cursor:not-allowed;background:transparent}
+.pop-o[aria-pressed="true"]{background:#F0EBE7;font-weight:600;color:#2B1408}
+.chip{height:28px;padding:0 11px;border:1px solid #D9CEC7;border-radius:999px;background:#fff;font-size:12.5px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#9A8A81}
+.chip[aria-pressed="true"]{background:#2B1408;color:#fff;border-color:#2B1408}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+.cal-w{height:28px;line-height:28px;text-align:center;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#7A6C65}
+.cal-c{height:38px;display:flex;align-items:center;justify-content:center}
+.cal-d{width:36px;height:36px;padding:0;border:0;border-radius:10px;background:transparent;font-size:13.5px;font-variant-numeric:tabular-nums;color:#491B08;cursor:pointer;transition:background .12s}
+.cal-d:hover{background:#F1ECE8}
+.cal-d.mut{color:#B8A9A0}
+.cal-d.today{box-shadow:inset 0 0 0 1px #9A8A81}
+.cal-d.edge,.cal-d.edge:hover{background:#2B1408;color:#fff;font-weight:600}
+.cal-d:disabled{color:#D9CEC7;cursor:not-allowed;background:transparent}
 .av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
 </style>
 </helmet>
@@ -112,7 +150,15 @@ a{color:#491B08}a:hover{color:#2B1408}
 <section class="card sec" aria-labelledby="s1">
 <div class="l"><h2 id="s1">Site</h2><p class="d">Domain, site key and the script tag for the site you are editing.</p></div>
 <div class="r">
-<div><label class="flabel" for="siteSel">Site</label><div class="sel"><select id="siteSel"><option>aquila.finance</option><option>app.aquila.finance</option><option>testnet.aquila.finance (pending)</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div><span class="flabel" id="siteLbl">Site</span><div class="dsel" onKeyDown="{{ escKey }}">
+<button type="button" class="dsel-btn" aria-haspopup="listbox" aria-expanded="{{ siteOpen }}" aria-labelledby="siteLbl" onClick="{{ toggleSite }}"><span class="dotp" style="background:{{ siteCur.dot }}"></span><span class="mono" style="font-size:14px">{{ siteCur.label }}</span><span class="pill pill-sm {{ siteCur.cls }}">{{ siteCur.status }}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ siteOpen }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ closeAll }}"></div>
+<ul class="pop" role="listbox" aria-labelledby="siteLbl"><li class="pop-h" role="presentation">Your sites</li>
+<sc-for list="{{ siteOpts }}" as="o" hint-placeholder-count="3"><li role="presentation"><button type="button" class="pop-o" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}"><span class="dotp" style="background:{{ o.dot }}"></span><span class="mono" style="font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ o.label }}</span><span class="pill pill-sm {{ o.cls }}">{{ o.status }}</span><svg class="ck" style="visibility:{{ o.vis }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></li></sc-for>
+<li class="pop-sep" role="separator"></li>
+<li role="presentation"><a class="pop-o" href="AddSite.dc.html"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="ot">Add site</span></a></li>
+</ul></sc-if>
+</div></div>
 <div><div class="flabel">Domain</div><div class="row"><span class="mono" style="font-size:15px">aquila.finance</span><span class="pill pill-ok"><span class="dotp" style="background:#1F9E82"></span>Verified</span><button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M20 11a8 8 0 0 0-14.5-3.8L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 3.8L20 15M20 20v-5h-5"/></svg>Re-verify</button></div></div>
 <div><div class="flabel">Site key</div><div class="row"><span class="mono" style="font-size:15px">st_7Kq2Xm</span><button type="button" class="iconbtn" aria-label="Copy site key"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div></div>
 <div>
@@ -128,7 +174,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 <section class="card sec" id="invite" aria-labelledby="s2">
 <div class="l"><h2 id="s2">Team members</h2><p class="d">Owners manage members, erase data and delete sites. Members can view dashboards and events.</p></div>
 <div class="r">
-<div style="border:1px solid #ECE5E0;border-radius:14px;overflow-x:auto">
+<div style="border:1px solid #ECE5E0;border-radius:14px">
 <table class="tbl">
 <thead><tr><th>Member</th><th>Role</th><th>Status</th><th style="width:1px"><span class="sr">Actions</span></th></tr></thead>
 <tbody>
@@ -137,7 +183,15 @@ a{color:#491B08}a:hover{color:#2B1408}
 <td><div style="display:flex;align-items:center;gap:12px"><span class="av" style="background:{{ m.bg }};color:{{ m.fg }}">{{ m.initials }}</span><div style="min-width:0"><div style="font-weight:500">{{ m.name }}</div><div style="font-size:13px;color:#6B5A52">{{ m.email }}</div></div></div></td>
 <td><span class="pill {{ m.roleCls }}">{{ m.role }}</span></td>
 <td><span class="pill {{ m.statusCls }}">{{ m.status }}</span></td>
-<td><button type="button" class="iconbtn" aria-label="Actions for {{ m.name }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="5.5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18.5" cy="12" r="1"/></svg></button></td>
+<td><div class="dsel" style="display:inline-block" onKeyDown="{{ escKey }}"><button type="button" class="iconbtn" aria-haspopup="menu" aria-expanded="{{ m.open }}" aria-label="Actions for {{ m.name }}" onClick="{{ m.toggle }}" style="background:{{ m.btnBg }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="5.5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18.5" cy="12" r="1"/></svg></button>
+<sc-if value="{{ m.open }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ closeAll }}"></div>
+<ul class="pop end" role="menu" style="width:232px">
+<li role="presentation"><button type="button" class="pop-o" role="menuitem" onClick="{{ closeAll }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>{{ m.roleAction }}</button></li>
+<sc-if value="{{ m.invited }}" hint-placeholder-val="{{ false }}"><li role="presentation"><button type="button" class="pop-o" role="menuitem" onClick="{{ closeAll }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg>Resend invite</button></li></sc-if>
+<li role="presentation"><button type="button" class="pop-o" role="menuitem" onClick="{{ closeAll }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>Copy email</button></li>
+<li class="pop-sep" role="separator"></li>
+<li role="presentation"><button type="button" class="pop-o danger" role="menuitem" onClick="{{ closeAll }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>{{ m.removeLabel }}</button></li>
+</ul></sc-if></div></td>
 </tr>
 </sc-for>
 </tbody>
@@ -147,7 +201,13 @@ a{color:#491B08}a:hover{color:#2B1408}
 <div class="flabel">Invite by email</div>
 <div class="row" style="align-items:stretch">
 <div style="flex:1 1 220px"><label class="sr" for="inv">Email address</label><input id="inv" class="input" type="email" placeholder="name@project.org"></div>
-<div style="flex:0 0 150px"><label class="sr" for="role">Role</label><div class="sel"><select id="role"><option>Member</option><option>Owner</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div style="flex:0 0 150px"><span class="sr" id="roleLbl">Role</span><div class="dsel" onKeyDown="{{ escKey }}">
+<button type="button" class="dsel-btn" aria-haspopup="listbox" aria-expanded="{{ roleOpen }}" aria-labelledby="roleLbl" onClick="{{ toggleRole }}"><span>{{ roleCur }}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ roleOpen }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ closeAll }}"></div>
+<ul class="pop end" role="listbox" aria-labelledby="roleLbl" style="width:300px">
+<sc-for list="{{ roleOpts }}" as="o" hint-placeholder-count="2"><li role="presentation"><button type="button" class="pop-o top" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}"><span style="flex:1;min-width:0"><span class="ot" style="display:block">{{ o.label }}</span><span class="os" style="display:block">{{ o.desc }}</span></span><svg class="ck" style="visibility:{{ o.vis }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></li></sc-for>
+</ul></sc-if>
+</div></div>
 <button type="button" class="btn btn-primary" style="height:44px">Send invite</button>
 </div>
 </form>
@@ -157,11 +217,32 @@ a{color:#491B08}a:hover{color:#2B1408}
 <section class="card sec" aria-labelledby="s3">
 <div class="l"><h2 id="s3">Data erasure</h2><p class="d">Permanently remove stored data for a site. This cannot be undone.</p></div>
 <div class="r">
-<div><label class="flabel" for="eraseSite">Site</label><div class="sel"><select id="eraseSite"><option>aquila.finance</option><option>app.aquila.finance</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div><span class="flabel" id="eraseLbl">Site</span><div class="dsel" onKeyDown="{{ escKey }}">
+<button type="button" class="dsel-btn" aria-haspopup="listbox" aria-expanded="{{ eraseOpen }}" aria-labelledby="eraseLbl" onClick="{{ toggleErase }}"><span class="dotp" style="background:{{ eraseCur.dot }}"></span><span class="mono" style="font-size:14px">{{ eraseCur.label }}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ eraseOpen }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ closeAll }}"></div>
+<ul class="pop" role="listbox" aria-labelledby="eraseLbl"><li class="pop-h" role="presentation">Sites with stored data</li>
+<sc-for list="{{ eraseOpts }}" as="o" hint-placeholder-count="2"><li role="presentation"><button type="button" class="pop-o" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}"><span class="dotp" style="background:{{ o.dot }}"></span><span class="mono" style="font-size:13.5px">{{ o.label }}</span><span class="num" style="margin-left:auto;font-size:12.5px;color:#6B5A52">{{ o.size }}</span><svg class="ck" style="margin-left:0;visibility:{{ o.vis }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></li></sc-for>
+</ul></sc-if>
+</div></div>
 <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:12px">
 <legend class="flabel" style="padding:0">Scope</legend>
 <label class="opt {{ rangeCls }}"><input type="radio" name="scope" checked="{{ scopeRange }}" onChange="{{ pickRange }}"><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">Time range</div><div style="font-size:13px;color:#6B5A52">Everything recorded between two dates.</div>
-<sc-if value="{{ scopeRange }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px"><div style="flex:1 1 150px"><label class="flabel" for="d1">From</label><input id="d1" class="input" type="date"></div><div style="flex:1 1 150px"><label class="flabel" for="d2">To</label><input id="d2" class="input" type="date"></div></div></sc-if></div></label>
+<sc-if value="{{ scopeRange }}" hint-placeholder-val="{{ true }}"><div class="dsel" style="margin-top:14px" onKeyDown="{{ escKey }}">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px">
+<div style="flex:1 1 170px;min-width:0"><span class="flabel">From</span><button type="button" class="dsel-btn" aria-haspopup="dialog" aria-expanded="{{ fromOn }}" onClick="{{ openFrom }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:#6B5A52"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="num">{{ fromText }}</span></button></div>
+<span aria-hidden="true" style="height:44px;display:flex;align-items:center;color:#9A8A81"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<div style="flex:1 1 170px;min-width:0"><span class="flabel">To</span><button type="button" class="dsel-btn" aria-haspopup="dialog" aria-expanded="{{ toOn }}" onClick="{{ openTo }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:#6B5A52"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="num" style="color:{{ toColor }}">{{ toText }}</span></button></div>
+</div>
+<sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ calDone }}"></div>
+<div class="pop" role="dialog" aria-label="Choose a date range" style="right:auto;width:500px;max-width:calc(100vw - 48px);padding:0;display:flex">
+<div style="flex:none;width:152px;padding:8px;border-right:1px solid #F1ECE8;display:flex;flex-direction:column;gap:2px"><span class="pop-h">Quick ranges</span><sc-for list="{{ presets }}" as="p" hint-placeholder-count="6"><button type="button" class="pop-o" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="min-height:36px;padding:7px 10px;font-size:13.5px">{{ p.label }}</button></sc-for></div>
+<div style="flex:1;min-width:0;padding:14px">
+<div class="cal-h"><button type="button" class="iconbtn" aria-label="Previous month" onClick="{{ prevM }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span style="font-size:14px;font-weight:600;color:#2B1408">{{ monthLabel }}</span><button type="button" class="iconbtn" aria-label="Next month" disabled="{{ nextDis }}" onClick="{{ nextM }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+<div class="cal-g"><sc-for list="{{ wdays }}" as="w" hint-placeholder-count="7"><span class="cal-w">{{ w }}</span></sc-for><sc-for list="{{ cells }}" as="c" hint-placeholder-count="35"><span class="cal-c" style="background:{{ c.bg }}"><button type="button" class="cal-d {{ c.cls }}" aria-label="{{ c.label }}" disabled="{{ c.dis }}" onClick="{{ c.pick }}">{{ c.n }}</button></span></sc-for></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #F1ECE8"><span style="font-size:13px;color:#6B5A52">{{ calSummary }}</span><button type="button" class="btn btn-primary btn-sm" onClick="{{ calDone }}">Done</button></div>
+</div>
+</div></sc-if>
+</div></sc-if></div></label>
 <label class="opt {{ pathCls }}"><input type="radio" name="scope" checked="{{ scopePath }}" onChange="{{ pickPath }}"><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">Path prefix</div><div style="font-size:13px;color:#6B5A52">Every page view under a path, such as /account/.</div>
 <sc-if value="{{ scopePath }}" hint-placeholder-val="{{ false }}"><div style="margin-top:14px"><label class="flabel" for="pp">Path starts with</label><input id="pp" class="input mono" type="text" placeholder="/account/" style="font-size:14px"></div></sc-if></div></label>
 </fieldset>
@@ -183,21 +264,103 @@ a{color:#491B08}a:hover{color:#2B1408}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2060}}'>
+var DAY = 86400000;
+function d0(y, m, d) { return new Date(y, m, d).getTime(); }
+var TODAY = d0(2026, 11, 4);
+function fd(t) { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
 class Component extends DCLogic {
-  state = { scope: 'range' };
+  state = { scope: 'range', open: null, site: 0, erase: 0, role: 'Member', from: d0(2026, 10, 1), to: d0(2026, 10, 30), stage: 0, vy: 2026, vm: 10 };
   renderVals() {
-    var self = this, sc = this.state.scope;
-    return {
-      scopeRange: sc === 'range', scopePath: sc === 'path',
-      rangeCls: sc === 'range' ? 'on' : '', pathCls: sc === 'path' ? 'on' : '',
-      pickRange: function () { self.setState({ scope: 'range' }); },
-      pickPath: function () { self.setState({ scope: 'path' }); },
-      members: [
+    var self = this, sc = this.state.scope, open = this.state.open;
+    function toggle(id) { return function () { self.setState({ open: open === id ? null : id }); }; }
+    function closeAll() { self.setState({ open: null }); }
+    var sites = [
+      { label: 'aquila.finance', status: 'Verified', cls: 'pill-ok', dot: '#1F9E82', size: '1.2M events' },
+      { label: 'app.aquila.finance', status: 'Verified', cls: 'pill-ok', dot: '#1F9E82', size: '486k events' },
+      { label: 'testnet.aquila.finance', status: 'Pending', cls: 'pill-warn', dot: '#FF9404' }
+    ];
+    var siteIdx = this.state.site, eraseIdx = this.state.erase, role = this.state.role;
+    var roles = [
+      { label: 'Member', desc: 'Views dashboards and events.' },
+      { label: 'Owner', desc: 'Also manages members, erases data and deletes sites.' }
+    ];
+    var rawMembers = [
         { name: 'Elena Marsh', email: 'elena@aquila.finance', initials: 'EM', bg: '#2B1408', fg: '#FFFFFF', role: 'Owner', roleCls: 'pill-dark', status: 'Active', statusCls: 'pill-ok' },
         { name: 'Tomasz Kowal', email: 'tomasz@aquila.finance', initials: 'TK', bg: '#D7EAF1', fg: '#2B1408', role: 'Member', roleCls: 'pill-neutral', status: 'Active', statusCls: 'pill-ok' },
         { name: 'Ayşe Demir', email: 'ayse@aquila.finance', initials: 'AD', bg: '#D7EAF1', fg: '#491B08', role: 'Member', roleCls: 'pill-neutral', status: 'Active', statusCls: 'pill-ok' },
         { name: 'dev@aquila.finance', email: 'Invite sent 1 Dec 2026', initials: '@', bg: '#F0EBE7', fg: '#5F5347', role: 'Member', roleCls: 'pill-neutral', status: 'Invited', statusCls: 'pill-warn' }
-      ]
+    ];
+    var st = this.state, from = st.from, to = st.to, vy = st.vy, vm = st.vm, calOpen = open === 'cal';
+    function view(t) { var d = new Date(t); return { vy: d.getFullYear(), vm: d.getMonth() }; }
+    var lead = (new Date(vy, vm, 1).getDay() + 6) % 7, dim = new Date(vy, vm + 1, 0).getDate();
+    var total = Math.ceil((lead + dim) / 7) * 7, cells = [], k;
+    function mkCell(t) {
+      var dt = new Date(t), inM = dt.getMonth() === vm;
+      var isS = t === from, isE = to != null && t === to, inR = to != null && t > from && t < to;
+      var bg = 'transparent';
+      if (to != null && to !== from) {
+        if (isS) bg = 'linear-gradient(90deg,transparent 50%,#EAF4F8 50%)';
+        else if (isE) bg = 'linear-gradient(90deg,#EAF4F8 50%,transparent 50%)';
+        else if (inR) bg = '#EAF4F8';
+      }
+      var cls = (isS || isE) ? 'edge' : (inM ? '' : 'mut');
+      if (t === TODAY && !isS && !isE) cls += ' today';
+      return {
+        n: dt.getDate(), cls: cls, bg: bg, dis: t > TODAY, label: fd(t),
+        pick: function () {
+          if (st.stage === 0 || to == null && t < from) { self.setState({ from: t, to: null, stage: 1 }); }
+          else if (t < from) { self.setState({ from: t, to: from, stage: 0 }); }
+          else { self.setState({ to: t, stage: 0 }); }
+        }
+      };
+    }
+    for (k = 0; k < total; k++) cells.push(mkCell(d0(vy, vm, k - lead + 1)));
+    var presetDefs = [
+      ['Last 7 days', d0(2026, 11, 4 - 6), TODAY],
+      ['Last 30 days', d0(2026, 11, 4 - 29), TODAY],
+      ['Last 90 days', d0(2026, 11, 4 - 89), TODAY],
+      ['This month', d0(2026, 11, 1), TODAY],
+      ['Last month', d0(2026, 10, 1), d0(2026, 10, 30)],
+      ['This year', d0(2026, 0, 1), TODAY]
+    ];
+    var nDays = to != null ? Math.round((to - from) / DAY) + 1 : null;
+    function calDone() { self.setState({ open: null, stage: 0, to: st.to == null ? st.from : st.to }); }
+    return {
+      calOpen: calOpen,
+      fromOn: calOpen && st.stage === 0, toOn: calOpen && st.stage === 1,
+      fromText: fd(from), toText: to != null ? fd(to) : 'Select end date', toColor: to != null ? '#491B08' : '#7A6C65',
+      openFrom: function () { if (calOpen && st.stage === 0) { calDone(); return; } self.setState(Object.assign({ open: 'cal', stage: 0 }, view(from))); },
+      openTo: function () { if (calOpen && st.stage === 1) { calDone(); return; } self.setState(Object.assign({ open: 'cal', stage: 1 }, view(to != null ? to : from))); },
+      calDone: calDone,
+      presets: presetDefs.map(function (p) { return { label: p[0], on: from === p[1] && to === p[2], pick: function () { self.setState(Object.assign({ from: p[1], to: p[2], stage: 0 }, view(p[2]))); } }; }),
+      monthLabel: new Date(vy, vm, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+      prevM: function () { self.setState(vm === 0 ? { vy: vy - 1, vm: 11 } : { vm: vm - 1 }); },
+      nextM: function () { self.setState(vm === 11 ? { vy: vy + 1, vm: 0 } : { vm: vm + 1 }); },
+      nextDis: vy > 2026 || (vy === 2026 && vm >= 11),
+      wdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+      cells: cells,
+      calSummary: nDays != null ? nDays + (nDays === 1 ? ' day selected' : ' days selected') : 'Now pick an end date',
+      closeAll: closeAll,
+      escKey: function (e) { if (e.key === 'Escape') closeAll(); },
+      siteOpen: open === 'site', toggleSite: toggle('site'), siteCur: sites[siteIdx],
+      siteOpts: sites.map(function (s, i) { return { label: s.label, status: s.status, cls: s.cls, dot: s.dot, on: i === siteIdx, vis: i === siteIdx ? 'visible' : 'hidden', pick: function () { self.setState({ site: i, open: null }); } }; }),
+      eraseOpen: open === 'erase', toggleErase: toggle('erase'), eraseCur: sites[eraseIdx],
+      eraseOpts: sites.slice(0, 2).map(function (s, i) { return { label: s.label, dot: s.dot, size: s.size, on: i === eraseIdx, vis: i === eraseIdx ? 'visible' : 'hidden', pick: function () { self.setState({ erase: i, open: null }); } }; }),
+      roleOpen: open === 'role', toggleRole: toggle('role'), roleCur: role,
+      roleOpts: roles.map(function (r) { return { label: r.label, desc: r.desc, on: r.label === role, vis: r.label === role ? 'visible' : 'hidden', pick: function () { self.setState({ role: r.label, open: null }); } }; }),
+      members: rawMembers.map(function (m, i) {
+        var id = 'm' + i, inv = m.status === 'Invited';
+        return Object.assign({}, m, {
+          open: open === id, toggle: toggle(id), btnBg: open === id ? '#F1ECE8' : 'transparent',
+          invited: inv,
+          roleAction: m.role === 'Owner' ? 'Make member' : 'Make owner',
+          removeLabel: inv ? 'Cancel invite' : 'Remove from team'
+        });
+      }),
+      scopeRange: sc === 'range', scopePath: sc === 'path',
+      rangeCls: sc === 'range' ? 'on' : '', pathCls: sc === 'path' ? 'on' : '',
+      pickRange: function () { self.setState({ scope: 'range' }); },
+      pickPath: function () { self.setState({ scope: 'path' }); }
     };
   }
 }

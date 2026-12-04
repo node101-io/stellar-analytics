@@ -28,12 +28,12 @@ export function SuspectShare({
   return (
     <section
       aria-labelledby="sus"
-      className="flex min-w-0 flex-[3_1_520px] flex-wrap items-center gap-x-8 gap-y-5 rounded-lg border border-data-border bg-data-card px-6 py-5 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-hover"
+      className="flex min-w-0 flex-[3_1_520px] flex-wrap items-center rounded-lg border border-data-border bg-data-card px-[22px] pt-5 pb-[18px] min-h-[164px] gap-x-7 gap-y-4 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-hover"
     >
       <svg
-        width="140"
-        height="140"
-        viewBox="0 0 140 140"
+        width="124"
+        height="124"
+        viewBox="8 8 124 124"
         aria-hidden
         className="flex-none"
       >
@@ -74,7 +74,7 @@ export function SuspectShare({
           />
         ) : null}
       </svg>
-      <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-2.5">
+      <div className="flex min-w-0 flex-[1_1_220px] flex-col justify-between gap-1.5 self-stretch">
         <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-text">
           <span id="sus">Suspect traffic share</span>
           <InfoTip text="Share of all page views classified as suspect, such as automated or headless browsers. Suspect traffic is kept and shown next to verified counts." />

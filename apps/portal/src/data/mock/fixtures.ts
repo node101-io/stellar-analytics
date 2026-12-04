@@ -73,6 +73,7 @@ const FIXTURE_SITES: Site[] = [
     createdAt: '2026-01-12',
     verificationToken: '7Kq2Xm4Zp9TbLw',
     firstEventAt: FIRST_EVENT,
+    storedEvents: 0,
   },
   {
     id: 's_aquila_app',
@@ -83,6 +84,7 @@ const FIXTURE_SITES: Site[] = [
     createdAt: '2026-03-02',
     verificationToken: 'Lm4Qp8Rt2VnYc5',
     firstEventAt: '2026-03-02T08:03:00.000Z',
+    storedEvents: 0,
   },
   {
     id: 's_aquila_testnet',
@@ -93,6 +95,7 @@ const FIXTURE_SITES: Site[] = [
     createdAt: '2026-11-28',
     verificationToken: 'Zx9Wd3Hb6KfPs1',
     firstEventAt: null,
+    storedEvents: 0,
   },
 ]
 
@@ -100,7 +103,11 @@ const FIXTURE_SITES: Site[] = [
 export function fixtureSites(scenario: MockScenario): Site[] {
   if (scenario === 'new-account') return []
   if (scenario === 'empty') {
-    return FIXTURE_SITES.map((s) => ({ ...s, firstEventAt: null }))
+    return FIXTURE_SITES.map((s) => ({
+      ...s,
+      firstEventAt: null,
+      storedEvents: 0,
+    }))
   }
   return FIXTURE_SITES
 }

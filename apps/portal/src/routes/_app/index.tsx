@@ -69,7 +69,7 @@ function HomePage() {
       )}
 
       <div className="mb-6 flex flex-wrap gap-6">
-        <div className="min-w-0 flex-[2_1_460px]">
+        <div className="flex min-w-0 flex-[2_1_460px] flex-col">
           <Banner
             eyebrow="Quick start"
             lead="Ship your first tracker"
@@ -83,7 +83,7 @@ function HomePage() {
             }
           />
         </div>
-        <div className="min-w-0 flex-[1_1_300px]">
+        <div className="flex min-w-0 flex-[1_1_300px] flex-col">
           <Banner
             eyebrow="Docs"
             lead="Everything about the snippet,"

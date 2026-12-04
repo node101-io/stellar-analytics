@@ -52,9 +52,8 @@ export function NavList({ active, onNavigate, mobile }: NavListProps) {
     <div className={cn('flex flex-col', mobile ? 'gap-1' : 'gap-[26px]')}>
       {NAV_GROUPS.map((g) => (
         <div key={g.label}>
-          <div
-            className={cn('eyebrow px-3 pb-2', mobile && 'px-3.5 pt-3 pb-1')}
-          >
+          {/* The mobile menu drops the visible group labels (design); screen readers still get them. */}
+          <div className={cn('eyebrow px-3 pb-2', mobile && 'sr-only-clip')}>
             {g.label}
           </div>
           <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
@@ -67,9 +66,11 @@ export function NavList({ active, onNavigate, mobile }: NavListProps) {
                     onClick={onNavigate}
                     aria-current={on ? 'page' : undefined}
                     className={cn(
-                      'flex h-10 items-center gap-3 rounded-md px-3 text-[15px] leading-none no-underline transition-[background,color,transform] duration-150 hover:bg-white/60 hover:text-brown active:scale-[0.98]',
-                      mobile && 'h-11 hover:bg-[#f5f1ee]',
-                      on ? 'font-semibold' : 'font-normal',
+                      'flex items-center gap-3 rounded-md no-underline transition-[background,color,transform] duration-150 hover:text-brown active:scale-[0.98]',
+                      mobile
+                        ? 'h-[52px] px-3.5 text-2xl leading-[1.15] tracking-[-0.4px] hover:bg-[#f5f1ee]'
+                        : 'h-10 px-3 text-[15px] leading-none hover:bg-white/60',
+                      on ? 'font-semibold text-brown' : 'font-normal',
                     )}
                   >
                     <span
@@ -89,7 +90,12 @@ export function NavList({ active, onNavigate, mobile }: NavListProps) {
               <li key={s}>
                 <div
                   aria-disabled="true"
-                  className="flex h-10 items-center gap-3 px-3 text-[15px] text-muted-strong"
+                  className={cn(
+                    'flex items-center gap-3 text-muted-strong',
+                    mobile
+                      ? 'h-[52px] px-3.5 text-2xl leading-[1.15] tracking-[-0.4px]'
+                      : 'h-10 px-3 text-[15px]',
+                  )}
                 >
                   <span className="size-1.5 flex-none" />
                   <span>{s}</span>

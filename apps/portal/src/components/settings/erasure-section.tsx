@@ -1,9 +1,13 @@
 import type { Site } from '@n101/schemas'
 import { useId, useState } from 'react'
+import { rangePresets } from '#/lib/calendar'
 import { cn } from '#/lib/cn'
+import { formatEventCount } from '#/lib/format'
 import { Button } from '../ui/button'
 import { ConfirmDialog } from '../ui/dialog'
-import { Field, Input, Select } from '../ui/field'
+import { Field, Input } from '../ui/field'
+import { DateRangeCalendar } from '../ui/date-range-calendar'
+import { RichSelect } from '../ui/rich-select'
 import { Icon } from '../icons'
 import { DemoNotice, SettingsSection } from './section'
 
@@ -37,14 +41,33 @@ interface ErasureSectionProps {
 export function ErasureSection({ site, sites, today }: ErasureSectionProps) {
   const [siteId, setSiteId] = useState(site.id)
   const [scope, setScope] = useState<Scope>('range')
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
+  // Start on last month (as in the design). Nothing is erased until the domain is typed.
+  const initial = rangePresets(today).find((p) => p.id === 'last-month')
+  const [from, setFrom] = useState(initial?.from ?? today)
+  const [to, setTo] = useState(initial?.to ?? today)
   const [prefix, setPrefix] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [confirm, setConfirm] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const uid = useId()
-  const target = sites.find((s) => s.id === siteId) ?? site
+  // Only verified sites that actually hold data can be erased.
+  const erasable = sites.filter(
+    (s) => s.status === 'verified' && s.storedEvents > 0,
+  )
+  const target = erasable.find((s) => s.id === siteId) ?? erasable[0] ?? site
+
+  if (erasable.length === 0) {
+    return (
+      <SettingsSection
+        title="Data erasure"
+        description="Permanently remove stored data for a site. This cannot be undone."
+      >
+        <p className="text-sm text-muted-strong">
+          No site has stored data yet, so there is nothing to erase.
+        </p>
+      </SettingsSection>
+    )
+  }
 
   function start() {
     const err = validateErasure(scope, { from, to, prefix }, today)
@@ -64,23 +87,38 @@ export function ErasureSection({ site, sites, today }: ErasureSectionProps) {
       title="Data erasure"
       description="Permanently remove stored data for a site. This cannot be undone."
     >
-      <Field label="Site">
-        {({ id }) => (
-          <Select
-            id={id}
-            value={siteId}
-            onChange={(e) => setSiteId(e.target.value)}
-          >
-            {sites
-              .filter((s) => s.status === 'verified')
-              .map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.domain}
-                </option>
-              ))}
-          </Select>
-        )}
-      </Field>
+      <RichSelect
+        label="Site"
+        value={target.id}
+        onChange={setSiteId}
+        header="Sites with stored data"
+        trigger={
+          <>
+            <span
+              aria-hidden
+              className="size-[7px] flex-none rounded-full bg-ok-dot"
+            />
+            <span className="font-mono text-sm">{target.domain}</span>
+          </>
+        }
+        options={erasable.map((s) => ({
+          value: s.id,
+          content: (
+            <>
+              <span
+                aria-hidden
+                className="size-[7px] flex-none rounded-full bg-ok-dot"
+              />
+              <span className="min-w-0 truncate font-mono text-[13.5px]">
+                {s.domain}
+              </span>
+              <span className="num ml-auto text-[12.5px] text-muted-strong">
+                {formatEventCount(s.storedEvents)}
+              </span>
+            </>
+          ),
+        }))}
+      />
 
       <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
         <legend className="mb-1.5 p-0 text-[13px] font-medium">Scope</legend>
@@ -103,33 +141,17 @@ export function ErasureSection({ site, sites, today }: ErasureSectionProps) {
               </span>
             </label>
             {scope === 'range' ? (
-              <div className="mt-3.5 flex flex-wrap gap-3">
-                <div className="min-w-[150px] flex-1">
-                  <Field label="From">
-                    {({ id }) => (
-                      <Input
-                        id={id}
-                        type="date"
-                        max={today}
-                        value={from}
-                        onChange={(e) => setFrom(e.target.value)}
-                      />
-                    )}
-                  </Field>
-                </div>
-                <div className="min-w-[150px] flex-1">
-                  <Field label="To">
-                    {({ id }) => (
-                      <Input
-                        id={id}
-                        type="date"
-                        max={today}
-                        value={to}
-                        onChange={(e) => setTo(e.target.value)}
-                      />
-                    )}
-                  </Field>
-                </div>
+              <div className="mt-3.5">
+                <DateRangeCalendar
+                  from={from}
+                  to={to}
+                  today={today}
+                  onChange={(r) => {
+                    setFrom(r.from)
+                    setTo(r.to)
+                    setError(null)
+                  }}
+                />
               </div>
             ) : null}
           </div>

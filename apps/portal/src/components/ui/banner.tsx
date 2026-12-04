@@ -11,7 +11,7 @@ interface BannerProps {
 /** Hero banner with concentric rings, used on Home. */
 export function Banner({ eyebrow, lead, emphasis, body, action }: BannerProps) {
   return (
-    <section className="relative flex min-h-[220px] flex-col justify-center overflow-hidden rounded-lg bg-sky px-[38px] py-[34px] text-ink">
+    <section className="relative flex h-full min-h-[220px] flex-1 flex-col justify-center overflow-hidden rounded-lg bg-sky px-[38px] py-[34px] text-ink">
       <svg
         viewBox="0 0 900 300"
         preserveAspectRatio="xMaxYMid slice"

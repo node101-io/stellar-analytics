@@ -14,12 +14,14 @@ import type {
 import { verifyRecord } from '@n101/schemas'
 import { addDays, previousRange, toIsoDate } from '#/lib/date-range'
 import type { AnalyticsRepository } from '../repository'
+import type { SiteProfile } from './fixtures'
 import { MOCK_MEMBERS, MOCK_TENANT, PROFILES, fixtureSites } from './fixtures'
 import {
   aggregate,
   breakdown,
   customEvents,
   daysFor,
+  storedEventCount,
   suspectShare,
   timeseries,
 } from './generate'
@@ -78,9 +80,30 @@ export class MockRepository implements AnalyticsRepository {
   private allSites(): Site[] {
     const s = this.store.read()
     const verified = new Set(s.verified)
-    return [...fixtureSites(s.scenario), ...s.sites].map((site) =>
-      verified.has(site.id) ? { ...site, status: 'verified' as const } : site,
-    )
+    const today = toIsoDate(this.now())
+    return [...fixtureSites(s.scenario), ...s.sites].map((site) => {
+      const profile = PROFILES[site.key]
+      const stored =
+        site.firstEventAt !== null && profile
+          ? this.storedFor(site.key, profile, today)
+          : 0
+      return {
+        ...site,
+        storedEvents: stored,
+        status: verified.has(site.id) ? ('verified' as const) : site.status,
+      }
+    })
+  }
+
+  private readonly stored = new Map<string, number>()
+  private storedFor(key: string, profile: SiteProfile, today: string): number {
+    const cacheKey = `${key}:${today}`
+    let n = this.stored.get(cacheKey)
+    if (n === undefined) {
+      n = storedEventCount(key, profile, today)
+      this.stored.set(cacheKey, n)
+    }
+    return n
   }
 
   private siteById(id: string): Site | undefined {
@@ -133,6 +156,7 @@ export class MockRepository implements AnalyticsRepository {
       createdAt: toIsoDate(this.now()),
       verificationToken: fakeAlnum(rng, 14),
       firstEventAt: null,
+      storedEvents: 0,
     }
     this.store.update((s) => ({ ...s, sites: [...s.sites, site] }))
     return site

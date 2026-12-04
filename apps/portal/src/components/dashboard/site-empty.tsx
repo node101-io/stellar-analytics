@@ -48,7 +48,10 @@ export function SiteEmpty({ site }: { site: Site }) {
           <PulseDot />
           {verified ? 'Listening for events' : 'Waiting for DNS'}
         </div>
-        <h2 className="font-display-hero relative max-w-[760px] text-[clamp(30px,3.6vw,48px)]">
+        <h2
+          className={`font-display-hero relative font-sans text-[clamp(30px,3.6vw,48px)] ${verified ? 'md:whitespace-nowrap' : 'max-w-[760px]'}`}
+          style={{ fontFamily: 'var(--n101-font)' }}
+        >
           {verified
             ? 'Waiting for your first event…'
             : 'Verify your domain to start counting.'}

@@ -32,9 +32,9 @@ export function LoginHero() {
             left: -140,
             top: -120,
             background:
-              'radial-gradient(circle at 40% 40%,#8FC6DE,#C9E3EE 70%)',
-            filter: 'blur(70px)',
-            animation: 'hero-d1 16s ease-in-out infinite alternate',
+              'radial-gradient(circle at 40% 40%,#4FA8D3,#C9E3EE 70%)',
+            filter: 'blur(60px)',
+            animation: 'hero-d1 9s ease-in-out infinite alternate',
           }}
         />
         <div
@@ -45,9 +45,9 @@ export function LoginHero() {
             right: -160,
             top: 60,
             background:
-              'radial-gradient(circle at 50% 50%,#A9D6E8,#D7EAF1 70%)',
-            filter: 'blur(70px)',
-            animation: 'hero-d2 19s ease-in-out infinite alternate',
+              'radial-gradient(circle at 50% 50%,#7DBFE0,#D7EAF1 70%)',
+            filter: 'blur(60px)',
+            animation: 'hero-d2 11s ease-in-out infinite alternate',
           }}
         />
         <div
@@ -58,10 +58,10 @@ export function LoginHero() {
             right: 80,
             bottom: -90,
             background:
-              'radial-gradient(circle,#FFC98A,rgba(255,201,138,0) 70%)',
-            filter: 'blur(60px)',
-            opacity: 0.7,
-            animation: 'hero-d3 14s ease-in-out infinite alternate',
+              'radial-gradient(circle,#FFA94D,rgba(255,169,77,0) 70%)',
+            filter: 'blur(50px)',
+            opacity: 0.95,
+            animation: 'hero-d3 8s ease-in-out infinite alternate',
           }}
         />
         <div
@@ -74,9 +74,54 @@ export function LoginHero() {
             background:
               'radial-gradient(circle,#FFFFFF,rgba(255,255,255,0) 70%)',
             filter: 'blur(50px)',
-            animation: 'hero-d1 21s ease-in-out infinite alternate-reverse',
+            animation: 'hero-d1 12s ease-in-out infinite alternate-reverse',
           }}
         />
+        <div
+          style={{
+            position: 'absolute',
+            left: '-10%',
+            top: '26%',
+            width: '130%',
+            height: 200,
+            borderRadius: '50%',
+            background:
+              'linear-gradient(90deg,rgba(124,142,230,0),rgba(124,142,230,.85),rgba(120,196,230,.75),rgba(124,142,230,0))',
+            filter: 'blur(40px)',
+            animation: 'hero-sway 7s ease-in-out infinite alternate',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: '-10%',
+            top: '52%',
+            width: '130%',
+            height: 150,
+            borderRadius: '50%',
+            background:
+              'linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,169,77,.6),rgba(255,255,255,0))',
+            filter: 'blur(36px)',
+            animation: 'hero-sway 9s ease-in-out infinite alternate-reverse',
+          }}
+        />
+        {/* Fine film grain over the whole sky. */}
+        <svg
+          width="100%"
+          height="100%"
+          className="absolute inset-0 opacity-20 mix-blend-multiply"
+        >
+          <filter id="hero-grain">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".85"
+              numOctaves="2"
+              stitchTiles="stitch"
+            />
+            <feColorMatrix values="0 0 0 0 .25  0 0 0 0 .25  0 0 0 0 .35  0 0 0 .7 0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#hero-grain)" />
+        </svg>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -88,7 +133,10 @@ export function LoginHero() {
       </div>
 
       <div className="flex max-w-[660px] flex-col gap-[30px]">
-        <h1 className="font-display-hero text-[clamp(34px,4vw,56px)] leading-[1.08]">
+        <h1
+          className="font-display-hero text-[clamp(34px,4vw,56px)] leading-[1.08]"
+          style={{ fontFamily: 'var(--n101-font)' }}
+        >
           {WORDS.map((w, i) => (
             <span
               key={w}

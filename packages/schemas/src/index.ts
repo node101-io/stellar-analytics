@@ -50,6 +50,8 @@ export const Site = z.object({
   /** Value of the DNS TXT record the tenant must publish. */
   verificationToken: z.string(),
   firstEventAt: IsoDateTime.nullable(),
+  /** Events currently stored for this site (shown where erasure scope is chosen). */
+  storedEvents: z.number().int().nonnegative(),
 })
 export type Site = z.infer<typeof Site>
 

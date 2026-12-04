@@ -11,6 +11,7 @@ const base: Site = {
   createdAt: '2026-12-01',
   verificationToken: 't',
   firstEventAt: null,
+  storedEvents: 0,
 }
 const done = (sites: Site[]) =>
   getStartedSteps(sites).filter((s) => s.done).length

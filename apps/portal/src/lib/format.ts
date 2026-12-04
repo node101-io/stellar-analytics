@@ -93,3 +93,10 @@ const MONTHS = [
 function shortDay(d: Date): string {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`
 }
+
+/** "1.2M events", "486k events", "42 events" (stored-data size in the erasure menu). */
+export function formatEventCount(n: number): string {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M events`
+  if (n >= 1_000) return `${Math.round(n / 1_000)}k events`
+  return `${n} ${n === 1 ? 'event' : 'events'}`
+}

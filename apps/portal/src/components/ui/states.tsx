@@ -91,7 +91,10 @@ export function EmptyState({
       )}
     >
       {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-      <h2 className="font-display-hero max-w-[640px] text-[34px] text-brown">
+      <h2
+        className="font-display-hero max-w-[640px] text-[34px] text-brown"
+        style={{ fontFamily: 'var(--n101-font)' }}
+      >
         {title}
       </h2>
       {body ? <p className="max-w-[520px] text-base">{body}</p> : null}

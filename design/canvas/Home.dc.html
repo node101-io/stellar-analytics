@@ -85,6 +85,8 @@ a{color:#491B08}a:hover{color:#2B1408}
 <style>
 .step{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid #F1ECE8}
 .step:last-child{border-bottom:0}
+.eqh{display:flex;flex-direction:column}
+.eqh>*{flex:1 1 auto}
 </style>
 </helmet>
 <div class="app">
@@ -122,8 +124,8 @@ a{color:#491B08}a:hover{color:#2B1408}
 </section>
 
 <div style="display:flex;flex-wrap:wrap;gap:24px;margin-bottom:24px">
-<div style="flex:2 1 460px;min-width:0"><dc-import name="Banner" hint-size="100%,260px"></dc-import></div>
-<div style="flex:1 1 300px;min-width:0"><dc-import name="Banner" eyebrow="Docs" lead="Everything about the snippet," em="in plain English." body="Install guides, event tracking and how paths are normalized." cta="Read the docs" href="#docs" hint-size="100%,260px"></dc-import></div>
+<div class="eqh" style="flex:2 1 460px;min-width:0"><dc-import name="Banner" hint-size="100%,260px"></dc-import></div>
+<div class="eqh" style="flex:1 1 300px;min-width:0"><dc-import name="Banner" eyebrow="Docs" lead="Everything about the snippet," em="in plain English." body="Install guides, event tracking and how paths are normalized." cta="Read the docs" href="#docs" hint-size="100%,260px"></dc-import></div>
 </div>
 
 <section class="card" style="display:flex;flex-direction:column;gap:28px;padding:28px 32px" aria-labelledby="nv">

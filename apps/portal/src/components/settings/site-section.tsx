@@ -1,18 +1,40 @@
 import type { Site } from '@n101/schemas'
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useVerifySite } from '#/data/queries'
+import { Icon } from '../icons'
 import { SiteStatusPill } from '../sites/site-status'
 import { ScriptTagBlock } from '../sites/script-tag-block'
 import { Button } from '../ui/button'
 import { ConfirmDialog } from '../ui/dialog'
 import { CopyButton } from '../ui/copy-button'
-import { Field, Select } from '../ui/field'
+import { Pill } from '../ui/pill'
+import { RichSelect, RichSelectAction } from '../ui/rich-select'
 import { DemoNotice, SettingsSection } from './section'
 
 interface SiteSectionProps {
   site: Site
   sites: Site[]
   onSelect: (siteId: string) => void
+}
+
+/** Status dot + domain + small status pill, used in the site list and its button. */
+export function SiteOptionRow({ site }: { site: Site }) {
+  const ok = site.status === 'verified'
+  return (
+    <>
+      <span
+        aria-hidden
+        className={`size-[7px] flex-none rounded-full ${ok ? 'bg-ok-dot' : 'bg-warn-dot'}`}
+      />
+      <span className="min-w-0 truncate font-mono text-[13.5px]">
+        {site.domain}
+      </span>
+      <Pill size="sm" variant={ok ? 'ok' : 'warn'}>
+        {ok ? 'Verified' : 'Pending'}
+      </Pill>
+    </>
+  )
 }
 
 export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
@@ -25,22 +47,25 @@ export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
       title="Site"
       description="Domain, site key and the script tag for the site you are editing."
     >
-      <Field label="Site">
-        {({ id }) => (
-          <Select
-            id={id}
-            value={site.id}
-            onChange={(e) => onSelect(e.target.value)}
-          >
-            {sites.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.domain}
-                {s.status === 'pending' ? ' (pending)' : ''}
-              </option>
-            ))}
-          </Select>
-        )}
-      </Field>
+      <RichSelect
+        label="Site"
+        value={site.id}
+        onChange={onSelect}
+        header="Your sites"
+        trigger={<SiteOptionRow site={site} />}
+        options={sites.map((s) => ({
+          value: s.id,
+          content: <SiteOptionRow site={s} />,
+        }))}
+        footer={
+          <RichSelectAction>
+            <Link to="/sites/new">
+              <Icon name="plus" size={16} className="text-muted-strong" />
+              <span className="font-medium">Add site</span>
+            </Link>
+          </RichSelectAction>
+        }
+      />
 
       <div>
         <div className="mb-1.5 text-[13px] font-medium">Domain</div>
@@ -102,6 +127,7 @@ export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
           </div>
         ) : null}
       </div>
+
       <ConfirmDialog
         open={regen}
         onOpenChange={setRegen}

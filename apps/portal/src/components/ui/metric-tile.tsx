@@ -41,13 +41,13 @@ export function MetricTile({
   const up = delta != null && delta.amount >= 0
 
   return (
-    <div className="@container flex min-h-[164px] flex-col justify-between gap-3.5 rounded-lg border border-data-border bg-data-card px-[22px] pt-5 pb-[18px] text-ink transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-hover">
+    <div className="flex min-h-[164px] flex-col justify-between gap-3.5 rounded-lg border border-data-border bg-data-card px-[22px] pt-5 pb-[18px] text-ink transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-hover">
       <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-text">
         <span>{label}</span>
         <InfoTip text={tip} />
       </div>
       <div className="flex items-end justify-between gap-3">
-        <div>
+        <div className="flex-none">
           <span className="sr-only-clip">{formatMetric(value, format)}</span>
           <div
             aria-hidden
@@ -56,7 +56,10 @@ export function MetricTile({
             {formatMetric(shown, format)}
           </div>
         </div>
-        <Sparkline points={points} className="w-[80px] @[270px]:w-[112px]" />
+        <Sparkline
+          points={points}
+          className="h-auto min-w-0 shrink grow-0 basis-[112px]"
+        />
       </div>
       <div className="flex items-center gap-2 text-xs text-muted-strong">
         {delta != null ? (
