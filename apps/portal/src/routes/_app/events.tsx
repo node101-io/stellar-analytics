@@ -1,8 +1,7 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
+import { SiteRedirect } from '#/components/site-redirect'
 
-// Sidebar entry. Resolves to the current site's events page (wired in step 1.8).
+// Sidebar entry: resolves to the current site's events page.
 export const Route = createFileRoute('/_app/events')({
-  beforeLoad: () => {
-    throw redirect({ to: '/sites' })
-  },
+  component: () => <SiteRedirect to="/sites/$siteId/events" />,
 })

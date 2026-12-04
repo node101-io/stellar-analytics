@@ -3,6 +3,7 @@ import {
   formatCompact,
   formatDate,
   formatDuration,
+  formatLastSeen,
   formatMetric,
   formatNumber,
   formatPercent,
@@ -42,5 +43,20 @@ describe('dates', () => {
   })
   it('returns the input for invalid values', () => {
     expect(formatDate('nope')).toBe('nope')
+  })
+})
+
+describe('formatLastSeen', () => {
+  const now = new Date('2026-12-04T15:30:00.000Z')
+  it('reads naturally', () => {
+    expect(formatLastSeen('2026-12-04T15:29:40.000Z', now)).toBe('Just now')
+    expect(formatLastSeen('2026-12-04T15:18:00.000Z', now)).toBe('12 min ago')
+    expect(formatLastSeen('2026-12-04T11:00:00.000Z', now)).toBe('4 h ago')
+    expect(formatLastSeen('2026-12-03T23:00:00.000Z', now)).toBe('Yesterday')
+    expect(formatLastSeen('2026-11-28T10:00:00.000Z', now)).toBe('28 Nov')
+    expect(formatLastSeen('nope', now)).toBe('nope')
+  })
+  it('formats decimals', () => {
+    expect(formatMetric(0.6612, 'decimal')).toBe('0.66')
   })
 })

@@ -11,9 +11,21 @@ interface MetricTileProps {
   value: number
   format?: MetricFormat
   /** Change vs previous period. `unit` is '%' for relative change, 'pts' for percentage points. */
-  delta?: { amount: number; unit: '%' | 'pts' } | null
+  delta?: { amount: number; unit: '%' | 'pts' | 'new' } | null
   sub?: string
   points?: number[]
+}
+
+function deltaText(delta: {
+  amount: number
+  unit: '%' | 'pts' | 'new'
+}): string {
+  const n = Math.abs(delta.amount)
+  if (delta.unit === 'new') {
+    if (n === 0) return 'No change'
+    return delta.amount > 0 ? `${n} new` : `${n} fewer`
+  }
+  return `${n.toFixed(1)}${delta.unit === '%' ? '%' : ' pts'}`
 }
 
 export function MetricTile({
@@ -52,8 +64,7 @@ export function MetricTile({
             className={`inline-flex items-center gap-[3px] font-medium ${up ? 'text-ok-text' : 'text-muted-strong'}`}
           >
             <Icon name={up ? 'arrowUp' : 'arrowDown'} size={12} />
-            {Math.abs(delta.amount).toFixed(1)}
-            {delta.unit === '%' ? '%' : ' pts'}
+            {deltaText(delta)}
             <span className="sr-only-clip">{up ? 'increase' : 'decrease'}</span>
           </span>
         ) : null}

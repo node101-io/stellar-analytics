@@ -25,11 +25,12 @@ export function formatDuration(totalSeconds: number): string {
   return `${m}m ${r < 10 ? '0' : ''}${r}s`
 }
 
-export type MetricFormat = 'number' | 'percent' | 'duration'
+export type MetricFormat = 'number' | 'percent' | 'duration' | 'decimal'
 
 export function formatMetric(value: number, format: MetricFormat): string {
   if (format === 'percent') return formatPercent(value)
   if (format === 'duration') return formatDuration(value)
+  if (format === 'decimal') return value.toFixed(2)
   return formatNumber(value)
 }
 
@@ -56,4 +57,39 @@ const timeFmt = new Intl.DateTimeFormat('en-GB', {
 export function formatTime(iso: string): string {
   const d = new Date(iso)
   return Number.isNaN(d.getTime()) ? iso : timeFmt.format(d)
+}
+
+/**
+ * "Just now", "12 min ago", "3 h ago", "Yesterday", "28 Nov". Compares UTC
+ * calendar days so it reads the same in every time zone.
+ */
+export function formatLastSeen(iso: string, now: Date): string {
+  const t = new Date(iso).getTime()
+  if (Number.isNaN(t)) return iso
+  const diffMin = Math.floor((now.getTime() - t) / 60_000)
+  if (diffMin < 1) return 'Just now'
+  if (diffMin < 60) return `${diffMin} min ago`
+  const day = (ms: number) => Math.floor(ms / 86_400_000)
+  const days = day(now.getTime()) - day(t)
+  if (days === 0) return `${Math.floor(diffMin / 60)} h ago`
+  if (days === 1) return 'Yesterday'
+  return shortDay(new Date(t))
+}
+
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
+function shortDay(d: Date): string {
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`
 }

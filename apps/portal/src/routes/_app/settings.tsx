@@ -1,8 +1,7 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
+import { SiteRedirect } from '#/components/site-redirect'
 
-// Sidebar entry. Resolves to the current site's settings page (wired in step 1.8).
+// Sidebar entry: resolves to the current site's settings page.
 export const Route = createFileRoute('/_app/settings')({
-  beforeLoad: () => {
-    throw redirect({ to: '/sites' })
-  },
+  component: () => <SiteRedirect to="/sites/$siteId/settings" />,
 })
