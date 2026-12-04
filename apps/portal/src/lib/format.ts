@@ -32,3 +32,28 @@ export function formatMetric(value: number, format: MetricFormat): string {
   if (format === 'duration') return formatDuration(value)
   return formatNumber(value)
 }
+
+const dateFmt = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+/** YYYY-MM-DD or ISO datetime to "12 Jan 2026" (UTC). */
+export function formatDate(iso: string): string {
+  const d = new Date(iso.length === 10 ? `${iso}T00:00:00.000Z` : iso)
+  return Number.isNaN(d.getTime()) ? iso : dateFmt.format(d)
+}
+
+const timeFmt = new Intl.DateTimeFormat('en-GB', {
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'UTC',
+})
+
+/** ISO datetime to "HH:MM" (UTC). */
+export function formatTime(iso: string): string {
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? iso : timeFmt.format(d)
+}

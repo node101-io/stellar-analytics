@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '#/lib/cn'
+import { copyToClipboard } from '#/lib/clipboard'
 import { Icon } from '../icons'
 
 /** Syntax spans, to be used inside <CodeBlock>. */
@@ -16,24 +17,6 @@ export const CodeString = ({ children }: { children: ReactNode }) => (
 export const CodeComment = ({ children }: { children: ReactNode }) => (
   <span className="text-code-comment">{children}</span>
 )
-
-async function copyToClipboard(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    // Fallback for non-secure contexts and older browsers.
-    const ta = document.createElement('textarea')
-    ta.value = text
-    ta.style.position = 'fixed'
-    ta.style.opacity = '0'
-    document.body.append(ta)
-    ta.select()
-    const ok = document.execCommand('copy')
-    ta.remove()
-    return ok
-  }
-}
 
 interface CodeBlockProps {
   /** Plain text that the Copy button puts on the clipboard. */

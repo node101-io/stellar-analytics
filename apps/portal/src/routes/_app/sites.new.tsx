@@ -1,5 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
+import { AddSiteFlow } from '#/components/sites/add-site-flow'
+import type { AddSiteStep } from '#/components/sites/add-site-flow'
+import { PageHeader } from '#/components/layout/page-header'
+import { buttonClasses } from '#/components/ui/button'
 
 const searchSchema = z.object({
   site: z.string().optional().catch(undefined),
@@ -8,5 +12,41 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute('/_app/sites/new')({
   validateSearch: searchSchema,
-  component: () => <p>add site (step 1.6)</p>,
+  component: AddSitePage,
 })
+
+function AddSitePage() {
+  const { site, step } = Route.useSearch()
+  const navigate = useNavigate()
+  // A site id in the URL means we are past the domain step.
+  const current: AddSiteStep = site
+    ? step === 'verify'
+      ? 'verify'
+      : 'install'
+    : 'domain'
+
+  return (
+    <>
+      <div className="mb-2 flex justify-end">
+        <Link to="/sites" className={buttonClasses({ variant: 'secondary' })}>
+          Cancel
+        </Link>
+      </div>
+      <PageHeader
+        crumbs={[{ label: 'Sites', to: '/sites' }, { label: 'Add site' }]}
+        title="Add your site."
+        emphasis="See your first visitor in 2 minutes."
+      />
+      <AddSiteFlow
+        siteId={site}
+        step={current}
+        onStep={(s, id) =>
+          void navigate({
+            to: '/sites/new',
+            search: s === 'domain' ? {} : { site: id ?? site, step: s },
+          })
+        }
+      />
+    </>
+  )
+}

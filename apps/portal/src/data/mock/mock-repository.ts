@@ -160,7 +160,7 @@ export class MockRepository implements AnalyticsRepository {
     return this.data(() => {
       const to = toIsoDate(this.now())
       const { days } = this.daysFor({ siteId, from: addDays(to, -6), to })
-      return days.map((d) => d.verified.pageViews)
+      return days.map((d) => d.verified.visitors)
     })
   }
 

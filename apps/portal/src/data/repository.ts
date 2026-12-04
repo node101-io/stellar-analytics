@@ -26,7 +26,7 @@ export interface AnalyticsRepository {
   addSite: (input: AddSiteInput) => Promise<Site>
   /** Check the DNS TXT record. Returns the new status. */
   verifySite: (siteId: string) => Promise<VerifyResult>
-  /** Last 7 days of verified page views, oldest first. */
+  /** Last 7 days of verified unique visitors (one exact count per day), oldest first. */
   getSiteSparkline: (siteId: string) => Promise<number[]>
 
   getSummary: (query: StatsQuery) => Promise<StatsSummary>
