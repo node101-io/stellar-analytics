@@ -10,6 +10,8 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <>
       <IconButton
+        key={copied ? 'done' : 'idle'}
+        className={copied ? '[&_svg]:animate-pop' : ''}
         icon={copied ? 'check' : 'copy'}
         label={copied ? 'Copied' : label}
         onClick={() => {

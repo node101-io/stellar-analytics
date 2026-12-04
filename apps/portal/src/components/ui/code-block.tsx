@@ -61,7 +61,12 @@ export function CodeBlock({
         onClick={() => void copy()}
         className="absolute top-2.5 right-2.5 inline-flex h-[34px] cursor-pointer items-center gap-2 rounded-sm border border-white/30 bg-white/15 px-3.5 text-[13px] font-medium text-white hover:bg-white/25"
       >
-        <Icon name={copied ? 'check' : 'copy'} size={16} />
+        <Icon
+          key={copied ? 'done' : 'idle'}
+          name={copied ? 'check' : 'copy'}
+          size={16}
+          className={copied ? 'animate-pop' : ''}
+        />
         {copied ? 'Copied' : 'Copy'}
       </button>
       <span role="status" className="sr-only-clip">

@@ -1,4 +1,5 @@
 import type { StatsSummary } from '@n101/schemas'
+import { useEffect, useState } from 'react'
 import { formatNumber, formatPercent } from '#/lib/format'
 import { Pill } from '../ui/pill'
 import { InfoTip } from '../ui/tooltip'
@@ -16,8 +17,14 @@ export function SuspectShare({
   suspect: StatsSummary['suspect']
 }) {
   const share = Math.max(0, Math.min(100, suspect.sharePct))
-  const suspectLen = (C * share) / 100
-  const verifiedLen = C - suspectLen
+  // Arcs start empty and sweep to their size on the first paint after mount.
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setShown(true))
+    return () => cancelAnimationFrame(id)
+  }, [])
+  const suspectLen = shown ? (C * share) / 100 : 0
+  const verifiedLen = shown ? C - (C * share) / 100 : 0
   return (
     <section
       aria-labelledby="sus"
@@ -47,8 +54,9 @@ export function SuspectShare({
           strokeWidth="16"
           strokeDasharray={`${verifiedLen} ${C}`}
           transform="rotate(-90 70 70)"
+          style={{ transition: 'stroke-dasharray 0.9s var(--n101-ease)' }}
         />
-        {suspectLen > 0 ? (
+        {suspectLen >= 0 ? (
           <circle
             cx="70"
             cy="70"
@@ -59,6 +67,10 @@ export function SuspectShare({
             strokeDasharray={`${suspectLen} ${C}`}
             strokeDashoffset={-verifiedLen}
             transform="rotate(-90 70 70)"
+            style={{
+              transition:
+                'stroke-dasharray 0.9s var(--n101-ease), stroke-dashoffset 0.9s var(--n101-ease)',
+            }}
           />
         ) : null}
       </svg>

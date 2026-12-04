@@ -20,7 +20,7 @@ export function SiteEmpty({ site }: { site: Site }) {
   useEffect(() => () => clearTimeout(timer.current), [])
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex animate-fade-up flex-col gap-6">
       <section className="relative flex flex-col items-center gap-[22px] overflow-hidden rounded-xl bg-[linear-gradient(135deg,var(--n101-hero-from),var(--n101-hero-to))] px-10 py-16 text-center text-brown">
         <svg
           viewBox="0 0 900 300"

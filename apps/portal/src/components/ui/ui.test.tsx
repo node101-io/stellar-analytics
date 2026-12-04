@@ -245,3 +245,28 @@ describe('misc', () => {
     ).toBe('button')
   })
 })
+
+describe('Button loading', () => {
+  it('shows a spinner, disables itself and announces busy', () => {
+    const onClick = vi.fn()
+    render(
+      <Button loading onClick={onClick}>
+        Saving
+      </Button>,
+    )
+    const btn = screen.getByRole<HTMLButtonElement>('button', {
+      name: 'Saving',
+    })
+    expect(btn.disabled).toBe(true)
+    expect(btn.getAttribute('aria-busy')).toBe('true')
+    expect(btn.querySelector('svg')).not.toBeNull()
+    fireEvent.click(btn)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+  it('is not busy by default', () => {
+    render(<Button>Go</Button>)
+    expect(
+      screen.getByRole('button', { name: 'Go' }).getAttribute('aria-busy'),
+    ).toBeNull()
+  })
+})

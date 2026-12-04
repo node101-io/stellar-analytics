@@ -121,7 +121,7 @@ function DashboardPage() {
         <div className="flex flex-col gap-5">
           <MetricsGrid query={query} range={range} />
           <Traffic query={query} />
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-5">
+          <div className="stagger grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-5">
             <BreakdownCard
               query={query}
               dimension="page"

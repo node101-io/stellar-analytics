@@ -26,7 +26,7 @@ export function Tooltip({ content, children }: TooltipProps) {
           side="top"
           sideOffset={8}
           collisionPadding={12}
-          className="z-50 max-w-[248px] rounded-sm bg-brown px-3 py-2.5 text-left text-xs leading-[1.45] font-normal tracking-normal text-white normal-case shadow-tooltip"
+          className="z-50 max-w-[248px] animate-tooltip-in rounded-sm bg-brown px-3 py-2.5 text-left text-xs leading-[1.45] font-normal tracking-normal text-white normal-case shadow-tooltip"
         >
           {content}
         </RadixTooltip.Content>

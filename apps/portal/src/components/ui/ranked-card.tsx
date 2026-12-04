@@ -152,29 +152,33 @@ export function RankedCard({
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody key={tab}>
               {visible.map((r, i) => (
                 <tr key={r.label}>
                   <td className="num w-7 p-0 text-[13px] text-muted">
                     {i + 1}
                   </td>
                   <td className="p-0">
-                    <div
-                      className="flex h-[38px] min-w-0 items-center gap-2.5 rounded-[9px] px-3"
-                      style={{
-                        background: `linear-gradient(90deg, var(--n101-data-bar) ${r.pct}%, transparent ${r.pct}%)`,
-                      }}
-                    >
+                    <div className="relative flex h-[38px] min-w-0 items-center gap-2.5 rounded-[9px] px-3">
+                      {/* The bar grows from the left when the row appears. */}
+                      <span
+                        aria-hidden
+                        className="absolute inset-y-0 left-0 origin-left animate-bar-grow rounded-[9px] bg-data-bar"
+                        style={{
+                          width: `${r.pct}%`,
+                          animationDelay: `${Math.min(i, 8) * 45}ms`,
+                        }}
+                      />
                       {r.flag ? (
                         <span
                           aria-hidden
-                          className="h-3.5 w-5 flex-none rounded-[3px] border border-brown/20"
+                          className="relative h-3.5 w-5 flex-none rounded-[3px] border border-brown/20"
                           style={{ background: r.flag }}
                         />
                       ) : null}
                       <span
                         className={cn(
-                          'min-w-0 truncate text-sm',
+                          'relative min-w-0 truncate text-sm',
                           mono && 'font-mono',
                         )}
                         title={r.label}
@@ -182,7 +186,7 @@ export function RankedCard({
                         {mono ? <PlaceholderText text={r.label} /> : r.label}
                       </span>
                       {r.badge ? (
-                        <Pill variant="sky" className="ml-1">
+                        <Pill variant="sky" className="relative ml-1">
                           {r.badge}
                         </Pill>
                       ) : null}

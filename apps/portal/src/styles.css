@@ -182,6 +182,205 @@
   }
 }
 
+/*
+ * Motion tokens (docs/DESIGN.md: 150-180ms for hover and focus, ~400ms for
+ * entrances). Everything here is switched off by the reduced-motion rule at the
+ * bottom of this file.
+ */
+@theme {
+  --animate-fade-in: fade-in 0.3s ease backwards;
+  --animate-menu-in: menu-in 0.16s var(--n101-ease) both;
+  --animate-menu-out: menu-out 0.12s ease-in both;
+  --animate-tooltip-in: tooltip-in 0.14s var(--n101-ease) both;
+  --animate-dialog-in: dialog-in 0.22s var(--n101-ease) both;
+  --animate-dialog-out: dialog-out 0.16s ease-in both;
+  --animate-overlay-in: fade-in 0.2s ease both;
+  --animate-overlay-out: fade-out 0.16s ease both;
+  --animate-sheet-in: sheet-in 0.24s var(--n101-ease) both;
+  --animate-sheet-out: sheet-out 0.16s ease-in both;
+  --animate-slide-in: slide-in 0.34s var(--n101-ease) both;
+  --animate-pop: pop 0.38s var(--n101-ease) both;
+  --animate-bar-grow: bar-grow 0.7s var(--n101-ease) backwards;
+  --animate-draw: draw 0.9s var(--n101-ease) backwards;
+  --animate-notice-in: notice-in 0.3s var(--n101-ease) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes menu-out {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+  @keyframes tooltip-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes dialog-out {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sheet-out {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes notice-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/*
+ * Children of a .stagger container rise in one after another. "backwards"
+ * (not "both") so the final keyframe does not pin transform and block hover lifts.
+ */
+.stagger > * {
+  animation: stagger-rise 0.5s var(--n101-ease) backwards;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 240ms;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 300ms;
+}
+.stagger > *:nth-child(n + 7) {
+  animation-delay: 360ms;
+}
+@keyframes stagger-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer base {
   *,
   *::before,

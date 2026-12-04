@@ -51,7 +51,7 @@ export function DropdownSelect<T extends string>({
         <Menu.Content
           align="start"
           sideOffset={6}
-          className="z-40 min-w-[220px] rounded-[14px] border border-menu-border bg-white p-1.5 shadow-menu"
+          className="z-40 min-w-[220px] origin-[var(--radix-dropdown-menu-content-transform-origin)] rounded-[14px] border border-menu-border bg-white p-1.5 shadow-menu data-[state=closed]:animate-menu-out data-[state=open]:animate-menu-in"
         >
           <Menu.RadioGroup
             value={value}
@@ -61,7 +61,7 @@ export function DropdownSelect<T extends string>({
               <Menu.RadioItem
                 key={o.value}
                 value={o.value}
-                className="flex h-[38px] cursor-pointer items-center justify-between gap-3 rounded-[9px] px-3 text-sm outline-none data-[highlighted]:bg-[#f5f1ee] data-[state=checked]:font-semibold"
+                className="flex h-[38px] cursor-pointer items-center justify-between gap-3 rounded-[9px] px-3 text-sm outline-none transition-colors duration-100 data-[highlighted]:bg-[#f5f1ee] data-[state=checked]:font-semibold"
               >
                 {o.label}
                 <Menu.ItemIndicator>
@@ -91,7 +91,7 @@ export function MenuContent({
       <Menu.Content
         align={align}
         sideOffset={6}
-        className="z-40 min-w-[200px] rounded-[14px] border border-menu-border bg-white p-1.5 shadow-menu"
+        className="z-40 min-w-[200px] origin-[var(--radix-dropdown-menu-content-transform-origin)] rounded-[14px] border border-menu-border bg-white p-1.5 shadow-menu data-[state=closed]:animate-menu-out data-[state=open]:animate-menu-in"
       >
         {children}
       </Menu.Content>
@@ -112,7 +112,7 @@ export function MenuItem({
     <Menu.Item
       onSelect={onSelect}
       className={cn(
-        'flex h-[38px] cursor-pointer items-center gap-3 rounded-[9px] px-3 text-sm outline-none data-[highlighted]:bg-[#f5f1ee]',
+        'flex h-[38px] cursor-pointer items-center gap-3 rounded-[9px] px-3 text-sm outline-none transition-colors duration-100 data-[highlighted]:bg-[#f5f1ee]',
         danger && 'text-danger',
       )}
     >

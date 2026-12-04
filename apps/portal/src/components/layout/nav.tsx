@@ -67,7 +67,7 @@ export function NavList({ active, onNavigate, mobile }: NavListProps) {
                     onClick={onNavigate}
                     aria-current={on ? 'page' : undefined}
                     className={cn(
-                      'flex h-10 items-center gap-3 rounded-md px-3 text-[15px] leading-none no-underline transition-colors duration-150 hover:bg-white/60 hover:text-brown',
+                      'flex h-10 items-center gap-3 rounded-md px-3 text-[15px] leading-none no-underline transition-[background,color,transform] duration-150 hover:bg-white/60 hover:text-brown active:scale-[0.98]',
                       mobile && 'h-11 hover:bg-[#f5f1ee]',
                       on ? 'font-semibold' : 'font-normal',
                     )}
@@ -76,7 +76,8 @@ export function NavList({ active, onNavigate, mobile }: NavListProps) {
                       aria-hidden
                       className={cn(
                         'size-1.5 flex-none rounded-full',
-                        on ? 'bg-brown' : 'bg-transparent',
+                        'bg-brown transition-transform duration-300 ease-[var(--n101-ease)]',
+                        on ? 'scale-100' : 'scale-0',
                       )}
                     />
                     {l.label}

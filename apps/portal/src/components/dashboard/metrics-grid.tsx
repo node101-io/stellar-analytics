@@ -86,7 +86,7 @@ export function MetricsGrid({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
+      <div className="stagger grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
         <MetricTile
           label="Page views"
           tip="Every page load that reaches the tracker. One count per load, refreshes included."

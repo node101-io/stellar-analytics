@@ -29,7 +29,7 @@ export function ChecklistRow({
       {done ? (
         <span
           aria-hidden
-          className="flex size-[22px] items-center justify-center rounded-md bg-ok-text text-white"
+          className="flex size-[22px] animate-pop items-center justify-center rounded-md bg-ok-text text-white"
         >
           <Icon name="check" size={14} />
         </span>

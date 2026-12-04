@@ -52,7 +52,7 @@ export function DemoNotice({ children }: { children: ReactNode }) {
   return (
     <p
       role="status"
-      className="rounded-md border border-data-border bg-data-card px-4 py-3 text-sm text-neutral-text"
+      className="animate-notice-in rounded-md border border-data-border bg-data-card px-4 py-3 text-sm text-neutral-text"
     >
       {children}
     </p>

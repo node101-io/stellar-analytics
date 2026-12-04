@@ -236,7 +236,7 @@ function EventsContent({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
+      <div className="stagger grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
         <MetricTile
           label="Events tracked"
           tip="Total custom events received in this range."

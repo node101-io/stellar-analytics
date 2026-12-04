@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { Button } from '../ui/button'
 import { Field, Input } from '../ui/field'
+import { Segmented } from '../ui/segmented'
 import { Icon } from '../icons'
 import { cn } from '#/lib/cn'
 
@@ -86,35 +87,24 @@ export function AuthCard({ mode, onModeChange, onComplete }: AuthCardProps) {
 
   return (
     <div className="flex w-full max-w-[460px] flex-col gap-6 rounded-xl border border-brown/[0.06] bg-white p-9 shadow-[0_20px_50px_rgba(43,20,8,0.06)]">
-      <div
-        role="group"
-        aria-label="Account"
-        className="flex gap-0.5 rounded-md border border-line bg-white p-[3px]"
-      >
-        {(['login', 'signup'] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            aria-pressed={mode === m}
-            onClick={() => switchMode(m)}
-            className={cn(
-              'inline-flex h-[34px] flex-1 cursor-pointer items-center justify-center rounded-[9px] border-0 text-sm font-medium',
-              mode === m
-                ? 'bg-brown text-white'
-                : 'bg-transparent hover:bg-[#f5f1ee]',
-            )}
-          >
-            {m === 'login' ? 'Log in' : 'Create account'}
-          </button>
-        ))}
-      </div>
+      <Segmented
+        label="Account"
+        value={mode}
+        onChange={switchMode}
+        className="flex w-full"
+        options={[
+          { value: 'login', label: 'Log in' },
+          { value: 'signup', label: 'Create account' },
+        ]}
+      />
 
       {step === 1 ? (
         <form
+          key="credentials"
           noValidate
           onSubmit={submitCredentials}
           aria-labelledby={headingId}
-          className="flex flex-col gap-[22px]"
+          className="flex animate-slide-in flex-col gap-[22px]"
         >
           <div className="flex flex-col gap-1.5">
             <h2
@@ -185,10 +175,11 @@ export function AuthCard({ mode, onModeChange, onComplete }: AuthCardProps) {
         </form>
       ) : (
         <form
+          key="code"
           noValidate
           onSubmit={submitCode}
           aria-labelledby={headingId}
-          className="flex flex-col gap-[22px]"
+          className="flex animate-slide-in flex-col gap-[22px]"
         >
           <div className="flex flex-col gap-1.5">
             <h2

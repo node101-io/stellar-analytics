@@ -43,10 +43,10 @@ export function ConfirmDialog({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-brown/40" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-brown/40 data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in" />
         <Dialog.Content
           aria-describedby={descId}
-          className="fixed top-1/2 left-1/2 z-50 flex w-[min(480px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 flex-col gap-5 rounded-xl bg-white p-7 shadow-[0_20px_50px_rgba(43,20,8,0.25)]"
+          className="fixed top-1/2 left-1/2 z-50 flex w-[min(480px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 flex-col gap-5 rounded-xl bg-white p-7 shadow-[0_20px_50px_rgba(43,20,8,0.25)] data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in"
         >
           <div className="flex flex-col gap-2">
             <Dialog.Title className="text-xl font-semibold tracking-[-0.3px]">

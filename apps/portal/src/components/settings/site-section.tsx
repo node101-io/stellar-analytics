@@ -52,7 +52,7 @@ export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
             size="sm"
             icon="refresh"
             className="ml-auto"
-            disabled={verify.isPending}
+            loading={verify.isPending}
             onClick={() => verify.mutate(site.id)}
           >
             {verify.isPending ? 'Checking…' : 'Re-verify'}

@@ -49,13 +49,19 @@ export function Sparkline({
   }
   return (
     <svg
+      key={`${points.length}:${points[0]}:${points[points.length - 1]}`}
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       aria-hidden
       className={cn('flex-none overflow-visible', className)}
     >
-      <path d={spark.area} fill="var(--n101-chart-2)" fillOpacity=".1" />
+      <path
+        d={spark.area}
+        fill="var(--n101-chart-2)"
+        fillOpacity=".1"
+        className="animate-fade-in"
+      />
       <path
         d={spark.line}
         fill="none"
@@ -63,8 +69,16 @@ export function Sparkline({
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        pathLength={1}
+        strokeDasharray={1}
+        className="animate-draw"
       />
       <circle
+        className="animate-pop"
+        style={{
+          transformOrigin: `${last[0]}px ${last[1]}px`,
+          animationDelay: '0.7s',
+        }}
         cx={last[0]}
         cy={last[1]}
         r="3.2"

@@ -39,7 +39,10 @@ export function ErrorState({
   return (
     <Card
       role="alert"
-      className={cn('flex items-start gap-4 border-danger-border', className)}
+      className={cn(
+        'flex animate-fade-up items-start gap-4 border-danger-border',
+        className,
+      )}
     >
       <span className="flex size-10 flex-none items-center justify-center rounded-full bg-danger-hover text-danger">
         <Icon name="alert" size={20} />
@@ -83,7 +86,7 @@ export function EmptyState({
   return (
     <section
       className={cn(
-        'flex flex-col items-start gap-3.5 rounded-lg bg-[linear-gradient(135deg,var(--n101-hero-from),var(--n101-hero-to))] px-10 py-10',
+        'flex animate-fade-up flex-col items-start gap-3.5 rounded-lg bg-[linear-gradient(135deg,var(--n101-hero-from),var(--n101-hero-to))] px-10 py-10',
         className,
       )}
     >

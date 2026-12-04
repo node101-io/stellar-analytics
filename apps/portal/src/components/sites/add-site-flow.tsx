@@ -69,7 +69,11 @@ export function AddSiteFlow({ siteId, step, onStep }: AddSiteFlowProps) {
                       'border-input-border bg-white text-muted-strong',
                   )}
                 >
-                  {done ? <Icon name="check" size={16} /> : i + 1}
+                  {done ? (
+                    <Icon name="check" size={16} className="animate-pop" />
+                  ) : (
+                    i + 1
+                  )}
                 </span>
                 <span
                   className={cn(
@@ -82,7 +86,17 @@ export function AddSiteFlow({ siteId, step, onStep }: AddSiteFlowProps) {
                 </span>
               </span>
               {i < STEPS.length - 1 ? (
-                <span aria-hidden className="mx-4 h-px w-14 bg-line" />
+                <span
+                  aria-hidden
+                  className="relative mx-4 h-px w-14 overflow-hidden bg-line"
+                >
+                  <span
+                    className={cn(
+                      'absolute inset-0 origin-left bg-ok-text transition-transform duration-500 ease-[var(--n101-ease)]',
+                      done ? 'scale-x-100' : 'scale-x-0',
+                    )}
+                  />
+                </span>
               ) : null}
             </li>
           )
@@ -90,37 +104,40 @@ export function AddSiteFlow({ siteId, step, onStep }: AddSiteFlowProps) {
       </ol>
 
       <div className="flex flex-wrap items-start gap-6">
-        <Card className="flex min-w-0 flex-[1_1_560px] flex-col gap-6 p-8">
-          {step === 'domain' ? (
-            <DomainStep onCreated={(s) => onStep('install', s.id)} />
-          ) : site.isPending ? (
-            <Skeleton className="h-48" />
-          ) : site.isError ? (
-            <ErrorState onRetry={() => void site.refetch()} />
-          ) : !found ? (
-            <div className="flex flex-col gap-4">
-              <h2 className="text-xl font-semibold">
-                We could not find that site.
-              </h2>
-              <p className="text-muted-strong">
-                It may have been removed. Start again from the domain step.
-              </p>
-              <div>
-                <Button onClick={() => onStep('domain')}>Add a site</Button>
+        <Card className="flex min-w-0 flex-[1_1_560px] flex-col gap-6 overflow-hidden p-8">
+          {/* Each step slides in from the right; keyed so it replays on step change. */}
+          <div key={step} className="flex animate-slide-in flex-col gap-6">
+            {step === 'domain' ? (
+              <DomainStep onCreated={(s) => onStep('install', s.id)} />
+            ) : site.isPending ? (
+              <Skeleton className="h-48" />
+            ) : site.isError ? (
+              <ErrorState onRetry={() => void site.refetch()} />
+            ) : !found ? (
+              <div className="flex flex-col gap-4">
+                <h2 className="text-xl font-semibold">
+                  We could not find that site.
+                </h2>
+                <p className="text-muted-strong">
+                  It may have been removed. Start again from the domain step.
+                </p>
+                <div>
+                  <Button onClick={() => onStep('domain')}>Add a site</Button>
+                </div>
               </div>
-            </div>
-          ) : step === 'install' ? (
-            <InstallStep
-              site={found}
-              onBack={() => onStep('domain')}
-              onNext={() => onStep('verify', found.id)}
-            />
-          ) : (
-            <VerifyStep
-              site={found}
-              onBack={() => onStep('install', found.id)}
-            />
-          )}
+            ) : step === 'install' ? (
+              <InstallStep
+                site={found}
+                onBack={() => onStep('domain')}
+                onNext={() => onStep('verify', found.id)}
+              />
+            ) : (
+              <VerifyStep
+                site={found}
+                onBack={() => onStep('install', found.id)}
+              />
+            )}
+          </div>
         </Card>
 
         <aside className="flex min-w-[260px] flex-[0_1_340px] flex-col gap-4">
@@ -244,7 +261,7 @@ function DomainStep({ onCreated }: { onCreated: (site: Site) => void }) {
       <div className="flex justify-end">
         <Button
           type="submit"
-          disabled={add.isPending}
+          loading={add.isPending}
           icon="arrowRight"
           className="flex-row-reverse"
         >
@@ -444,8 +461,8 @@ function VerifyStep({ site, onBack }: { site: Site; onBack: () => void }) {
             <Icon name="arrowRight" size={16} />
           </Link>
         ) : (
-          <Button onClick={check} disabled={checking} icon="refresh">
-            Verify now
+          <Button onClick={check} loading={checking} icon="refresh">
+            {checking ? 'Checking…' : 'Verify now'}
           </Button>
         )}
       </div>

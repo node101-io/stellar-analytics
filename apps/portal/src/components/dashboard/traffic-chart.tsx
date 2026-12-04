@@ -1,5 +1,5 @@
 import type { TimeseriesPoint, TrustFilter } from '@n101/schemas'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Area,
   CartesianGrid,
@@ -12,6 +12,7 @@ import {
 } from 'recharts'
 import { formatCompact, formatNumber } from '#/lib/format'
 import { evenTickIndexes, shortDate } from '#/lib/metrics'
+import { usePrefersReducedMotion } from '#/lib/use-reduced-motion'
 import { Card } from '../ui/card'
 import { InfoTip } from '../ui/tooltip'
 
@@ -73,6 +74,15 @@ export function TrafficChart({ data, trust }: TrafficChartProps) {
     [data, maxTicks],
   )
   const few = data.length <= 2
+  const reduced = usePrefersReducedMotion()
+  // Draw the lines in once per data set. A later window resize must not replay it.
+  const [drawing, setDrawing] = useState(true)
+  useEffect(() => {
+    setDrawing(true)
+    const t = setTimeout(() => setDrawing(false), 1200)
+    return () => clearTimeout(t)
+  }, [data])
+  const animate = !reduced && drawing
 
   return (
     <Card
@@ -180,7 +190,9 @@ export function TrafficChart({ data, trust }: TrafficChartProps) {
                 stroke: '#fff',
                 strokeWidth: 2.5,
               }}
-              isAnimationActive={false}
+              isAnimationActive={animate}
+              animationDuration={900}
+              animationEasing="ease-out"
             />
             {showSuspect ? (
               <Line
@@ -197,7 +209,9 @@ export function TrafficChart({ data, trust }: TrafficChartProps) {
                   stroke: '#fff',
                   strokeWidth: 2,
                 }}
-                isAnimationActive={false}
+                isAnimationActive={animate}
+                animationDuration={900}
+                animationEasing="ease-out"
               />
             ) : null}
           </ComposedChart>

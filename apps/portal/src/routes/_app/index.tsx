@@ -184,7 +184,7 @@ function GetStarted({
           {progressText(done, steps.length)}
         </p>
       </div>
-      <ol className="m-0 flex list-none flex-col p-0 [grid-column:span_2]">
+      <ol className="stagger m-0 flex list-none flex-col p-0 [grid-column:span_2]">
         {steps.map((s, i) => (
           <ChecklistRow
             key={s.id}
@@ -226,7 +226,7 @@ function PrivacyPanel() {
           </Pill>
         </div>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
+      <div className="stagger grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
         {NEVER.map((n) => (
           <div
             key={n.title}
