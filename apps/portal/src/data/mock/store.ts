@@ -20,6 +20,8 @@ export interface MockState {
   attempts: Record<string, number>
   /** Site ids verified in this browser (overrides fixture status). */
   verified: string[]
+  /** Set when the user created an account in the demo (replaces the sample tenant). */
+  profile: { org: string; name: string; email: string } | null
 }
 
 const EMPTY: MockState = {
@@ -27,6 +29,7 @@ const EMPTY: MockState = {
   sites: [],
   attempts: {},
   verified: [],
+  profile: null,
 }
 
 export interface MockStore {

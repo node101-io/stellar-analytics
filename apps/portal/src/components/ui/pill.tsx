@@ -21,6 +21,8 @@ interface PillProps {
   /** Show the leading status dot (ok and warn only). */
   dot?: boolean
   className?: string
+  /** Native tooltip, for extra context on hover. */
+  title?: string
   children: ReactNode
 }
 
@@ -29,11 +31,13 @@ export function Pill({
   variant = 'neutral',
   dot,
   className,
+  title,
   children,
 }: PillProps) {
   const dotClass = dots[variant]
   return (
     <span
+      title={title}
       className={cn(
         'inline-flex h-[22px] items-center gap-1.5 rounded-full px-[9px] text-[11px] font-medium tracking-[0.08em] whitespace-nowrap uppercase',
         variants[variant],

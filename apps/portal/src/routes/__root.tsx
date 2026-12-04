@@ -1,6 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query'
 import {
   HeadContent,
+  Outlet,
   Scripts,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
@@ -8,6 +9,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import { APP_NAME_PLAIN, APP_TAGLINE } from '../config'
+import { RepositoryProvider } from '../data/provider'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
@@ -21,9 +23,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [{ rel: 'stylesheet', href: appCss }],
     }),
+    component: RootComponent,
     shellComponent: RootDocument,
   },
 )
+
+function RootComponent() {
+  return (
+    <RepositoryProvider>
+      <Outlet />
+    </RepositoryProvider>
+  )
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (

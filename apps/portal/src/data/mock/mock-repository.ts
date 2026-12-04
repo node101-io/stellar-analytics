@@ -218,6 +218,21 @@ export class MockRepository implements AnalyticsRepository {
 
   async getTenant(): Promise<{ tenant: Tenant; members: Member[] }> {
     await this.delay()
+    const profile = this.store.read().profile
+    if (profile) {
+      return {
+        tenant: { id: 't_new', name: profile.org },
+        members: [
+          {
+            id: 'u_new',
+            name: profile.name,
+            email: profile.email,
+            role: 'owner',
+            status: 'active',
+          },
+        ],
+      }
+    }
     return { tenant: MOCK_TENANT, members: MOCK_MEMBERS }
   }
 }
