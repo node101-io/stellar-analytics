@@ -19,6 +19,12 @@ importers:
       '@fontsource/unbounded':
         specifier: ^5.3.0
         version: 5.3.0
+      '@n101/path-rules':
+        specifier: workspace:*
+        version: link:../../packages/path-rules
+      '@n101/schemas':
+        specifier: workspace:*
+        version: link:../../packages/schemas
       '@radix-ui/react-dialog':
         specifier: ^1.3.1
         version: 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -52,6 +58,9 @@ importers:
       tailwindcss:
         specifier: ^4.1.18
         version: 4.3.5
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: ^1.26.0
@@ -110,6 +119,49 @@ importers:
       wrangler:
         specifier: ^4.70.0
         version: 4.170.0(vitest@5.1.2(jsdom@31.0.1)(vite@8.4.1(esbuild@0.28.2)(jiti@2.7.0)))
+
+  packages/path-rules:
+    devDependencies:
+      '@tanstack/eslint-config':
+        specifier: 0.5.0
+        version: 0.5.0(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      eslint:
+        specifier: ^9.20.0
+        version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
+      prettier:
+        specifier: ^3.8.1
+        version: 3.10.2
+      typescript:
+        specifier: ^6.0.2
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(jsdom@31.0.1)(vite@8.4.1(esbuild@0.28.2)(jiti@2.7.0))
+
+  packages/schemas:
+    dependencies:
+      '@n101/path-rules':
+        specifier: workspace:*
+        version: link:../path-rules
+      zod:
+        specifier: ^4.0.0
+        version: 4.6.7
+    devDependencies:
+      '@tanstack/eslint-config':
+        specifier: 0.5.0
+        version: 0.5.0(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      eslint:
+        specifier: ^9.20.0
+        version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
+      prettier:
+        specifier: ^3.8.1
+        version: 3.10.2
+      typescript:
+        specifier: ^6.0.2
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(jsdom@31.0.1)(vite@8.4.1(esbuild@0.28.2)(jiti@2.7.0))
 
 packages:
 
