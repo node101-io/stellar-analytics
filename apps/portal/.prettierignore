@@ -1,0 +1,4 @@
+dist
+.output
+.wrangler
+src/routeTree.gen.ts

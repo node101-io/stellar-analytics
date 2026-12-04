@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/unbounded/500.css';
+
+/* Placeholder base. The full token set and Tailwind theme land in step 1.2. */
+:root {
+  --n101-font: 'IBM Plex Sans', system-ui, sans-serif;
+  --n101-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --n101-font-display: '101 Display', 'Unbounded', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--n101-font);
+  color: #491b08;
+  background: #d7eaf1;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid #1d6fa0;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.app-ground {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.app-panel {
+  min-height: calc(100vh - 48px);
+  padding: 28px 40px 36px;
+  background: #fafafa;
+  border-radius: 24px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b5a52;
+}
+
+.app-title {
+  margin: 8px 0 0;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.75px;
+  line-height: 1.15;
+}
+
+.app-lead {
+  margin: 12px 0 0;
+  color: #6b5a52;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
