@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#491B08}a:hover{color:#2B1408}
+:focus-visible{outline:2px solid #1D6FA0;outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6B5A52}
+.h1{font-size:30px;font-weight:500;letter-spacing:-.75px;line-height:1.15}
+.h2{font-size:36px;font-weight:400;letter-spacing:-.9px;line-height:1.12}
+.em{font-style:italic;font-weight:600}
+.muted{color:#7A6C65}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.disp{font-family:"101 Display","Unbounded","Syne",sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
+.logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
+.btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
+.btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:#fff;border:1px solid #ECE5E0;border-radius:16px;padding:24px}
+.lift{transition:transform .18s ease,box-shadow .18s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
+.iconbtn:hover{background:#F1ECE8;color:#2B1408}
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:none;color:#7A6C65;cursor:help;flex:none}
+.info:hover,.info:focus-visible{color:#2B1408}
+.info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:248px;padding:10px 12px;border-radius:10px;background:#2B1408;color:#fff;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40;box-shadow:0 8px 24px rgba(43,20,8,.25)}
+.info:hover::after,.info:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.input{display:block;width:100%;height:44px;padding:0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px}
+.input::placeholder{color:#7A6C65}
+.input:hover{border-color:#6B5A52}
+.flabel{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.fhelp{font-size:13px;color:#6B5A52;margin-top:6px}
+.dd{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#fff;border:1px solid #D9CEC7;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .15s}
+.dd:hover{border-color:#B8A9A0}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #E3DAD5;border-radius:14px;box-shadow:0 14px 36px rgba(43,20,8,.14);z-index:30}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;font-size:14px;text-align:left;cursor:pointer}
+.menu button:hover{background:#F5F1EE}
+.seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
+.seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
+.topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
+.crumb a{color:#6B5A52;text-decoration:none}.crumb a:hover{color:#2B1408;text-decoration:underline}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
+.tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
+.tbl tbody tr:hover td{background:#FBF9F7}
+.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
+.pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
+.skel{border-radius:12px;background:linear-gradient(90deg,#EEE8E4 0%,#F8F5F2 50%,#EEE8E4 100%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.fadein{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.panel{margin:0 12px 12px;padding:24px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.nav{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;font-size:15px;line-height:1;text-decoration:none;color:#491B08;transition:background .15s}
+.nav:hover{background:rgba(255,255,255,.6);color:#2B1408}
+</style>
+</helmet>
+<nav aria-label="Main" style="width:248px;height:min(100vh,900px);position:sticky;top:0;align-self:flex-start;flex:none;padding:28px 20px 20px;display:flex;flex-direction:column;background:#D7EAF1;color:#491B08">
+<div style="padding:0 12px 30px"><a class="logo" href="Home.dc.html" aria-label="101 Analytics home"><span class="l101">101</span><span class="ldot">·</span><span>ANALYTICS</span></a></div>
+<div style="display:flex;flex-direction:column;gap:26px;flex:1;min-height:0;overflow:auto">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div>
+<div class="eyebrow" style="padding:0 12px 8px">{{ g.label }}</div>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+<li>
+<sc-if value="{{ it.isLink }}" hint-placeholder-val="{{ true }}">
+<a class="nav" href="{{ it.href }}" aria-current="{{ it.current }}" style="font-weight:{{ it.weight }}"><span style="width:6px;height:6px;border-radius:50%;flex:none;background:{{ it.dot }}"></span>{{ it.label }}</a>
+</sc-if>
+<sc-if value="{{ it.soon }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;font-size:15px;color:#7A6C65" aria-disabled="true"><span style="width:6px;height:6px;flex:none"></span><span>{{ it.label }}</span><span class="pill" style="height:20px;background:rgba(255,255,255,.7);color:#6B5A52;margin-left:auto">Soon</span></div>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ true }}">
+<div style="background:#fff;border:1px solid rgba(43,20,8,.06);border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px;margin-top:16px">
+<div style="width:40px;height:40px;border-radius:50%;background:#2B1408;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex:none">{{ initials }}</div>
+<div style="min-width:0;flex:1"><div style="font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ org }}</div><div style="font-size:12px;color:#6B5A52">{{ role }}</div></div>
+<button type="button" class="iconbtn" aria-label="Account menu" style="width:32px;height:32px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid rgba(43,20,8,.06);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-top:16px">
+<div><div style="font-size:14px;font-weight:600">Exploring as guest</div><div style="font-size:13px;color:#6B5A52;margin-top:2px">Log in to see your own sites.</div></div>
+<a class="btn btn-secondary btn-sm" href="Main.dc.html">Log in</a>
+<a class="btn btn-primary btn-sm" href="Main.dc.html">Create account</a>
+</div>
+</sc-if>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","default":"home","options":["home","sites","events","settings"]},"signedIn":{"editor":"boolean","default":true},"$preview":{"width":248,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var active = this.props.active ?? 'home';
+    var signedIn = this.props.signedIn ?? true;
+    var org = this.props.org ?? 'Aquila Finance';
+    function item(key, label, href) {
+      var on = active === key;
+      return { label: label, href: href, isLink: true, soon: false, current: on ? 'page' : null, weight: on ? 600 : 400, dot: on ? '#2B1408' : 'transparent' };
+    }
+    var groups = [
+      { label: 'Overview', items: [item('home', 'Home', 'Home.dc.html')] },
+      { label: 'Sites', items: [item('sites', 'Sites', 'Sites.dc.html'), item('events', 'Custom events', 'Events.dc.html'), item('settings', 'Settings', 'Settings.dc.html')] },
+      { label: 'Coming soon', items: [{ label: 'API analytics', isLink: false, soon: true }] }
+    ];
+    var initials = org.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    return { groups: groups, signedIn: signedIn, guest: !signedIn, org: org, initials: initials, role: this.props.role ?? 'Owner' };
+  }
+}
+</script>
+</body>
+</html>

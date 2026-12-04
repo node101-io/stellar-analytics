@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Component sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#491B08}a:hover{color:#2B1408}
+:focus-visible{outline:2px solid #1D6FA0;outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6B5A52}
+.h1{font-size:30px;font-weight:500;letter-spacing:-.75px;line-height:1.15}
+.h2{font-size:36px;font-weight:400;letter-spacing:-.9px;line-height:1.12}
+.em{font-style:italic;font-weight:600}
+.muted{color:#7A6C65}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.disp{font-family:"101 Display","Unbounded","Syne",sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
+.logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
+.btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
+.btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:#fff;border:1px solid #ECE5E0;border-radius:16px;padding:24px}
+.lift{transition:transform .18s ease,box-shadow .18s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
+.iconbtn:hover{background:#F1ECE8;color:#2B1408}
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:none;color:#7A6C65;cursor:help;flex:none}
+.info:hover,.info:focus-visible{color:#2B1408}
+.info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:248px;padding:10px 12px;border-radius:10px;background:#2B1408;color:#fff;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40;box-shadow:0 8px 24px rgba(43,20,8,.25)}
+.info:hover::after,.info:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.input{display:block;width:100%;height:44px;padding:0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px}
+.input::placeholder{color:#7A6C65}
+.input:hover{border-color:#6B5A52}
+.flabel{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.fhelp{font-size:13px;color:#6B5A52;margin-top:6px}
+.dd{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#fff;border:1px solid #D9CEC7;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .15s}
+.dd:hover{border-color:#B8A9A0}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #E3DAD5;border-radius:14px;box-shadow:0 14px 36px rgba(43,20,8,.14);z-index:30}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;font-size:14px;text-align:left;cursor:pointer}
+.menu button:hover{background:#F5F1EE}
+.seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
+.seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
+.topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
+.crumb a{color:#6B5A52;text-decoration:none}.crumb a:hover{color:#2B1408;text-decoration:underline}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
+.tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
+.tbl tbody tr:hover td{background:#FBF9F7}
+.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
+.pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
+.skel{border-radius:12px;background:linear-gradient(90deg,#EEE8E4 0%,#F8F5F2 50%,#EEE8E4 100%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.fadein{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.panel{margin:0 12px 12px;padding:24px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.field{display:flex;align-items:stretch;background:#fff;border:1px solid #9A8A81;border-radius:12px;overflow:hidden}
+.field span{display:flex;align-items:center;padding:0 12px;background:#F5F1EE;color:#6B5A52;font-size:14px;border-right:1px solid #D9CEC7}
+.field input{flex:1;min-width:0;height:42px;padding:0 14px;border:0;background:#fff;font-size:15px;outline:none}
+.sel{position:relative;display:block}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0 40px 0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px}
+.sel svg{position:absolute;right:14px;top:14px;pointer-events:none;color:#6B5A52}
+.spec{display:flex;flex-direction:column;gap:18px}
+.spec h3{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6B5A52}
+.cap{font-size:12px;color:#6B5A52}
+.step{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0}
+</style>
+</helmet>
+<div style="background:#D7EAF1;padding:24px;min-height:100vh">
+<div style="background:#FAFAFA;border-radius:24px;padding:48px 56px 56px;max-width:1392px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+
+<header style="display:flex;flex-direction:column;gap:12px">
+<span class="eyebrow">Components · v0.1</span>
+<h1 class="h1" style="font-size:44px;letter-spacing:-1.1px">Small parts, <span class="em">used everywhere.</span></h1>
+<p style="max-width:640px;color:#6B5A52">Buttons, pills, fields, tiles, tables and banners. The four live components (sidebar, metric tile, ranked table, banner) are separate artboards on this canvas and are imported by every screen.</p>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(560px,100%),1fr));gap:24px">
+
+<section class="card spec" aria-labelledby="c1">
+<h3 id="c1">Buttons</h3>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<button type="button" class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5v14M5 12h14"/></svg>Add site</button>
+<button type="button" class="btn btn-secondary">Copy</button>
+<button type="button" class="btn btn-danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>Erase data</button>
+<button type="button" class="btn btn-primary" disabled>Disabled</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<button type="button" class="btn btn-primary btn-sm">Add site</button>
+<button type="button" class="btn btn-secondary btn-sm">Verify</button>
+<button type="button" class="btn btn-secondary" style="outline:2px solid #1D6FA0;outline-offset:2px">Focus ring</button>
+<button type="button" class="iconbtn" aria-label="Export as CSV"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></button>
+</div>
+<p class="cap">Primary #2B1408, white 14/500, 12px radius, 42px high (34px small). Secondary is white with a 1px #D9CEC7 border. Icon buttons are 34px with a 10px radius and always carry an aria-label.</p>
+</section>
+
+<section class="card spec" aria-labelledby="c2">
+<h3 id="c2">Pills and status</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<span class="pill pill-ok"><span class="dotp" style="background:#1F9E82"></span>Verified</span>
+<span class="pill pill-warn"><span class="dotp" style="background:#FF9404"></span>Pending DNS</span>
+<span class="pill pill-warn">Suspect</span>
+<span class="pill pill-dark">Owner</span>
+<span class="pill pill-neutral">Member</span>
+<span class="pill pill-neutral">Soon</span>
+<span class="pill pill-sky">normalized</span>
+<span class="pill pill-sky">TXT</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:14px">
+<span style="display:inline-flex;align-items:center;gap:10px"><span class="pulse"></span>Live pulse dot, 1.8s</span>
+<span style="display:inline-flex;align-items:center;gap:10px"><span class="dotp" style="background:#1F9E82"></span>Verified dot</span>
+<span style="display:inline-flex;align-items:center;gap:10px"><span class="dotp" style="background:#FF9404"></span>Suspect dot</span>
+</div>
+<p class="cap">Pills are 22px high, 11px caps, +0.08em. Status always pairs color with a word. Verified text #0F5C4A on #E3F2EE (6.9:1), suspect text #8A4B00 on #FFEBD0 (5.8:1).</p>
+</section>
+
+<section class="card spec" aria-labelledby="c3">
+<h3 id="c3">Fields and controls</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div><label class="flabel" for="x1">Text field</label><input id="x1" class="input" type="text" placeholder="you@project.org"></div>
+<div><label class="flabel" for="x2">With prefix</label><div class="field"><span>https://</span><input id="x2" type="text" placeholder="example.org"></div></div>
+<div><label class="flabel" for="x3">Select</label><div class="sel"><select id="x3"><option>Member</option><option>Owner</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div><div class="flabel">Segmented toggle</div><div class="seg" role="group" aria-label="Example toggle"><button type="button" aria-pressed="false">Verified only</button><button type="button" aria-pressed="true">Include suspect</button></div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px">
+<label style="display:inline-flex;align-items:center;gap:10px"><input type="checkbox" style="width:20px;height:20px;accent-color:#2B1408" checked> Checkbox</label>
+<label style="display:inline-flex;align-items:center;gap:10px"><input type="radio" name="r" style="width:20px;height:20px;accent-color:#2B1408" checked> Radio</label>
+</div>
+<p class="cap">Field border #9A8A81 (3.3:1), 12px radius, 44px high. Labels sit above, 13/500. Help text 13px #6B5A52.</p>
+</section>
+
+<section class="card spec" aria-labelledby="c4">
+<h3 id="c4">Dropdown and tooltip</h3>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="position:relative;width:220px;height:250px">
+<button type="button" class="dd" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Last 7 days<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></button>
+<ul class="menu" style="top:48px;min-width:220px">
+<li><button type="button">Today</button></li>
+<li><button type="button" style="font-weight:600">Last 7 days<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></li>
+<li><button type="button">Last 30 days</button></li>
+<li><button type="button">Last 3 months</button></li>
+<li><button type="button">Custom range</button></li>
+</ul>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;max-width:290px">
+<div style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#5F5347">Unique visitors <button type="button" class="info" data-tip="Distinct visitors counted without cookies or IPs." aria-label="Distinct visitors counted without cookies or IPs."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></svg></button></div>
+<div style="padding:10px 12px;border-radius:10px;background:#2B1408;color:#fff;font-size:12px;line-height:1.45;box-shadow:0 8px 24px rgba(43,20,8,.25)">Tooltip: #2B1408, 12px, 10px radius. Opens on hover and keyboard focus. The same text is the button label.</div>
+</div>
+</div>
+<p class="cap">Menus: 14px radius, soft menu shadow, 38px rows. Escape closes. Every metric label carries a ? icon with its calculation.</p>
+</section>
+
+<section class="card spec" aria-labelledby="c5">
+<h3 id="c5">Checklist row</h3>
+<div>
+<div class="step" style="border-bottom:1px solid #F1ECE8"><span aria-hidden="true" style="width:22px;height:22px;border:1.5px solid #9A8A81;border-radius:6px;background:#fff"></span><div><div style="font-size:15px;font-weight:600">Add your site</div><div style="font-size:14px;color:#6B5A52">Enter the domain you want to measure.</div></div><a class="btn btn-primary btn-sm" href="AddSite.dc.html">Add site</a></div>
+<div class="step"><span aria-hidden="true" style="width:22px;height:22px;border-radius:6px;background:#0F5C4A;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><div style="font-size:15px;font-weight:600">Create your account</div><div style="font-size:14px;color:#6B5A52">Done.</div></div><span class="pill pill-ok">Done</span></div>
+</div>
+<p class="cap">Square 22px checkbox, bold title, one muted line, small action on the far right. The current step gets the dark button.</p>
+</section>
+
+<section class="card spec" aria-labelledby="c6">
+<h3 id="c6">Code block</h3>
+<div style="position:relative"><div class="code" tabindex="0" aria-label="Code sample" style="font-size:12.5px"><span class="t">&lt;script</span> <span class="a">defer</span> <span class="a">src</span>=<span class="s">"https://…/v/1.0.0/sc.js"</span>
+  <span class="a">integrity</span>=<span class="s">"sha384-…"</span> <span class="a">data-site</span>=<span class="s">"st_…"</span><span class="t">&gt;&lt;/script&gt;</span></div><button type="button" class="btn btn-sm" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>Copy</button></div>
+<p class="cap">IBM Plex Mono 13/1.75 on #2B1408. Copy button turns into a check for two seconds.</p>
+</section>
+
+<section class="card spec" aria-labelledby="c7">
+<h3 id="c7">Chart container</h3>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:500">Traffic over time</span><span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#5F5347"><span style="width:14px;height:3px;border-radius:2px;background:#FF9404"></span>Verified page views</span></div>
+<svg viewBox="0 0 480 140" preserveAspectRatio="none" width="100%" height="140" aria-hidden="true" style="display:block"><defs><linearGradient id="cmpFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9404" stop-opacity=".34"/><stop offset="1" stop-color="#FF9404" stop-opacity="0"/></linearGradient></defs><path d="M0,35 H480 M0,70 H480 M0,105 H480" stroke="#EFE9E5" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/><path d="M8,104 C60,92 96,50 150,66 S250,112 310,74 S420,28 472,42 V132 H8Z" fill="url(#cmpFill)"/><path d="M8,104 C60,92 96,50 150,66 S250,112 310,74 S420,28 472,42" fill="none" stroke="#FF9404" stroke-width="2.75" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+</div>
+<p class="cap">One smooth orange line, 2.75px, with a vertical gradient from 34% to 0. Hairline grid #EFE9E5, 11px muted axis labels. Blue #2F9FD0 is the comparison line.</p>
+</section>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:baseline;gap:12px"><h2 style="font-size:22px;font-weight:500;letter-spacing:-.4px">Live components</h2><span class="muted" style="font-size:14px">Imported with dc-import. Props are listed below.</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:1 1 320px;max-width:380px"><dc-import name="MetricCard" hint-size="100%,164px"></dc-import></div>
+<div style="flex:1 1 440px;max-width:520px"><dc-import name="RankedCard" hint-size="100%,440px"></dc-import></div>
+<div style="flex:1 1 440px;max-width:760px"><dc-import name="Banner" hint-size="100%,260px"></dc-import></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="width:248px;height:520px;overflow:hidden;border-radius:16px;background:#D7EAF1"><dc-import name="Sidebar" active="sites" hint-size="248px,520px"></dc-import></div>
+<div style="width:248px;height:520px;overflow:hidden;border-radius:16px;background:#D7EAF1"><dc-import name="Sidebar" active="home" signed-in="{{ false }}" hint-size="248px,520px"></dc-import></div>
+<p class="cap" style="max-width:360px;align-self:center">Sidebar, signed in (left) and guest (right). 248px wide, #D7EAF1, active item has a dark dot and bold weight. Coming soon items are greyed with a Soon pill.</p>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:baseline;gap:12px"><h2 style="font-size:22px;font-weight:500;letter-spacing:-.4px">Component API</h2><span class="muted" style="font-size:14px">Props for the shared components. Arrays and objects are passed as data.</span></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto">
+<table class="tbl">
+<thead><tr><th>Component</th><th>Props</th><th>Notes</th></tr></thead>
+<tbody>
+<sc-for list="{{ api }}" as="a" hint-placeholder-count="4">
+<tr><td style="font-weight:600;white-space:nowrap">{{ a.name }}</td><td class="mono" style="font-size:12.5px">{{ a.props }}</td><td style="color:#5F5347;font-size:14px">{{ a.note }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#6B5A52;border-top:1px solid #ECE5E0;padding-top:20px"><span>101·Analytics component sheet</span><span>Designed and developed by node101</span></footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      api: [
+        { name: 'Sidebar', props: 'active, signedIn, org, role', note: 'active is home, sites, events or settings. signedIn false shows the guest card.' },
+        { name: 'MetricCard', props: 'label, tip, value, format, delta, trend, sub, points', note: 'format is number, percent or duration. Counts up over 900ms and again when value changes. points is an array for the sparkline.' },
+        { name: 'RankedCard', props: 'title, tip, col1, col2, rows, tabs', note: 'rows are {label, value, pct, badge?, flag?, sub?}. Placeholders like {account} are highlighted. tabs is [{label, rows}] and adds a segmented switch.' },
+        { name: 'Banner', props: 'eyebrow, lead, em, body, cta, href', note: 'Sky-blue card with ring art. em is the italic semibold phrase in the headline.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

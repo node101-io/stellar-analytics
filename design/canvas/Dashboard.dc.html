@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#491B08}a:hover{color:#2B1408}
+:focus-visible{outline:2px solid #1D6FA0;outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6B5A52}
+.h1{font-size:30px;font-weight:500;letter-spacing:-.75px;line-height:1.15}
+.h2{font-size:36px;font-weight:400;letter-spacing:-.9px;line-height:1.12}
+.em{font-style:italic;font-weight:600}
+.muted{color:#7A6C65}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.disp{font-family:"101 Display","Unbounded","Syne",sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
+.logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
+.btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
+.btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:#fff;border:1px solid #ECE5E0;border-radius:16px;padding:24px}
+.lift{transition:transform .18s ease,box-shadow .18s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
+.iconbtn:hover{background:#F1ECE8;color:#2B1408}
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:none;color:#7A6C65;cursor:help;flex:none}
+.info:hover,.info:focus-visible{color:#2B1408}
+.info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:248px;padding:10px 12px;border-radius:10px;background:#2B1408;color:#fff;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40;box-shadow:0 8px 24px rgba(43,20,8,.25)}
+.info:hover::after,.info:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.input{display:block;width:100%;height:44px;padding:0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px}
+.input::placeholder{color:#7A6C65}
+.input:hover{border-color:#6B5A52}
+.flabel{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.fhelp{font-size:13px;color:#6B5A52;margin-top:6px}
+.dd{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#fff;border:1px solid #D9CEC7;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .15s}
+.dd:hover{border-color:#B8A9A0}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #E3DAD5;border-radius:14px;box-shadow:0 14px 36px rgba(43,20,8,.14);z-index:30}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;font-size:14px;text-align:left;cursor:pointer}
+.menu button:hover{background:#F5F1EE}
+.seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
+.seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
+.topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
+.crumb a{color:#6B5A52;text-decoration:none}.crumb a:hover{color:#2B1408;text-decoration:underline}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
+.tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
+.tbl tbody tr:hover td{background:#FBF9F7}
+.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
+.pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
+.skel{border-radius:12px;background:linear-gradient(90deg,#EEE8E4 0%,#F8F5F2 50%,#EEE8E4 100%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.fadein{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.panel{margin:0 12px 12px;padding:24px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.plot{position:relative;height:264px;cursor:crosshair;border-radius:8px}
+.ghost{border:1.5px dashed #BFD9E5;background:#F4FAFC;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-height:130px}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="sites" hint-size="248px,900px"></dc-import>
+<main class="panel" aria-busy="{{ isLoading }}">
+
+<div class="topbar">
+<button type="button" class="dd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>aquila.finance<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></button>
+<a class="btn btn-primary" href="AddSite.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5v14M5 12h14"/></svg>Add site</a>
+</div>
+<nav class="crumb" aria-label="Breadcrumb"><a href="Sites.dc.html">Sites</a><span aria-hidden="true">/</span><span aria-current="page" style="color:#491B08;font-weight:500">aquila.finance</span></nav>
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 24px;margin-bottom:28px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h1 class="h1">Aquila Finance</h1>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:#6B5A52"><span class="mono" style="color:#491B08">aquila.finance</span><span class="pill pill-ok"><span class="dotp" style="background:#1F9E82"></span>Verified</span><span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg>Stored in Frankfurt</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<div style="position:relative" onKeyDown="{{ ddKey }}">
+<button type="button" class="dd" aria-haspopup="true" aria-expanded="{{ ddOpen }}" onClick="{{ toggleDd }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>{{ rangeLabel }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ ddOpen }}" hint-placeholder-val="{{ false }}">
+<ul class="menu" aria-label="Date range">
+<sc-for list="{{ rangeOpts }}" as="o" hint-placeholder-count="5"><li><button type="button" onClick="{{ o.pick }}" style="font-weight:{{ o.weight }}"><span>{{ o.label }}</span><sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></sc-if></button></li></sc-for>
+</ul>
+</sc-if>
+</div>
+<div class="seg" role="group" aria-label="Traffic filter">
+<button type="button" aria-pressed="{{ verifiedOnly }}" onClick="{{ setVerified }}">Verified only</button>
+<button type="button" aria-pressed="{{ includeSuspect }}" onClick="{{ setInclude }}">Include suspect</button>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ isLive }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px">
+<dc-import name="MetricCard" label="Page views" tip="Every page load that reaches the tracker. One count per load, refreshes included." value="{{ pv }}" format="number" delta="12.4%" trend="up" sub="{{ prevLabel }}" points="{{ pvPts }}" hint-size="100%,164px"></dc-import>
+<dc-import name="MetricCard" label="Unique visitors" tip="Distinct visitors counted without cookies or IPs. A visitor is recognised for one day only, then forgotten." value="{{ uniq }}" format="number" delta="9.8%" trend="up" sub="{{ prevLabel }}" points="{{ uniqPts }}" hint-size="100%,164px"></dc-import>
+<dc-import name="MetricCard" label="Visits" tip="A visit is a run of page views by one visitor. It ends after 30 minutes without activity." value="{{ visits }}" format="number" delta="11.1%" trend="up" sub="{{ prevLabel }}" points="{{ visitsPts }}" hint-size="100%,164px"></dc-import>
+<dc-import name="MetricCard" label="Bounce rate" tip="Share of visits that viewed a single page and left. Lower is better." value="{{ bounce }}" format="percent" delta="2.3 pts" trend="down" sub="{{ prevLabel }}" points="{{ bouncePts }}" hint-size="100%,164px"></dc-import>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 240px;min-width:0"><dc-import name="MetricCard" label="Avg. session duration" tip="Average time between the first and last page view of a visit. Single-page visits count as zero." value="{{ dur }}" format="duration" delta="6.2%" trend="up" sub="{{ prevLabel }}" points="{{ durPts }}" hint-size="100%,164px"></dc-import></div>
+<section class="lift" style="flex:3 1 520px;min-width:0;background:#EAF4F8;border:1px solid #BFD9E5;border-radius:16px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center" aria-labelledby="sus">
+<svg width="132" height="132" viewBox="0 0 140 140" role="img" aria-label="{{ donutLabel }}" style="flex:none"><circle cx="70" cy="70" r="54" fill="none" stroke="#D3E6EE" stroke-width="16"/><circle cx="70" cy="70" r="54" fill="none" stroke="#2B1408" stroke-width="16" stroke-dasharray="{{ dashV }} {{ circ }}" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="54" fill="none" stroke="#FF9404" stroke-width="16" stroke-dasharray="{{ dashS }} {{ circ }}" stroke-dashoffset="{{ offS }}" transform="rotate(-90 70 70)"/></svg>
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#5F5347"><span id="sus">Suspect traffic share</span><button type="button" class="info" data-tip="Share of all traffic classified as suspect, such as automated or headless browsers. Suspect traffic is kept and shown next to verified counts." aria-label="Share of all traffic classified as suspect, such as automated or headless browsers. Suspect traffic is kept and shown next to verified counts."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></svg></button></div>
+<div class="num" style="font-size:34px;font-weight:500;line-height:1.1;letter-spacing:-.5px;color:#2B1408">{{ suspectPct }}</div>
+<p style="font-size:13px;color:#6B5A52;max-width:380px">Suspect traffic is kept and shown next to verified counts. It is never hidden.</p>
+</div>
+<ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:12px;flex:1 1 200px;min-width:180px">
+<li style="display:flex;align-items:center;gap:10px;font-size:14px"><span class="dotp" style="background:#2B1408"></span><span style="flex:1"><span class="pill pill-ok">Verified</span></span><span class="num" style="font-weight:500">{{ verifiedCount }}</span></li>
+<li style="display:flex;align-items:center;gap:10px;font-size:14px"><span class="dotp" style="background:#FF9404"></span><span style="flex:1"><span class="pill pill-warn">Suspect</span></span><span class="num" style="font-weight:500">{{ suspectCount }}</span></li>
+</ul>
+</section>
+</div>
+
+<section class="card" style="padding:24px 24px 18px;display:flex;flex-direction:column;gap:18px" aria-labelledby="tt">
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 id="tt" style="font-size:18px;font-weight:500;letter-spacing:-.2px">Traffic over time</h2><button type="button" class="info" data-tip="Page views per period. The orange line is verified traffic. The blue line is suspect traffic, shown when Include suspect is on." aria-label="Page views per period. The orange line is verified traffic. The blue line is suspect traffic, shown when Include suspect is on."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></svg></button></div>
+<div style="display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:#5F5347"><span style="display:inline-flex;align-items:center;gap:8px"><span style="width:14px;height:3px;border-radius:2px;background:#FF9404"></span>Verified page views</span><sc-if value="{{ includeSuspect }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:8px"><span style="width:14px;height:3px;border-radius:2px;background:#2F9FD0"></span>Suspect</span></sc-if></div>
+</header>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px">
+<div style="position:relative;height:264px" aria-hidden="true">
+<sc-for list="{{ yLabels }}" as="y" hint-placeholder-count="5"><span class="num" style="position:absolute;right:0;top:{{ y.top }}%;transform:translateY(-50%);font-size:11px;color:#6B5A52">{{ y.text }}</span></sc-for>
+</div>
+<div>
+<div class="plot" tabindex="0" role="group" aria-label="Traffic chart. Use the left and right arrow keys to inspect each point." onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" onKeyDown="{{ onKey }}">
+<svg viewBox="0 0 1000 264" preserveAspectRatio="none" width="100%" height="264" aria-hidden="true" style="display:block;overflow:visible">
+<defs><linearGradient id="trafficFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9404" stop-opacity=".34"/><stop offset="1" stop-color="#FF9404" stop-opacity="0"/></linearGradient></defs>
+<path d="{{ gridPath }}" fill="none" stroke="#EFE9E5" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="{{ areaPath }}" fill="url(#trafficFill)"/>
+<path d="{{ suspectPath }}" fill="none" stroke="#2F9FD0" stroke-width="2" stroke-opacity="{{ suspectOp }}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="{{ linePath }}" fill="none" stroke="#FF9404" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+<div style="position:absolute;top:0;bottom:0;width:1px;background:#BFD9E5;left:{{ hx }}%;pointer-events:none"></div>
+<div style="position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#FF9404;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(43,20,8,.3);left:{{ hx }}%;top:{{ hy }}%;pointer-events:none"></div>
+<div style="position:absolute;top:6px;left:{{ tipX }}%;transform:translateX(-50%);min-width:170px;padding:10px 12px;border-radius:12px;background:#2B1408;color:#fff;font-size:12px;box-shadow:0 10px 28px rgba(43,20,8,.25);pointer-events:none;display:flex;flex-direction:column;gap:6px">
+<div style="font-weight:600">{{ tipLabel }}</div>
+<div style="display:flex;justify-content:space-between;gap:16px"><span style="display:inline-flex;align-items:center;gap:6px"><span class="dotp" style="background:#FF9404"></span>Verified</span><span class="num">{{ tipV }}</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;opacity:{{ suspectOp }}"><span style="display:inline-flex;align-items:center;gap:6px"><span class="dotp" style="background:#2F9FD0"></span>Suspect</span><span class="num">{{ tipS }}</span></div>
+</div>
+</div>
+<div style="position:relative;height:28px;margin-top:6px" aria-hidden="true">
+<sc-for list="{{ xLabels }}" as="x" hint-placeholder-count="7"><span style="position:absolute;top:4px;left:{{ x.left }}%;transform:translateX(-50%);font-size:11px;color:#6B5A52;white-space:nowrap">{{ x.text }}</span></sc-for>
+</div>
+</div>
+</div>
+<div class="sr" aria-live="polite">{{ liveText }}</div>
+</section>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:20px">
+<dc-import name="RankedCard" title="Top pages" col1="Page" col2="Visitors" tip="Pages ranked by unique visitors. Wallet addresses, transaction hashes and similar IDs in paths are replaced by placeholders such as {account} before anything is stored." rows="{{ pages }}" hint-size="100%,440px"></dc-import>
+<dc-import name="RankedCard" title="Referrers" col1="Source" col2="Visitors" tip="Where visitors came from, taken from the referring site. Only the hostname is kept, never the full URL." rows="{{ referrers }}" hint-size="100%,440px"></dc-import>
+<dc-import name="RankedCard" title="Countries" col1="Country" col2="Visitors" tip="Country is derived from the request and the address is discarded immediately. We never store IPs." rows="{{ countries }}" hint-size="100%,440px"></dc-import>
+<dc-import name="RankedCard" title="Browsers, OS and devices" col1="Name" col2="Visitors" tip="Coarse browser, operating system and device class. No version strings or fingerprints are kept." tabs="{{ tech }}" hint-size="100%,440px"></dc-import>
+</div>
+
+<section class="card" style="padding:22px 24px 8px;display:flex;flex-direction:column;gap:6px" aria-labelledby="ce">
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px">
+<h2 id="ce" style="font-size:16px;font-weight:500">Custom events</h2><button type="button" class="info" data-tip="Named actions your site sends with the tracker, such as swap_completed. Counts only, never wallet addresses." aria-label="Named actions your site sends with the tracker, such as swap_completed. Counts only, never wallet addresses."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></svg></button>
+<span style="margin-left:auto;display:flex;align-items:center;gap:2px"><button type="button" class="iconbtn" aria-label="Search custom events"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="iconbtn" aria-label="Export custom events as CSV"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></button><a href="Events.dc.html" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;margin-left:10px">View all<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span>
+</header>
+<div style="overflow-x:auto">
+<table class="tbl">
+<thead><tr><th style="padding-left:0">Event</th><th style="text-align:right">Count</th><th style="text-align:right">Unique visitors</th><th style="width:130px">Trend</th></tr></thead>
+<tbody>
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="5">
+<tr><td class="mono" style="font-size:13px;padding-left:0">{{ e.name }}</td><td class="num" style="text-align:right;font-weight:500">{{ e.count }}</td><td class="num" style="text-align:right">{{ e.unique }}</td><td><svg width="104" height="30" viewBox="0 0 104 30" aria-hidden="true" style="display:block;overflow:visible"><path d="{{ e.line }}" fill="none" stroke="#2F9FD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:24px">
+<section style="position:relative;overflow:hidden;border-radius:20px;padding:64px 40px;background:linear-gradient(135deg,#C9E3EE,#E6F3F8);display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;color:#2B1408">
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="1.2"><circle cx="600" cy="260" r="64" stroke-opacity="0.80"/><circle cx="600" cy="260" r="128" stroke-opacity="0.73"/><circle cx="600" cy="260" r="192" stroke-opacity="0.66"/><circle cx="600" cy="260" r="256" stroke-opacity="0.59"/><circle cx="600" cy="260" r="320" stroke-opacity="0.52"/><circle cx="600" cy="260" r="384" stroke-opacity="0.45"/><circle cx="600" cy="260" r="448" stroke-opacity="0.38"/><circle cx="600" cy="260" r="512" stroke-opacity="0.31"/><circle cx="600" cy="260" r="576" stroke-opacity="0.24"/></svg>
+<div style="position:relative;display:inline-flex;align-items:center;gap:12px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.75);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase" role="status"><span class="pulse"></span>Listening for events</div>
+<h2 class="disp" style="position:relative;font-size:clamp(30px,3.6vw,48px);max-width:760px">Waiting for your first event…</h2>
+<p style="position:relative;max-width:520px;font-size:17px;color:#491B08">Open aquila.finance in a new tab. Your first page view shows up here within seconds.</p>
+<ul style="position:relative;list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<li class="pill pill-ok" style="height:28px;padding:0 12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Account created</li>
+<li class="pill pill-ok" style="height:28px;padding:0 12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Domain verified</li>
+<li class="pill" style="height:28px;padding:0 12px;background:rgba(255,255,255,.8);color:#2B1408"><span class="pulse" style="width:8px;height:8px"></span>First event</li>
+</ul>
+<div style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px">
+<a class="btn btn-primary" href="#open">Open aquila.finance<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>
+<button type="button" class="btn btn-secondary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>Copy snippet</button>
+</div>
+</section>
+<div>
+<div class="eyebrow" style="margin-bottom:12px">What you will see here</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px">
+<sc-for list="{{ ghosts }}" as="g" hint-placeholder-count="4"><div class="ghost"><span style="font-size:14px;font-weight:500;color:#5F5347">{{ g }}</span><span style="font-size:34px;font-weight:500;color:#417F9D;line-height:1.1" aria-label="No data yet">—</span><svg width="112" height="24" viewBox="0 0 112 24" aria-hidden="true"><path d="M2 12H110" stroke="#BFD9E5" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px" role="status" aria-label="Loading dashboard">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px">
+<sc-for list="{{ skel4 }}" as="k" hint-placeholder-count="4"><div style="background:#EAF4F8;border:1px solid #D3E6EE;border-radius:16px;padding:20px 22px;min-height:164px;display:flex;flex-direction:column;justify-content:space-between"><div class="skel" style="height:14px;width:110px"></div><div style="display:flex;justify-content:space-between;align-items:flex-end"><div class="skel" style="height:34px;width:120px"></div><div class="skel" style="height:34px;width:96px"></div></div><div class="skel" style="height:12px;width:150px"></div></div></sc-for>
+</div>
+<div class="card" style="padding:24px;display:flex;flex-direction:column;gap:20px"><div class="skel" style="height:18px;width:180px"></div><div class="skel" style="height:264px"></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:20px">
+<sc-for list="{{ skel2 }}" as="k" hint-placeholder-count="2"><div class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px"><div class="skel" style="height:18px;width:140px;margin-bottom:8px"></div><div class="skel" style="height:38px"></div><div class="skel" style="height:38px;width:82%"></div><div class="skel" style="height:38px;width:64%"></div><div class="skel" style="height:38px;width:46%"></div><div class="skel" style="height:38px;width:30%"></div></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<footer style="margin-top:48px;padding-top:20px;border-top:1px solid #ECE5E0;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:13px;color:#6B5A52"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>No cookies. No IPs stored. Data in Frankfurt.</span><span>Designed and developed by node101</span></footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+function smooth(vals, W, H, pad, lo, hi) {
+  var n = vals.length, pts = [], i, base = H - pad.b, top = pad.t;
+  for (i = 0; i < n; i++) {
+    pts.push([
+      pad.l + (n === 1 ? 0 : i * (W - pad.l - pad.r) / (n - 1)),
+      top + (base - top) * (1 - (vals[i] - lo) / ((hi - lo) || 1))
+    ]);
+  }
+  function f(v) { return v.toFixed(1); }
+  function clamp(y) { return Math.max(top, Math.min(base, y)); }
+  var d = 'M' + f(pts[0][0]) + ',' + f(pts[0][1]);
+  for (i = 0; i < n - 1; i++) {
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = clamp(p1[1] + (p2[1] - p0[1]) / 6);
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = clamp(p2[1] - (p3[1] - p1[1]) / 6);
+    d += ' C' + f(c1x) + ',' + f(c1y) + ' ' + f(c2x) + ',' + f(c2y) + ' ' + f(p2[0]) + ',' + f(p2[1]);
+  }
+  var area = d + ' L' + f(pts[n - 1][0]) + ',' + base + ' L' + f(pts[0][0]) + ',' + base + ' Z';
+  return { line: d, area: area, pts: pts };
+}
+
+var END = new Date(2026, 11, 2), DAY = 86400000;
+function fmtDay(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+function pad2(i) { return (i < 10 ? '0' : '') + i; }
+var RANGES = {
+  today: { label: 'Today', n: 24, target: 3380, seed: 1.1, prev: 'vs yesterday', lab: function (i) { return pad2(i) + ':00'; }, tip: function (i) { return 'Today, ' + pad2(i) + ':00'; }, every: 4 },
+  '7d': { label: 'Last 7 days', n: 7, target: 30694, seed: 0.4, prev: 'vs previous 7 days', lab: function (i) { return fmtDay(new Date(END - (6 - i) * DAY)); }, tip: function (i) { return fmtDay(new Date(END - (6 - i) * DAY)); }, every: 1 },
+  '30d': { label: 'Last 30 days', n: 30, target: 118400, seed: 2.3, prev: 'vs previous 30 days', lab: function (i) { return fmtDay(new Date(END - (29 - i) * DAY)); }, tip: function (i) { return fmtDay(new Date(END - (29 - i) * DAY)); }, every: 5 },
+  '3m': { label: 'Last 3 months', n: 13, target: 402300, seed: 3.1, prev: 'vs previous 3 months', lab: function (i) { return fmtDay(new Date(END - (12 - i) * 7 * DAY)); }, tip: function (i) { return 'Week of ' + fmtDay(new Date(END - (12 - i) * 7 * DAY)); }, every: 2 },
+  custom: { label: 'Custom range', n: 14, target: 61200, seed: 5.2, prev: 'vs previous period', lab: function (i) { return fmtDay(new Date(END - (13 - i) * DAY)); }, tip: function (i) { return fmtDay(new Date(END - (13 - i) * DAY)); }, every: 2 }
+};
+function series(r) {
+  var raw = [], i, sum = 0;
+  for (i = 0; i < r.n; i++) { var v = 1 + 0.2 * Math.sin(i * 0.85 + r.seed) + 0.09 * Math.sin(i * 2.1 + r.seed * 2) + 0.14 * i / r.n; raw.push(v); sum += v; }
+  var V = raw.map(function (v) { return Math.round(v / sum * r.target); });
+  var diff = r.target - V.reduce(function (a, b) { return a + b; }, 0);
+  V[V.length - 1] += diff;
+  var S = V.map(function (v, k) { return Math.round(v * (0.05 + 0.02 * Math.sin(k * 1.3 + r.seed))); });
+  return { V: V, S: S };
+}
+function niceStep(max) {
+  var raw = max / 4, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p;
+  var f = m <= 1 ? 1 : m <= 1.5 ? 1.5 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10;
+  return f * p;
+}
+function kfmt(v) { return v >= 1000 ? (v / 1000 % 1 === 0 ? v / 1000 : (v / 1000).toFixed(1)) + 'k' : String(v); }
+function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+function flagBg(code) {
+  var m = {
+    DE: 'linear-gradient(#000 0 33.3%,#DD0000 33.3% 66.6%,#FFCE00 66.6%)',
+    NL: 'linear-gradient(#AE1C28 0 33.3%,#fff 33.3% 66.6%,#21468B 66.6%)',
+    FR: 'linear-gradient(90deg,#002395 0 33.3%,#fff 33.3% 66.6%,#ED2939 66.6%)',
+    CH: 'linear-gradient(#fff,#fff) center/60% 18% no-repeat,linear-gradient(#fff,#fff) center/18% 60% no-repeat,#DA291C',
+    SG: 'linear-gradient(#EF3340 0 50%,#fff 50%)',
+    US: 'linear-gradient(#3C3B6E,#3C3B6E) 0 0/45% 54% no-repeat,repeating-linear-gradient(#B22234 0 7.7%,#fff 7.7% 15.4%)',
+    GB: 'linear-gradient(#C8102E,#C8102E) center/100% 20% no-repeat,linear-gradient(#C8102E,#C8102E) center/20% 100% no-repeat,linear-gradient(#fff,#fff) center/100% 36% no-repeat,linear-gradient(#fff,#fff) center/36% 100% no-repeat,#012169',
+    TR: 'radial-gradient(circle at 46% 50%,#E30A17 0 21%,transparent 22%),radial-gradient(circle at 40% 50%,#fff 0 30%,transparent 31%),#E30A17'
+  };
+  return m[code];
+}
+class Component extends DCLogic {
+  state = { range: '7d', include: true, ddOpen: false, hover: null };
+  renderVals() {
+    var self = this, mode = this.props.mode ?? 'live';
+    var key = this.state.range, r = RANGES[key], inc = this.state.include;
+    var ser = series(r), V = ser.V, S = ser.S, n = V.length;
+    var sumV = V.reduce(function (a, b) { return a + b; }, 0), sumS = S.reduce(function (a, b) { return a + b; }, 0);
+    var tot = inc ? sumV + sumS : sumV;
+    var visits = tot / 1.82, uniq = visits * 0.74;
+    var shown = V.map(function (v, i) { return inc ? v + S[i] : v; });
+    function scale(arr, f) { return arr.map(function (x) { return x * f; }); }
+    var bounce = inc ? 48.7 : 41.3, dur = inc ? 142 : 163;
+    var bounceBase = [43, 42, 44, 41, 40, 42, 39, 41, 40, 38, 41, 41].map(function (x) { return x + (inc ? 7.4 : 0); });
+    var durBase = [150, 158, 162, 155, 170, 166, 160, 172, 168, 175, 162, 163].map(function (x) { return x - (inc ? 21 : 0); });
+
+    var W = 1000, H = 264, pad = { l: 20, r: 20, t: 12, b: 12 };
+    var maxV = Math.max.apply(null, V);
+    var step = niceStep(maxV * 1.05), hi = step * 4;
+    var sp = smooth(V, W, H, pad, 0, hi), ss = smooth(S, W, H, pad, 0, hi);
+    var gridPath = '', yLabels = [], k;
+    for (k = 0; k <= 4; k++) {
+      var gy = pad.t + (H - pad.t - pad.b) * (1 - k / 4);
+      gridPath += 'M0,' + gy.toFixed(1) + ' L' + W + ',' + gy.toFixed(1) + ' ';
+      yLabels.push({ top: (gy / H * 100).toFixed(2), text: kfmt(step * k) });
+    }
+    var xLabels = [];
+    for (k = 0; k < n; k += r.every) { xLabels.push({ left: (sp.pts[k][0] / W * 100).toFixed(2), text: r.lab(k) }); }
+    var idx = this.state.hover == null ? Math.round((n - 1) * 0.7) : this.state.hover;
+    idx = Math.max(0, Math.min(n - 1, idx));
+    var hx = sp.pts[idx][0] / W * 100, hy = sp.pts[idx][1] / H * 100;
+    function setHover(i) { self.setState({ hover: Math.max(0, Math.min(n - 1, i)) }); }
+    function idxFromEvent(e) {
+      var box = e.currentTarget.getBoundingClientRect();
+      var x = (e.clientX - box.left) / box.width * W;
+      return Math.round((x - pad.l) / (W - pad.l - pad.r) * (n - 1));
+    }
+    var order = ['today', '7d', '30d', '3m', 'custom'];
+    var rangeOpts = order.map(function (id) {
+      return { label: RANGES[id].label, on: id === key, weight: id === key ? 600 : 400, pick: function () { self.setState({ range: id, ddOpen: false, hover: null }); } };
+    });
+    var sf = sumS / (sumS + sumV), C = 2 * Math.PI * 54;
+    function mini(arr) { var lo = Math.min.apply(null, arr), hi2 = Math.max.apply(null, arr), p = (hi2 - lo) * 0.14 || 1; return smooth(arr, 104, 30, { l: 2, r: 3, t: 4, b: 4 }, lo - p, hi2 + p).line; }
+    var evRaw = [
+      ['connect_wallet_clicked', '3,842', '2,611', [30, 34, 33, 38, 41, 39, 46, 50]],
+      ['swap_started', '2,917', '1,904', [22, 25, 24, 27, 30, 29, 33, 35]],
+      ['swap_completed', '1,226', '874', [12, 11, 13, 14, 13, 16, 15, 18]],
+      ['trustline_added', '688', '514', [9, 8, 10, 9, 11, 10, 9, 12]],
+      ['docs_opened', '431', '390', [6, 7, 5, 8, 7, 9, 8, 7]]
+    ];
+    var rows = function (list, withFlag) {
+      return list.map(function (x) { var o = { label: x[0], value: x[1], pct: x[2] }; if (x[3]) o.badge = x[3]; if (withFlag) { o.flag = flagBg(x[0]); o.sub = x[3]; delete o.badge; } return o; });
+    };
+    var countries = [['DE', '3,120', 100, 'Germany'], ['US', '2,214', 71, 'United States'], ['TR', '1,380', 44, 'Türkiye'], ['NL', '905', 29, 'Netherlands'], ['GB', '840', 27, 'United Kingdom'], ['FR', '622', 20, 'France'], ['SG', '488', 16, 'Singapore'], ['CH', '365', 12, 'Switzerland']];
+    return {
+      isLive: mode === 'live', isEmpty: mode === 'empty', isLoading: mode === 'loading',
+      rangeLabel: r.label, ddOpen: this.state.ddOpen, rangeOpts: rangeOpts,
+      toggleDd: function () { self.setState({ ddOpen: !self.state.ddOpen }); },
+      ddKey: function (e) { if (e.key === 'Escape') self.setState({ ddOpen: false }); },
+      verifiedOnly: !inc, includeSuspect: inc,
+      setVerified: function () { self.setState({ include: false }); },
+      setInclude: function () { self.setState({ include: true }); },
+      prevLabel: r.prev,
+      pv: tot, uniq: uniq, visits: visits, bounce: bounce, dur: dur,
+      pvPts: shown, uniqPts: scale(shown, 0.74 / 1.82), visitsPts: scale(shown, 1 / 1.82), bouncePts: bounceBase, durPts: durBase,
+      circ: C.toFixed(2), dashV: ((1 - sf) * C).toFixed(2), dashS: (sf * C).toFixed(2), offS: (-(1 - sf) * C).toFixed(2),
+      suspectPct: (sf * 100).toFixed(1) + '%', verifiedCount: fmt(sumV), suspectCount: fmt(sumS),
+      donutLabel: 'Suspect traffic is ' + (sf * 100).toFixed(1) + ' percent of all page views',
+      gridPath: gridPath, linePath: sp.line, areaPath: sp.area, suspectPath: ss.line, suspectOp: inc ? 1 : 0,
+      yLabels: yLabels, xLabels: xLabels, hx: hx.toFixed(2), hy: hy.toFixed(2),
+      tipX: Math.max(14, Math.min(86, hx)).toFixed(2), tipLabel: r.tip(idx), tipV: fmt(V[idx]), tipS: fmt(S[idx]),
+      liveText: r.tip(idx) + ': ' + fmt(V[idx]) + ' verified page views' + (inc ? ', ' + fmt(S[idx]) + ' suspect' : ''),
+      onMove: function (e) { setHover(idxFromEvent(e)); },
+      onLeave: function () { self.setState({ hover: null }); },
+      onKey: function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); setHover(idx + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setHover(idx - 1); }
+        if (e.key === 'Escape') { self.setState({ hover: null }); }
+      },
+      pages: rows([['/', '7,214', 100], ['/swap', '5,482', 76], ['/pools', '2,806', 39], ['/account/{account}', '2,174', 30, 'normalized'], ['/tx/{hash}', '1,061', 15, 'normalized'], ['/assets/{asset}', '884', 12, 'normalized'], ['/docs/getting-started', '644', 9]]),
+      referrers: rows([['Direct / none', '5,930', 100], ['google.com', '2,412', 41], ['x.com', '1,288', 22], ['stellar.org', '904', 15], ['lobstr.co', '611', 10], ['reddit.com', '402', 7], ['t.me', '288', 5]]),
+      countries: rows(countries, true),
+      tech: [
+        { label: 'Browsers', rows: rows([['Chrome', '6,730', 100], ['Safari', '2,884', 43], ['Firefox', '1,512', 22], ['Edge', '868', 13], ['Samsung Internet', '312', 5]]) },
+        { label: 'OS', rows: rows([['Windows', '4,512', 100], ['macOS', '3,350', 74], ['Android', '2,214', 49], ['iOS', '1,544', 34], ['Linux', '860', 19]]) },
+        { label: 'Devices', rows: rows([['Desktop', '8,020', 100], ['Mobile', '4,060', 51], ['Tablet', '400', 5]]) }
+      ],
+      events: evRaw.map(function (e) { return { name: e[0], count: e[1], unique: e[2], line: mini(e[3]) }; }),
+      ghosts: ['Page views', 'Unique visitors', 'Visits', 'Bounce rate'],
+      skel4: [1, 2, 3, 4], skel2: [1, 2]
+    };
+  }
+}
+</script>
+</body>
+</html>

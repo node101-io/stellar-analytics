@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sites</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#491B08}a:hover{color:#2B1408}
+:focus-visible{outline:2px solid #1D6FA0;outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6B5A52}
+.h1{font-size:30px;font-weight:500;letter-spacing:-.75px;line-height:1.15}
+.h2{font-size:36px;font-weight:400;letter-spacing:-.9px;line-height:1.12}
+.em{font-style:italic;font-weight:600}
+.muted{color:#7A6C65}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.disp{font-family:"101 Display","Unbounded","Syne",sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
+.logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
+.btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
+.btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:#fff;border:1px solid #ECE5E0;border-radius:16px;padding:24px}
+.lift{transition:transform .18s ease,box-shadow .18s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
+.iconbtn:hover{background:#F1ECE8;color:#2B1408}
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:none;color:#7A6C65;cursor:help;flex:none}
+.info:hover,.info:focus-visible{color:#2B1408}
+.info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:248px;padding:10px 12px;border-radius:10px;background:#2B1408;color:#fff;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40;box-shadow:0 8px 24px rgba(43,20,8,.25)}
+.info:hover::after,.info:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.input{display:block;width:100%;height:44px;padding:0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px}
+.input::placeholder{color:#7A6C65}
+.input:hover{border-color:#6B5A52}
+.flabel{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.fhelp{font-size:13px;color:#6B5A52;margin-top:6px}
+.dd{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#fff;border:1px solid #D9CEC7;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .15s}
+.dd:hover{border-color:#B8A9A0}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #E3DAD5;border-radius:14px;box-shadow:0 14px 36px rgba(43,20,8,.14);z-index:30}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;font-size:14px;text-align:left;cursor:pointer}
+.menu button:hover{background:#F5F1EE}
+.seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
+.seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
+.topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
+.crumb a{color:#6B5A52;text-decoration:none}.crumb a:hover{color:#2B1408;text-decoration:underline}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
+.tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
+.tbl tbody tr:hover td{background:#FBF9F7}
+.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
+.pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
+.skel{border-radius:12px;background:linear-gradient(90deg,#EEE8E4 0%,#F8F5F2 50%,#EEE8E4 100%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.fadein{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.panel{margin:0 12px 12px;padding:24px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="sites" hint-size="248px,900px"></dc-import>
+<main class="panel">
+
+<div class="topbar"><a class="btn btn-primary" href="AddSite.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5v14M5 12h14"/></svg>Add site</a></div>
+<nav class="crumb" aria-label="Breadcrumb"><a href="Home.dc.html">Sites</a><span aria-hidden="true">/</span><span aria-current="page" style="color:#491B08;font-weight:500">All sites</span></nav>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin-bottom:32px">
+<div style="display:flex;flex-direction:column;gap:8px"><h1 class="h1">Your sites.</h1><p style="color:#6B5A52">3 sites. 1 is waiting for its DNS record.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<div class="seg" role="group" aria-label="Filter sites"><a href="Sites.dc.html" aria-current="true">All 3</a><a href="Sites.dc.html">Verified 2</a><a href="Sites.dc.html">Pending 1</a></div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:24px">
+<sc-for list="{{ sites }}" as="s" hint-placeholder-count="3">
+<article class="card lift" style="display:flex;flex-direction:column;gap:22px;padding:24px;min-width:0">
+<header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div style="display:flex;gap:12px;align-items:center;min-width:0">
+<span aria-hidden="true" style="width:40px;height:40px;border-radius:12px;background:#EAF4F8;border:1px solid #BFD9E5;color:#1D6FA0;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none">{{ s.letter }}</span>
+<div style="min-width:0"><h2 style="font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="{{ s.href }}" style="text-decoration:none">{{ s.domain }}</a></h2><div style="font-size:13px;color:#6B5A52">{{ s.name }}</div></div>
+</div>
+<span class="pill" style="background:{{ s.pillBg }};color:{{ s.pillFg }}"><span class="dotp" style="background:{{ s.dot }}"></span>{{ s.status }}</span>
+</header>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="eyebrow" style="display:flex;align-items:center;gap:6px">Visitors, last 7 days <button type="button" class="info" data-tip="Unique visitors in the last 7 days. Verified traffic only." aria-label="Unique visitors in the last 7 days. Verified traffic only."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></svg></button></div>
+<sc-if value="{{ s.hasData }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+<span class="num" style="font-size:32px;font-weight:500;letter-spacing:-.6px;line-height:1.1;color:#2B1408">{{ s.visitors }}</span>
+<svg width="130" height="44" viewBox="0 0 130 44" aria-hidden="true" style="flex:none;overflow:visible"><path d="{{ s.area }}" fill="#2F9FD0" fill-opacity=".1"/><path d="{{ s.line }}" fill="none" stroke="#2F9FD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="{{ s.lx }}" cy="{{ s.ly }}" r="3.2" fill="#2F9FD0" stroke="#fff" stroke-width="1.5"/></svg>
+</div>
+</sc-if>
+<sc-if value="{{ s.noData }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+<span style="font-size:32px;font-weight:500;line-height:1.1;color:#7A6C65">0</span>
+<svg width="130" height="44" viewBox="0 0 130 44" aria-hidden="true" style="flex:none"><path d="M2 34H128" stroke="#BFD9E5" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg>
+</div>
+<p style="font-size:13px;color:#6B5A52">No data yet. Add the TXT record to start counting.</p>
+</sc-if>
+</div>
+<footer style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;border-top:1px solid #F1ECE8">
+<span style="font-size:13px;color:#6B5A52">Added {{ s.added }}</span>
+<a class="btn btn-sm {{ s.cls }}" href="{{ s.ctaHref }}">{{ s.cta }}</a>
+</footer>
+</article>
+</sc-for>
+
+<a class="lift" href="AddSite.dc.html" style="position:relative;overflow:hidden;min-height:260px;border:1.5px dashed #9A8A81;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#491B08;background:#FCFDFE">
+<svg viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true" fill="none" stroke="#C3DCE8" stroke-width="1.2"><circle cx="200" cy="130" r="42" stroke-opacity="0.90"/><circle cx="200" cy="130" r="84" stroke-opacity="0.83"/><circle cx="200" cy="130" r="126" stroke-opacity="0.76"/><circle cx="200" cy="130" r="168" stroke-opacity="0.69"/><circle cx="200" cy="130" r="210" stroke-opacity="0.62"/><circle cx="200" cy="130" r="252" stroke-opacity="0.55"/></svg>
+<span style="position:relative;width:44px;height:44px;border-radius:50%;background:#2B1408;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5v14M5 12h14"/></svg></span>
+<span style="position:relative;font-size:16px;font-weight:600">Add another site</span>
+<span style="position:relative;font-size:13px;color:#6B5A52">One script tag. One DNS record.</span>
+</a>
+</div>
+
+<footer style="margin-top:48px;padding-top:20px;border-top:1px solid #ECE5E0;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:13px;color:#6B5A52"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>No cookies. No IPs stored. Data in Frankfurt.</span><span>Designed and developed by node101</span></footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1020}}'>
+function smooth(vals, W, H, pad, lo, hi) {
+  var n = vals.length, pts = [], i, base = H - pad.b, top = pad.t;
+  for (i = 0; i < n; i++) {
+    pts.push([
+      pad.l + (n === 1 ? 0 : i * (W - pad.l - pad.r) / (n - 1)),
+      top + (base - top) * (1 - (vals[i] - lo) / ((hi - lo) || 1))
+    ]);
+  }
+  function f(v) { return v.toFixed(1); }
+  function clamp(y) { return Math.max(top, Math.min(base, y)); }
+  var d = 'M' + f(pts[0][0]) + ',' + f(pts[0][1]);
+  for (i = 0; i < n - 1; i++) {
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = clamp(p1[1] + (p2[1] - p0[1]) / 6);
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = clamp(p2[1] - (p3[1] - p1[1]) / 6);
+    d += ' C' + f(c1x) + ',' + f(c1y) + ' ' + f(c2x) + ',' + f(c2y) + ' ' + f(p2[0]) + ',' + f(p2[1]);
+  }
+  var area = d + ' L' + f(pts[n - 1][0]) + ',' + base + ' L' + f(pts[0][0]) + ',' + base + ' Z';
+  return { line: d, area: area, pts: pts };
+}
+
+class Component extends DCLogic {
+  renderVals() {
+    var raw = [
+      { domain: 'aquila.finance', name: 'Aquila Finance', series: [1380, 1520, 1460, 1710, 1640, 1890, 1930, 1770, 2040], visitors: '12,480', added: '14 Nov 2026', status: 'Verified', ok: true },
+      { domain: 'app.aquila.finance', name: 'Aquila App', series: [520, 610, 580, 690, 640, 760, 720, 810, 790], visitors: '4,906', added: '14 Nov 2026', status: 'Verified', ok: true },
+      { domain: 'testnet.aquila.finance', name: 'Aquila Testnet', series: null, visitors: '0', added: '1 Dec 2026', status: 'Pending DNS', ok: false }
+    ];
+    var sites = raw.map(function (r) {
+      var o = {
+        domain: r.domain, name: r.name, letter: r.domain.charAt(0).toUpperCase(), visitors: r.visitors, added: r.added, status: r.status,
+        pillBg: r.ok ? '#E3F2EE' : '#FFEBD0', pillFg: r.ok ? '#0F5C4A' : '#8A4B00', dot: r.ok ? '#1F9E82' : '#FF9404',
+        hasData: r.ok, noData: !r.ok,
+        href: r.ok ? 'Dashboard.dc.html' : 'AddSiteVerify.dc.html',
+        cta: r.ok ? 'Open dashboard' : 'Verify now', cls: r.ok ? 'btn-secondary' : 'btn-primary',
+        ctaHref: r.ok ? 'Dashboard.dc.html' : 'AddSiteVerify.dc.html'
+      };
+      if (r.series) {
+        var lo = Math.min.apply(null, r.series), hi = Math.max.apply(null, r.series), p = (hi - lo) * 0.12;
+        var sp = smooth(r.series, 130, 44, { l: 2, r: 5, t: 5, b: 5 }, lo - p, hi + p);
+        var last = sp.pts[sp.pts.length - 1];
+        o.line = sp.line; o.area = sp.area; o.lx = last[0].toFixed(1); o.ly = last[1].toFixed(1);
+      }
+      return o;
+    });
+    return { sites: sites };
+  }
+}
+</script>
+</body>
+</html>

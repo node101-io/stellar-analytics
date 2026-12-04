@@ -1,0 +1,262 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-02T09:00:00Z"
+ },
+ "title": "101·Analytics",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "1 · Login and create account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LoginTotp.dc.html": {
+   "x": 1560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "1b · TOTP step",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Home.dc.html": {
+   "x": 3120,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "2 · Home, get started",
+   "expand": "fill"
+  },
+  "Sites.dc.html": {
+   "x": 0,
+   "y": 1600,
+   "w": 1440,
+   "h": 1020,
+   "title": "3 · Sites list",
+   "expand": "fill"
+  },
+  "AddSite.dc.html": {
+   "x": 1560,
+   "y": 1600,
+   "w": 1440,
+   "h": 1060,
+   "title": "4a · Add site, domain",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AddSiteInstall.dc.html": {
+   "x": 3120,
+   "y": 1600,
+   "w": 1440,
+   "h": 1240,
+   "title": "4b · Add site, script tag",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AddSiteVerify.dc.html": {
+   "x": 4680,
+   "y": 1600,
+   "w": 1440,
+   "h": 1240,
+   "title": "4c · Add site, verify DNS",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Dashboard.dc.html": {
+   "x": 0,
+   "y": 3200,
+   "w": 1440,
+   "h": 2700,
+   "title": "5 · Site dashboard",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DashboardEmpty.dc.html": {
+   "x": 1560,
+   "y": 3200,
+   "w": 1440,
+   "h": 1500,
+   "title": "8a · Dashboard, empty",
+   "expand": "fill"
+  },
+  "DashboardLoading.dc.html": {
+   "x": 3120,
+   "y": 3200,
+   "w": 1440,
+   "h": 1560,
+   "title": "8b · Dashboard, loading",
+   "expand": "fill"
+  },
+  "Events.dc.html": {
+   "x": 0,
+   "y": 6260,
+   "w": 1440,
+   "h": 1240,
+   "title": "6 · Custom events",
+   "expand": "fill"
+  },
+  "Settings.dc.html": {
+   "x": 1560,
+   "y": 6260,
+   "w": 1440,
+   "h": 2060,
+   "title": "7 · Settings",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mobile.dc.html": {
+   "x": 0,
+   "y": 8680,
+   "w": 390,
+   "h": 3400,
+   "title": "5m · Mobile dashboard",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileMenu.dc.html": {
+   "x": 510,
+   "y": 8680,
+   "w": 390,
+   "h": 900,
+   "title": "5m · Mobile, menu open",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tokens.dc.html": {
+   "x": 0,
+   "y": 12440,
+   "w": 1440,
+   "h": 3300,
+   "title": "Token sheet",
+   "expand": "fill"
+  },
+  "Components.dc.html": {
+   "x": 1560,
+   "y": 12440,
+   "w": 1440,
+   "h": 2900,
+   "title": "Component sheet",
+   "expand": "fill"
+  },
+  "Sidebar.dc.html": {
+   "x": 0,
+   "y": 16100,
+   "w": 248,
+   "h": 900,
+   "title": "Sidebar"
+  },
+  "MetricCard.dc.html": {
+   "x": 368,
+   "y": 16100,
+   "w": 360,
+   "h": 200,
+   "title": "Metric tile"
+  },
+  "Banner.dc.html": {
+   "x": 848,
+   "y": 16100,
+   "w": 760,
+   "h": 260,
+   "title": "Banner"
+  },
+  "RankedCard.dc.html": {
+   "x": 1728,
+   "y": 16100,
+   "w": 520,
+   "h": 560,
+   "title": "Ranked table card"
+  },
+  "AuthCard.dc.html": {
+   "x": 2368,
+   "y": 16100,
+   "w": 460,
+   "h": 640,
+   "title": "Auth card",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "LoginTotp.dc.html",
+  "Home.dc.html",
+  "Sites.dc.html",
+  "AddSite.dc.html",
+  "AddSiteInstall.dc.html",
+  "AddSiteVerify.dc.html",
+  "Dashboard.dc.html",
+  "DashboardEmpty.dc.html",
+  "DashboardLoading.dc.html",
+  "Events.dc.html",
+  "Settings.dc.html",
+  "Mobile.dc.html",
+  "MobileMenu.dc.html",
+  "Tokens.dc.html",
+  "Components.dc.html",
+  "Sidebar.dc.html",
+  "MetricCard.dc.html",
+  "Banner.dc.html",
+  "RankedCard.dc.html",
+  "AuthCard.dc.html"
+ ],
+ "notes": {
+  "n1": {
+   "x": 0,
+   "y": -300,
+   "text": "1 · Sign in and get started",
+   "kind": "title1",
+   "maxW": 4560
+  },
+  "n2": {
+   "x": 0,
+   "y": 1300,
+   "text": "2 · Sites and the add-site flow",
+   "kind": "title1",
+   "maxW": 6120
+  },
+  "n3": {
+   "x": 0,
+   "y": 2900,
+   "text": "3 · Site dashboard: live, empty, loading",
+   "kind": "title1",
+   "maxW": 4560
+  },
+  "n4": {
+   "x": 0,
+   "y": 5960,
+   "text": "4 · Custom events and settings",
+   "kind": "title1",
+   "maxW": 3000
+  },
+  "n5": {
+   "x": 0,
+   "y": 8380,
+   "text": "5 · Mobile",
+   "kind": "title1",
+   "maxW": 900
+  },
+  "n6": {
+   "x": 0,
+   "y": 12140,
+   "text": "6 · Tokens and components",
+   "kind": "title1",
+   "maxW": 3000
+  },
+  "n7": {
+   "x": 0,
+   "y": 15800,
+   "text": "7 · Shared components",
+   "kind": "title1",
+   "maxW": 2828
+  }
+ },
+ "designSystems": []
+}

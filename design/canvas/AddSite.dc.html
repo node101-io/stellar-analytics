@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add site</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#491B08}a:hover{color:#2B1408}
+:focus-visible{outline:2px solid #1D6FA0;outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6B5A52}
+.h1{font-size:30px;font-weight:500;letter-spacing:-.75px;line-height:1.15}
+.h2{font-size:36px;font-weight:400;letter-spacing:-.9px;line-height:1.12}
+.em{font-style:italic;font-weight:600}
+.muted{color:#7A6C65}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.disp{font-family:"101 Display","Unbounded","Syne",sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
+.logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
+.btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
+.btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:#fff;border:1px solid #ECE5E0;border-radius:16px;padding:24px}
+.lift{transition:transform .18s ease,box-shadow .18s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
+.iconbtn:hover{background:#F1ECE8;color:#2B1408}
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:none;color:#7A6C65;cursor:help;flex:none}
+.info:hover,.info:focus-visible{color:#2B1408}
+.info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:248px;padding:10px 12px;border-radius:10px;background:#2B1408;color:#fff;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40;box-shadow:0 8px 24px rgba(43,20,8,.25)}
+.info:hover::after,.info:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.input{display:block;width:100%;height:44px;padding:0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px}
+.input::placeholder{color:#7A6C65}
+.input:hover{border-color:#6B5A52}
+.flabel{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.fhelp{font-size:13px;color:#6B5A52;margin-top:6px}
+.dd{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#fff;border:1px solid #D9CEC7;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .15s}
+.dd:hover{border-color:#B8A9A0}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #E3DAD5;border-radius:14px;box-shadow:0 14px 36px rgba(43,20,8,.14);z-index:30}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;font-size:14px;text-align:left;cursor:pointer}
+.menu button:hover{background:#F5F1EE}
+.seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
+.seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
+.topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
+.crumb a{color:#6B5A52;text-decoration:none}.crumb a:hover{color:#2B1408;text-decoration:underline}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
+.tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
+.tbl tbody tr:hover td{background:#FBF9F7}
+.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
+.pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
+.skel{border-radius:12px;background:linear-gradient(90deg,#EEE8E4 0%,#F8F5F2 50%,#EEE8E4 100%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.fadein{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.panel{margin:0 12px 12px;padding:24px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.field{display:flex;align-items:stretch;background:#fff;border:1px solid #9A8A81;border-radius:12px;overflow:hidden}
+.field:hover{border-color:#6B5A52}
+.field:focus-within{outline:2px solid #1D6FA0;outline-offset:2px}
+.field span{display:flex;align-items:center;padding:0 12px;background:#F5F1EE;color:#6B5A52;font-size:14px;border-right:1px solid #D9CEC7}
+.field input{flex:1;min-width:0;height:42px;padding:0 14px;border:0;background:#fff;font-size:15px;outline:none}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="sites" hint-size="248px,900px"></dc-import>
+<main class="panel">
+
+<div class="topbar"><a class="btn btn-secondary" href="Sites.dc.html">Cancel</a></div>
+<nav class="crumb" aria-label="Breadcrumb"><a href="Sites.dc.html">Sites</a><span aria-hidden="true">/</span><span aria-current="page" style="color:#491B08;font-weight:500">Add site</span></nav>
+<h1 class="h2" style="max-width:760px;margin-bottom:32px">Add your site. <span class="em">See your first visitor in 2 minutes.</span></h1>
+
+<ol aria-label="Progress" style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 0;align-items:center;margin-bottom:28px">
+<sc-for list="{{ stepper }}" as="s" hint-placeholder-count="3">
+<li style="display:flex;align-items:center" aria-current="{{ s.cur }}">
+<span style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:{{ s.bg }};color:{{ s.fg }};border-color:{{ s.bd }}"><sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{ s.notDone }}" hint-placeholder-val="{{ true }}">{{ s.n }}</sc-if></span><span style="font-size:15px;font-weight:{{ s.weight }}">{{ s.label }}</span></span>
+<sc-if value="{{ s.hasLine }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:56px;height:1px;background:#D9CEC7;margin:0 16px"></span></sc-if>
+</li>
+</sc-for>
+</ol>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<section class="card" style="flex:1 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{ show1 }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:20px;font-weight:600;letter-spacing:-.3px">Which site do you want to measure?</h2><p class="muted" style="font-size:15px">Use the hostname your visitors see, without a path.</p></div>
+<div><label class="flabel" for="dom">Domain</label><div class="field"><span>https://</span><input id="dom" type="text" value="{{ domain }}" onInput="{{ setDomain }}" placeholder="example.org" autocomplete="off"></div><p class="fhelp">Subdomains count as separate sites, so app.aquila.finance is added on its own.</p></div>
+<div><label class="flabel" for="sname">Site name <span class="muted" style="font-weight:400">(optional)</span></label><input id="sname" class="input" type="text" placeholder="Aquila App"><p class="fhelp">Only you and your team see this name.</p></div>
+<div style="display:flex;justify-content:flex-end"><button type="button" class="btn btn-primary" onClick="{{ go2 }}">Continue<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</sc-if>
+
+<sc-if value="{{ show2 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:20px;font-weight:600;letter-spacing:-.3px">Paste this before the closing head tag.</h2><p class="muted" style="font-size:15px">One tag, on every page you want to measure. No cookie banner needed.</p></div>
+<div style="position:relative">
+<div class="code" tabindex="0" aria-label="Script tag"><span class="t">&lt;script</span> <span class="a">defer</span>
+  <span class="a">src</span>=<span class="s">"https://analytics.node101.io/v/1.0.0/sc.js"</span>
+  <span class="a">integrity</span>=<span class="s">"sha384-N3rXk8vQp0LwZ2bYtHf5uJmEoA7cD1gS9iTq4PzVyKxWnB6lRhCeUd3MaFj0OsGt"</span>
+  <span class="a">crossorigin</span>=<span class="s">"anonymous"</span>
+  <span class="a">data-site</span>=<span class="s">"st_7Kq2Xm"</span><span class="t">&gt;&lt;/script&gt;</span></div>
+<button type="button" class="btn btn-sm" onClick="{{ copy }}" style="position:absolute;top:12px;right:12px;background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)"><sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Copied</sc-if><sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>Copy</sc-if></button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px">
+<div style="padding:14px 16px;border-radius:12px;background:#EAF4F8;border:1px solid #BFD9E5"><div class="eyebrow">Version</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">1.0.0, pinned</div></div>
+<div style="padding:14px 16px;border-radius:12px;background:#EAF4F8;border:1px solid #BFD9E5"><div class="eyebrow">Integrity</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">SHA-384 hash</div></div>
+<div style="padding:14px 16px;border-radius:12px;background:#EAF4F8;border:1px solid #BFD9E5"><div class="eyebrow">Site key</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">st_7Kq2Xm</div></div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:12px"><button type="button" class="btn btn-secondary" onClick="{{ go1 }}">Back</button><button type="button" class="btn btn-primary" onClick="{{ go3 }}">I added it<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</sc-if>
+
+<sc-if value="{{ show3 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:20px;font-weight:600;letter-spacing:-.3px">Add one TXT record at your DNS provider.</h2><p class="muted" style="font-size:15px">This proves the domain is yours. Nothing else changes on your site.</p></div>
+<div style="border:1px solid #ECE5E0;border-radius:14px;overflow-x:auto">
+<table class="tbl">
+<thead><tr><th>Type</th><th>Name</th><th>Value</th><th style="width:1px"><span class="sr">Copy</span></th></tr></thead>
+<tbody>
+<tr><td><span class="pill pill-sky">TXT</span></td><td class="mono" style="font-size:13px">_node101-verify</td><td class="mono" style="font-size:13px">node101-verify=7Kq2Xm4Zp9TbLw</td><td><button type="button" class="iconbtn" aria-label="Copy record value"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></td></tr>
+</tbody>
+</table>
+</div>
+
+<sc-if value="{{ vIdle }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:#FFF6E8;border:1px solid #FFD9A8" role="status"><span style="padding-top:6px"><span class="pulse"></span></span><div><div style="font-size:15px;font-weight:600">Waiting for DNS</div><div style="font-size:14px;color:#5F5347">We check every 30 seconds. DNS changes can take up to an hour to show up.</div></div></div>
+</sc-if>
+<sc-if value="{{ vChecking }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:#EAF4F8;border:1px solid #BFD9E5" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D6FA0" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="animation:spin .9s linear infinite;flex:none;margin-top:1px"><path d="M12 3a9 9 0 1 0 9 9" /></svg><div><div style="font-size:15px;font-weight:600">Checking now</div><div style="font-size:14px;color:#5F5347" class="mono">_node101-verify.{{ domain }}</div></div></div>
+</sc-if>
+<sc-if value="{{ vOk }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:#E3F2EE;border:1px solid #B5DDD1" role="status"><span style="width:24px;height:24px;border-radius:50%;background:#0F5C4A;color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><div style="font-size:15px;font-weight:600;color:#0F5C4A">Domain verified</div><div style="font-size:14px;color:#2F4B44">{{ domain }} is ready. Open your site once and the first event lands on your dashboard.</div></div></div>
+</sc-if>
+
+<div style="display:flex;justify-content:space-between;gap:12px">
+<button type="button" class="btn btn-secondary" onClick="{{ go2 }}">Back</button>
+<sc-if value="{{ notOk }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-primary" onClick="{{ verifyNow }}" disabled="{{ busy }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M20 11a8 8 0 0 0-14.5-3.8L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 3.8L20 15M20 20v-5h-5"/></svg>Verify now</button></sc-if>
+<sc-if value="{{ vOk }}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary" href="DashboardEmpty.dc.html">Go to dashboard<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></sc-if>
+</div>
+</sc-if>
+</section>
+
+<aside style="flex:0 1 340px;min-width:260px;display:flex;flex-direction:column;gap:16px">
+<div class="card" style="display:flex;flex-direction:column;gap:18px;padding:24px">
+<span class="eyebrow">Good to know</span>
+<div style="display:flex;gap:12px"><span style="color:#1D6FA0;padding-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><p style="font-size:14px">Subdomains are separate sites. Add each one on its own.</p></div>
+<div style="display:flex;gap:12px"><span style="color:#1D6FA0;padding-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><p style="font-size:14px">The script loads with defer, so it never blocks rendering.</p></div>
+<div style="display:flex;gap:12px"><span style="color:#1D6FA0;padding-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><p style="font-size:14px">Version and integrity hash are pinned. Browsers refuse a changed script.</p></div>
+<div style="display:flex;gap:12px"><span style="color:#1D6FA0;padding-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><p style="font-size:14px">No cookies, no IPs, no wallet addresses. No consent banner needed in EU, UK and CH.</p></div>
+</div>
+<a href="#docs" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:0 4px">Read the install guide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</aside>
+</div>
+
+<footer style="margin-top:48px;padding-top:20px;border-top:1px solid #ECE5E0;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:13px;color:#6B5A52"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>No cookies. No IPs stored. Data in Frankfurt.</span><span>Designed and developed by node101</span></footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  state = { step: null, verify: null, domain: 'app.aquila.finance', copied: false };
+  step() { return this.state.step ?? Number(this.props.step ?? 1); }
+  verify() { return this.state.verify ?? this.props.verify ?? 'idle'; }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._c); }
+  renderVals() {
+    var self = this, step = this.step(), v = this.verify();
+    var labels = ['Domain', 'Install script', 'Verify DNS'];
+    var stepper = labels.map(function (l, i) {
+      var n = i + 1, done = n < step || (n === 3 && step === 3 && v === 'ok'), active = n === step && !done;
+      return {
+        n: n, label: l, done: done, notDone: !done, hasLine: i < 2, cur: active ? 'step' : null,
+        weight: active ? 600 : 400,
+        bg: done ? '#0F5C4A' : (active ? '#2B1408' : '#fff'),
+        fg: done || active ? '#fff' : '#6B5A52',
+        bd: done ? '#0F5C4A' : (active ? '#2B1408' : '#9A8A81')
+      };
+    });
+    var snippet = '<script defer src="https://analytics.node101.io/v/1.0.0/sc.js" integrity="sha384-N3rXk8vQp0LwZ2bYtHf5uJmEoA7cD1gS9iTq4PzVyKxWnB6lRhCeUd3MaFj0OsGt" crossorigin="anonymous" data-site="st_7Kq2Xm"></' + 'script>';
+    return {
+      stepper: stepper, show1: step === 1, show2: step === 2, show3: step === 3,
+      domain: this.state.domain,
+      setDomain: function (e) { self.setState({ domain: e.target.value }); },
+      go1: function () { self.setState({ step: 1 }); },
+      go2: function () { self.setState({ step: 2 }); },
+      go3: function () { self.setState({ step: 3 }); },
+      copied: this.state.copied, notCopied: !this.state.copied,
+      copy: function () {
+        try { navigator.clipboard.writeText(snippet); } catch (e) {}
+        self.setState({ copied: true });
+        clearTimeout(self._c);
+        self._c = setTimeout(function () { self.setState({ copied: false }); }, 2000);
+      },
+      vIdle: v === 'idle', vChecking: v === 'checking', vOk: v === 'ok', notOk: v !== 'ok', busy: v === 'checking',
+      verifyNow: function () {
+        self.setState({ verify: 'checking', step: 3 });
+        clearTimeout(self._t);
+        self._t = setTimeout(function () { self.setState({ verify: 'ok' }); }, 1600);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

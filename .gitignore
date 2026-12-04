@@ -1,0 +1,25 @@
+# Planning and project notes stay local (all markdown)
+*.md
+
+# Dependencies and build output
+node_modules/
+dist/
+.output/
+.vinxi/
+.tanstack/
+.wrangler/
+coverage/
+
+# Env and local data (never commit secrets or stored data)
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-journal
+*.db
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log

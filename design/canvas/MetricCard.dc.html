@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metric tile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#491B08}a:hover{color:#2B1408}
+:focus-visible{outline:2px solid #1D6FA0;outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6B5A52}
+.h1{font-size:30px;font-weight:500;letter-spacing:-.75px;line-height:1.15}
+.h2{font-size:36px;font-weight:400;letter-spacing:-.9px;line-height:1.12}
+.em{font-style:italic;font-weight:600}
+.muted{color:#7A6C65}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.disp{font-family:"101 Display","Unbounded","Syne",sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
+.logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
+.btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
+.btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:#fff;border:1px solid #ECE5E0;border-radius:16px;padding:24px}
+.lift{transition:transform .18s ease,box-shadow .18s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
+.iconbtn:hover{background:#F1ECE8;color:#2B1408}
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:none;color:#7A6C65;cursor:help;flex:none}
+.info:hover,.info:focus-visible{color:#2B1408}
+.info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:248px;padding:10px 12px;border-radius:10px;background:#2B1408;color:#fff;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40;box-shadow:0 8px 24px rgba(43,20,8,.25)}
+.info:hover::after,.info:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.input{display:block;width:100%;height:44px;padding:0 14px;background:#fff;border:1px solid #9A8A81;border-radius:12px;font-size:15px}
+.input::placeholder{color:#7A6C65}
+.input:hover{border-color:#6B5A52}
+.flabel{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.fhelp{font-size:13px;color:#6B5A52;margin-top:6px}
+.dd{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#fff;border:1px solid #D9CEC7;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .15s}
+.dd:hover{border-color:#B8A9A0}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #E3DAD5;border-radius:14px;box-shadow:0 14px 36px rgba(43,20,8,.14);z-index:30}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;font-size:14px;text-align:left;cursor:pointer}
+.menu button:hover{background:#F5F1EE}
+.seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
+.seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
+.topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
+.crumb a{color:#6B5A52;text-decoration:none}.crumb a:hover{color:#2B1408;text-decoration:underline}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
+.tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
+.tbl tbody tr:hover td{background:#FBF9F7}
+.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
+.pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
+.skel{border-radius:12px;background:linear-gradient(90deg,#EEE8E4 0%,#F8F5F2 50%,#EEE8E4 100%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.fadein{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.panel{margin:0 12px 12px;padding:24px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</helmet>
+<div class="lift" style="background:#EAF4F8;border:1px solid #BFD9E5;border-radius:16px;padding:20px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:164px;color:#491B08">
+<div style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#5F5347">
+<span>{{ label }}</span>
+<button type="button" class="info" data-tip="{{ tip }}" aria-label="{{ tip }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></svg></button>
+</div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+<div><span class="sr">{{ ariaValue }}</span><div class="num" aria-hidden="true" style="font-size:34px;font-weight:500;line-height:1.1;letter-spacing:-.5px;color:#2B1408">{{ shownText }}</div></div>
+<svg width="112" height="40" viewBox="0 0 112 40" aria-hidden="true" style="flex:none;overflow:visible">
+<path d="{{ area }}" fill="#2F9FD0" fill-opacity=".1"/>
+<path d="{{ line }}" fill="none" stroke="#2F9FD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="{{ lx }}" cy="{{ ly }}" r="3.2" fill="#2F9FD0" stroke="#fff" stroke-width="1.5"/>
+</svg>
+</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#6B5A52">
+<span style="display:inline-flex;align-items:center;gap:3px;font-weight:500;color:{{ deltaColor }}">
+<sc-if value="{{ isUp }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 19V5M6 11l6-6 6 6"/></svg></sc-if>
+<sc-if value="{{ isDown }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5v14M6 13l6 6 6-6"/></svg></sc-if>
+{{ delta }}</span>
+<span>{{ sub }}</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"Page views"},"tip":{"editor":"text","default":"Every page load that reaches the tracker, one count per load."},"value":{"editor":"float","default":48210},"format":{"editor":"enum","default":"number","options":["number","percent","duration"]},"delta":{"editor":"text","default":"12.4%"},"trend":{"editor":"enum","default":"up","options":["up","down"]},"sub":{"editor":"text","default":"vs previous 7 days"},"points":{"editor":null},"$preview":{"width":360,"height":200}}'>
+function smooth(vals, W, H, pad, lo, hi) {
+  var n = vals.length, pts = [], i, base = H - pad.b, top = pad.t;
+  for (i = 0; i < n; i++) {
+    pts.push([
+      pad.l + (n === 1 ? 0 : i * (W - pad.l - pad.r) / (n - 1)),
+      top + (base - top) * (1 - (vals[i] - lo) / ((hi - lo) || 1))
+    ]);
+  }
+  function f(v) { return v.toFixed(1); }
+  function clamp(y) { return Math.max(top, Math.min(base, y)); }
+  var d = 'M' + f(pts[0][0]) + ',' + f(pts[0][1]);
+  for (i = 0; i < n - 1; i++) {
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = clamp(p1[1] + (p2[1] - p0[1]) / 6);
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = clamp(p2[1] - (p3[1] - p1[1]) / 6);
+    d += ' C' + f(c1x) + ',' + f(c1y) + ' ' + f(c2x) + ',' + f(c2y) + ' ' + f(p2[0]) + ',' + f(p2[1]);
+  }
+  var area = d + ' L' + f(pts[n - 1][0]) + ',' + base + ' L' + f(pts[0][0]) + ',' + base + ' Z';
+  return { line: d, area: area, pts: pts };
+}
+
+class Component extends DCLogic {
+  state = { shown: null };
+  componentDidMount() { this.run(this.val()); }
+  componentDidUpdate(prev) { if (prev.value !== this.props.value) this.run(this.val()); }
+  componentWillUnmount() { if (this._raf && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this._raf); }
+  val() { var v = Number(this.props.value); return isNaN(v) ? 48210 : v; }
+  run(to) {
+    var self = this, from = this.state.shown == null ? 0 : this.state.shown;
+    if (typeof window === 'undefined' || typeof requestAnimationFrame === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      this.setState({ shown: to }); return;
+    }
+    if (this._raf) cancelAnimationFrame(this._raf);
+    var t0 = null, dur = 900;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      self.setState({ shown: from + (to - from) * e });
+      if (k < 1) self._raf = requestAnimationFrame(step);
+    }
+    this._raf = requestAnimationFrame(step);
+  }
+  fmt(v) {
+    var f = this.props.format ?? 'number';
+    if (f === 'percent') return v.toFixed(1) + '%';
+    if (f === 'duration') { var s = Math.round(v); var m = Math.floor(s / 60); var r = s % 60; return m + 'm ' + (r < 10 ? '0' : '') + r + 's'; }
+    return Math.round(v).toLocaleString('en-US');
+  }
+  renderVals() {
+    var target = this.val();
+    var shown = this.state.shown == null ? target : this.state.shown;
+    var pts = this.props.points || [14, 18, 16, 22, 21, 27, 25, 31, 29, 36, 34, 41];
+    var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), pad = (hi - lo) * 0.12 || 1;
+    var sp = smooth(pts, 112, 40, { l: 2, r: 5, t: 5, b: 5 }, lo - pad, hi + pad);
+    var last = sp.pts[sp.pts.length - 1];
+    var trend = this.props.trend ?? 'up';
+    return {
+      label: this.props.label ?? 'Page views',
+      tip: this.props.tip ?? 'Every page load that reaches the tracker, one count per load.',
+      shownText: this.fmt(shown), ariaValue: this.fmt(target),
+      line: sp.line, area: sp.area, lx: last[0].toFixed(1), ly: last[1].toFixed(1),
+      delta: this.props.delta ?? '12.4%', sub: this.props.sub ?? 'vs previous 7 days',
+      isUp: trend === 'up', isDown: trend === 'down',
+      deltaColor: trend === 'up' ? '#0F5C4A' : '#6B5A52'
+    };
+  }
+}
+</script>
+</body>
+</html>
