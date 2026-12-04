@@ -9,12 +9,46 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppEventsRouteImport } from './routes/_app/events'
+import { Route as AppSettingsRouteImport } from './routes/_app/settings'
+import { Route as DevComponentsRouteImport } from './routes/dev/components'
 import { Route as DevTokensRouteImport } from './routes/dev/tokens'
+import { Route as AppSitesIndexRouteImport } from './routes/_app/sites.index'
+import { Route as AppSitesNewRouteImport } from './routes/_app/sites.new'
+import { Route as AppSitesSiteIdIndexRouteImport } from './routes/_app/sites.$siteId.index'
+import { Route as AppSitesSiteIdEventsRouteImport } from './routes/_app/sites.$siteId.events'
+import { Route as AppSitesSiteIdSettingsRouteImport } from './routes/_app/sites.$siteId.settings'
 
-const IndexRoute = IndexRouteImport.update({
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEventsRoute = AppEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const DevComponentsRoute = DevComponentsRouteImport.update({
+  id: '/dev/components',
+  path: '/dev/components',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevTokensRoute = DevTokensRouteImport.update({
@@ -22,40 +56,165 @@ const DevTokensRoute = DevTokensRouteImport.update({
   path: '/dev/tokens',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppSitesIndexRoute = AppSitesIndexRouteImport.update({
+  id: '/sites/',
+  path: '/sites/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSitesNewRoute = AppSitesNewRouteImport.update({
+  id: '/sites/new',
+  path: '/sites/new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSitesSiteIdIndexRoute = AppSitesSiteIdIndexRouteImport.update({
+  id: '/sites/$siteId/',
+  path: '/sites/$siteId/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSitesSiteIdEventsRoute = AppSitesSiteIdEventsRouteImport.update({
+  id: '/sites/$siteId/events',
+  path: '/sites/$siteId/events',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSitesSiteIdSettingsRoute = AppSitesSiteIdSettingsRouteImport.update({
+  id: '/sites/$siteId/settings',
+  path: '/sites/$siteId/settings',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/login': typeof LoginRoute
+  '/events': typeof AppEventsRoute
+  '/settings': typeof AppSettingsRoute
+  '/dev/components': typeof DevComponentsRoute
   '/dev/tokens': typeof DevTokensRoute
+  '/sites/new': typeof AppSitesNewRoute
+  '/sites/': typeof AppSitesIndexRoute
+  '/sites/$siteId/events': typeof AppSitesSiteIdEventsRoute
+  '/sites/$siteId/settings': typeof AppSitesSiteIdSettingsRoute
+  '/sites/$siteId/': typeof AppSitesSiteIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/events': typeof AppEventsRoute
+  '/settings': typeof AppSettingsRoute
+  '/dev/components': typeof DevComponentsRoute
   '/dev/tokens': typeof DevTokensRoute
+  '/': typeof AppIndexRoute
+  '/sites/new': typeof AppSitesNewRoute
+  '/sites': typeof AppSitesIndexRoute
+  '/sites/$siteId/events': typeof AppSitesSiteIdEventsRoute
+  '/sites/$siteId/settings': typeof AppSitesSiteIdSettingsRoute
+  '/sites/$siteId': typeof AppSitesSiteIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_app/events': typeof AppEventsRoute
+  '/_app/settings': typeof AppSettingsRoute
+  '/dev/components': typeof DevComponentsRoute
   '/dev/tokens': typeof DevTokensRoute
+  '/_app/': typeof AppIndexRoute
+  '/_app/sites/new': typeof AppSitesNewRoute
+  '/_app/sites/': typeof AppSitesIndexRoute
+  '/_app/sites/$siteId/events': typeof AppSitesSiteIdEventsRoute
+  '/_app/sites/$siteId/settings': typeof AppSitesSiteIdSettingsRoute
+  '/_app/sites/$siteId/': typeof AppSitesSiteIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev/tokens'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/events'
+    | '/settings'
+    | '/dev/components'
+    | '/dev/tokens'
+    | '/sites/new'
+    | '/sites/'
+    | '/sites/$siteId/events'
+    | '/sites/$siteId/settings'
+    | '/sites/$siteId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/tokens'
-  id: '__root__' | '/' | '/dev/tokens'
+  to:
+    | '/login'
+    | '/events'
+    | '/settings'
+    | '/dev/components'
+    | '/dev/tokens'
+    | '/'
+    | '/sites/new'
+    | '/sites'
+    | '/sites/$siteId/events'
+    | '/sites/$siteId/settings'
+    | '/sites/$siteId'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/login'
+    | '/_app/events'
+    | '/_app/settings'
+    | '/dev/components'
+    | '/dev/tokens'
+    | '/_app/'
+    | '/_app/sites/new'
+    | '/_app/sites/'
+    | '/_app/sites/$siteId/events'
+    | '/_app/sites/$siteId/settings'
+    | '/_app/sites/$siteId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  DevComponentsRoute: typeof DevComponentsRoute
   DevTokensRoute: typeof DevTokensRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/events': {
+      id: '/_app/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof AppEventsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings': {
+      id: '/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/dev/components': {
+      id: '/dev/components'
+      path: '/dev/components'
+      fullPath: '/dev/components'
+      preLoaderRoute: typeof DevComponentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev/tokens': {
@@ -65,11 +224,72 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevTokensRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/sites/': {
+      id: '/_app/sites/'
+      path: '/sites'
+      fullPath: '/sites/'
+      preLoaderRoute: typeof AppSitesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/sites/new': {
+      id: '/_app/sites/new'
+      path: '/sites/new'
+      fullPath: '/sites/new'
+      preLoaderRoute: typeof AppSitesNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/sites/$siteId/': {
+      id: '/_app/sites/$siteId/'
+      path: '/sites/$siteId'
+      fullPath: '/sites/$siteId/'
+      preLoaderRoute: typeof AppSitesSiteIdIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/sites/$siteId/events': {
+      id: '/_app/sites/$siteId/events'
+      path: '/sites/$siteId/events'
+      fullPath: '/sites/$siteId/events'
+      preLoaderRoute: typeof AppSitesSiteIdEventsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/sites/$siteId/settings': {
+      id: '/_app/sites/$siteId/settings'
+      path: '/sites/$siteId/settings'
+      fullPath: '/sites/$siteId/settings'
+      preLoaderRoute: typeof AppSitesSiteIdSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppEventsRoute: typeof AppEventsRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppSitesNewRoute: typeof AppSitesNewRoute
+  AppSitesIndexRoute: typeof AppSitesIndexRoute
+  AppSitesSiteIdEventsRoute: typeof AppSitesSiteIdEventsRoute
+  AppSitesSiteIdSettingsRoute: typeof AppSitesSiteIdSettingsRoute
+  AppSitesSiteIdIndexRoute: typeof AppSitesSiteIdIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppEventsRoute: AppEventsRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppSitesNewRoute: AppSitesNewRoute,
+  AppSitesIndexRoute: AppSitesIndexRoute,
+  AppSitesSiteIdEventsRoute: AppSitesSiteIdEventsRoute,
+  AppSitesSiteIdSettingsRoute: AppSitesSiteIdSettingsRoute,
+  AppSitesSiteIdIndexRoute: AppSitesSiteIdIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  DevComponentsRoute: DevComponentsRoute,
   DevTokensRoute: DevTokensRoute,
 }
 export const routeTree = rootRouteImport
