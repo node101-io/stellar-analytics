@@ -87,7 +87,7 @@ describe('MetricTile', () => {
           label="Page views"
           tip="tip"
           value={48210}
-          deltaPct={12.4}
+          delta={{ amount: 12.4, unit: '%' }}
           sub="vs previous 7 days"
           points={[1, 2, 3]}
         />

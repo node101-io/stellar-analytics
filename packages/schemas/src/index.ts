@@ -139,6 +139,9 @@ export const TimeseriesPoint = z.object({
   suspectPageViews: z.number().nonnegative(),
   uniqueVisitors: z.number().nonnegative(),
   visits: z.number().nonnegative(),
+  /** Daily values (verified traffic), used for the metric sparklines. */
+  bounceRate: z.number().min(0).max(100),
+  avgSessionSeconds: z.number().nonnegative(),
 })
 export type TimeseriesPoint = z.infer<typeof TimeseriesPoint>
 

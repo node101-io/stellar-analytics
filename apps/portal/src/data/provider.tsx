@@ -30,15 +30,21 @@ export function RepositoryProvider({
   const [repo] = useState(() => repository ?? createRepository())
   const queryClient = useQueryClient()
 
-  // When mock state changes (scenario switch, site added, DNS verified),
-  // every cached query is stale.
+  // When mock state changes, cached queries are stale. A scenario switch resets
+  // them entirely, so loading and error states show up as they would on a first
+  // visit. Other changes (site added, DNS verified) just refetch.
   useEffect(() => {
-    if (repo instanceof MockRepository) {
-      return repo.store.subscribe(() => {
+    if (!(repo instanceof MockRepository)) return undefined
+    let scenario = repo.store.read().scenario
+    return repo.store.subscribe(() => {
+      const next = repo.store.read().scenario
+      if (next !== scenario) {
+        scenario = next
+        void queryClient.resetQueries()
+      } else {
         void queryClient.invalidateQueries()
-      })
-    }
-    return undefined
+      }
+    })
   }, [repo, queryClient])
 
   return (

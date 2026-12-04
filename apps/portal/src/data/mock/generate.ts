@@ -162,6 +162,12 @@ export function timeseries(days: DayStats[]): TimeseriesPoint[] {
     suspectPageViews: d.suspect.pageViews,
     uniqueVisitors: d.verified.visitors,
     visits: d.verified.visits,
+    bounceRate: d.verified.visits
+      ? Math.min(100, (d.verified.bouncedVisits / d.verified.visits) * 100)
+      : 0,
+    avgSessionSeconds: d.verified.visits
+      ? d.verified.sessionSeconds / d.verified.visits
+      : 0,
   }))
 }
 

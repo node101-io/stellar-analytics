@@ -55,15 +55,18 @@ export class MockRepository implements AnalyticsRepository {
 
   // ---- plumbing ----
 
-  private async delay(): Promise<void> {
+  /** Site metadata is always quick. Only statistics are slow under the "slow" scenario. */
+  private async delay(kind: 'meta' | 'data' = 'meta'): Promise<void> {
     const ms =
-      this.store.read().scenario === 'slow' ? this.slowMs : this.latencyMs
+      kind === 'data' && this.store.read().scenario === 'slow'
+        ? this.slowMs
+        : this.latencyMs
     if (ms > 0) await sleep(ms)
   }
 
   /** Data calls fail under the "error" scenario. The site list stays up so pages still frame. */
   private async data<T>(fn: () => T): Promise<T> {
-    await this.delay()
+    await this.delay('data')
     if (this.store.read().scenario === 'error') {
       throw new Error(
         'Mock scenario "error": the analytics service did not respond.',

@@ -119,6 +119,8 @@ describe('stats shapes', () => {
         suspectPageViews: 0,
         uniqueVisitors: 1,
         visits: 1,
+        bounceRate: 40,
+        avgSessionSeconds: 90,
       }).success,
     ).toBe(true)
     expect(
@@ -128,6 +130,20 @@ describe('stats shapes', () => {
         suspectPageViews: 0,
         uniqueVisitors: 1,
         visits: 1,
+        bounceRate: 40,
+        avgSessionSeconds: 90,
+      }).success,
+    ).toBe(false)
+    // bounce rate must stay within 0..100
+    expect(
+      TimeseriesPoint.safeParse({
+        date: '2026-12-01',
+        pageViews: 1,
+        suspectPageViews: 0,
+        uniqueVisitors: 1,
+        visits: 1,
+        bounceRate: 140,
+        avgSessionSeconds: 90,
       }).success,
     ).toBe(false)
   })

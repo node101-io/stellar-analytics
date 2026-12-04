@@ -5,10 +5,17 @@ import { Button } from './button'
 import { Card } from './card'
 
 /** Shimmering placeholder block. Decorative; wrap groups with aria-busy. */
-export function Skeleton({ className }: { className?: string }) {
+export function Skeleton({
+  className,
+  style,
+}: {
+  className?: string
+  style?: React.CSSProperties
+}) {
   return (
     <div
       aria-hidden
+      style={style}
       className={cn(
         'animate-shimmer rounded-md bg-[linear-gradient(90deg,var(--n101-skeleton-a)_0%,var(--n101-skeleton-b)_50%,var(--n101-skeleton-a)_100%)] bg-[length:200%_100%]',
         className,

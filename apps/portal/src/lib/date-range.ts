@@ -96,3 +96,8 @@ export function comparisonLabel(value: DateRangeValue): string {
 export function isValidRange(range: DateRange, today: string): boolean {
   return range.from <= range.to && range.to <= today
 }
+
+/** Today in UTC as YYYY-MM-DD. */
+export function todayUtc(now: Date = new Date()): string {
+  return toIsoDate(now)
+}

@@ -177,7 +177,7 @@ function ComponentsPage() {
                 label="Page views"
                 tip="Every page load that reaches the tracker."
                 value={48210}
-                deltaPct={12.4}
+                delta={{ amount: 12.4, unit: '%' }}
                 sub="vs previous 7 days"
                 points={[14, 18, 16, 22, 21, 27, 25, 31, 29, 36, 34, 41]}
               />
@@ -186,7 +186,7 @@ function ComponentsPage() {
                 tip="Share of visits that viewed a single page."
                 value={41.3}
                 format="percent"
-                deltaPct={-2.3}
+                delta={{ amount: -2.3, unit: 'pts' }}
                 sub="vs previous 7 days"
                 points={[40, 43, 42, 45, 41, 40, 39]}
               />
@@ -195,7 +195,7 @@ function ComponentsPage() {
                 tip="Average time within a visit."
                 value={187}
                 format="duration"
-                deltaPct={6.2}
+                delta={{ amount: 6.2, unit: '%' }}
                 sub="vs previous 7 days"
                 points={[10, 12, 11, 14, 13, 15]}
               />
