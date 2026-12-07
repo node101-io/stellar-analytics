@@ -25,6 +25,30 @@ export interface RankedTab {
   rows: RankedRow[]
 }
 
+/** Room around a label inside its bar: padding and the flag swatch. */
+const BAR_PADDING_PX = 24
+const BAR_FLAG_PX = 30
+/** The shared minimum never takes more than this share of the row. */
+const BAR_FLOOR_MAX = '55%'
+
+/**
+ * One bar length rule for the whole card: every bar is at least wide enough for
+ * the card's longest label, and grows from there up to the full row in
+ * proportion to its value. Equal values always get equal bars, text never
+ * crosses a bar's edge, and the bar of the top row still fills the row. A badge
+ * ("normalized") sits after the bar, outside it, so it never squeezes the label.
+ */
+export function barWidth(
+  pct: number,
+  rows: readonly RankedRow[],
+): { floor: string; width: string } {
+  const longest = Math.max(1, ...rows.map((r) => r.label.length))
+  const extra = BAR_PADDING_PX + (rows.some((r) => r.flag) ? BAR_FLAG_PX : 0)
+  const floor = `min(calc(${longest}ch + ${extra}px), ${BAR_FLOOR_MAX})`
+  const share = Math.min(100, Math.max(0, pct)) / 100
+  return { floor, width: `calc(${floor} + (100% - ${floor}) * ${share})` }
+}
+
 interface RankedCardProps {
   title: string
   tip: string
@@ -159,34 +183,39 @@ export function RankedCard({
                     {i + 1}
                   </td>
                   <td className="p-0">
-                    <div className="relative flex h-[38px] min-w-0 items-center gap-2.5 rounded-[9px] px-3">
-                      {/* The bar grows from the left when the row appears. */}
-                      <span
-                        aria-hidden
-                        className="absolute inset-y-0 left-0 origin-left animate-bar-grow rounded-[9px] bg-data-bar"
-                        style={{
-                          width: `${r.pct}%`,
-                          animationDelay: `${Math.min(i, 8) * 45}ms`,
-                        }}
-                      />
-                      {r.flag ? (
+                    <div className="flex h-[38px] min-w-0 items-center gap-2">
+                      {/* The bar is the label group's background (see barWidth). */}
+                      <div
+                        className="relative flex h-full min-w-0 items-center gap-2.5 px-3"
+                        style={{ width: barWidth(r.pct, source ?? []).width }}
+                      >
+                        {/* The bar grows from the left when the row appears. */}
                         <span
                           aria-hidden
-                          className="relative h-3.5 w-5 flex-none rounded-[3px] border border-brown/20"
-                          style={{ background: r.flag }}
+                          className="absolute inset-0 origin-left animate-bar-grow rounded-[9px] bg-data-bar"
+                          style={{
+                            animationDelay: `${Math.min(i, 8) * 45}ms`,
+                          }}
                         />
-                      ) : null}
-                      <span
-                        className={cn(
-                          'relative min-w-0 truncate text-sm',
-                          mono && 'font-mono',
-                        )}
-                        title={r.label}
-                      >
-                        {mono ? <PlaceholderText text={r.label} /> : r.label}
-                      </span>
+                        {r.flag ? (
+                          <span
+                            aria-hidden
+                            className="relative h-3.5 w-5 flex-none rounded-[3px] border border-brown/20"
+                            style={{ background: r.flag }}
+                          />
+                        ) : null}
+                        <span
+                          className={cn(
+                            'relative min-w-0 truncate text-sm',
+                            mono && 'font-mono',
+                          )}
+                          title={r.label}
+                        >
+                          {mono ? <PlaceholderText text={r.label} /> : r.label}
+                        </span>
+                      </div>
                       {r.badge ? (
-                        <Pill variant="sky" className="relative ml-1">
+                        <Pill variant="sky" className="flex-none">
                           {r.badge}
                         </Pill>
                       ) : null}

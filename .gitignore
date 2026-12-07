@@ -16,6 +16,9 @@ coverage/
 !.env.example
 *.sqlite
 *.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+apps/ingest/data/
 *.db
 
 # OS / editor

@@ -1,5 +1,5 @@
 import type { Site } from '@n101/schemas'
-import { TRACKER_ORIGIN, TRACKER_SRI_MOCK, TRACKER_VERSION } from '#/config'
+import { TRACKER_ORIGIN, TRACKER_SRI, TRACKER_VERSION } from '#/config'
 
 export interface ScriptTagParts {
   src: string
@@ -11,7 +11,7 @@ export interface ScriptTagParts {
 export function scriptTagParts(site: Pick<Site, 'key'>): ScriptTagParts {
   return {
     src: `${TRACKER_ORIGIN}/v/${TRACKER_VERSION}/sc.js`,
-    integrity: TRACKER_SRI_MOCK,
+    integrity: TRACKER_SRI,
     siteKey: site.key,
   }
 }

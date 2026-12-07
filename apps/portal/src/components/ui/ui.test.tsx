@@ -9,7 +9,7 @@ import { DateRangePicker } from './date-range-picker'
 import { Field, Input } from './field'
 import { MetricTile } from './metric-tile'
 import { Pill } from './pill'
-import { RankedCard } from './ranked-card'
+import { RankedCard, barWidth } from './ranked-card'
 import { Segmented } from './segmented'
 import { ErrorState } from './states'
 import { SortTh, Table, THead, Tr } from './table'
@@ -125,6 +125,30 @@ describe('RankedCard', () => {
     expect(screen.queryByText('/pools')).toBeNull()
     expect(screen.getByText('/swap')).toBeTruthy()
   })
+  it('gives equal values equal bars, whatever the label length', () => {
+    const tied = [
+      { label: 'Nigeria', value: '22', pct: 22 },
+      { label: 'Singapore', value: '22', pct: 22 },
+      { label: 'United States', value: '100', pct: 100 },
+    ]
+    expect(barWidth(22, tied).width).toBe(barWidth(22, tied).width)
+    render(
+      <TooltipProvider>
+        <RankedCard
+          title="Countries"
+          tip="tip"
+          col1="Country"
+          col2="Visitors"
+          rows={tied}
+        />
+      </TooltipProvider>,
+    )
+    const bar = (label: string) =>
+      screen.getByText(label).parentElement?.style.width
+    expect(bar('Nigeria')).toBeTruthy()
+    expect(bar('Nigeria')).toBe(bar('Singapore'))
+    expect(bar('Nigeria')).not.toBe(bar('United States'))
+  })
   it('shows an empty message', () => {
     render(
       <TooltipProvider>
@@ -138,6 +162,40 @@ describe('RankedCard', () => {
       </TooltipProvider>,
     )
     expect(screen.getByText('No data in this range.')).toBeTruthy()
+  })
+})
+
+describe('barWidth', () => {
+  const row = (label: string, extra = {}) => ({
+    label,
+    value: '1',
+    pct: 50,
+    ...extra,
+  })
+
+  it('uses one floor per card, sized by the longest label', () => {
+    const short = barWidth(0, [row('a'), row('bb')])
+    const long = barWidth(0, [row('a'), row('a-much-longer-label')])
+    expect(short.floor).toContain('2ch')
+    expect(long.floor).toContain('19ch')
+    expect(barWidth(10, [row('a'), row('bb')]).floor).toBe(short.floor)
+  })
+
+  it('makes room for a flag, leaves a badge outside the bar, and caps the floor', () => {
+    expect(barWidth(0, [row('x')]).floor).toContain('24px')
+    expect(barWidth(0, [row('x', { flag: 'red' })]).floor).toContain('54px')
+    expect(barWidth(0, [row('x', { badge: 'normalized' })]).floor).toBe(
+      barWidth(0, [row('x')]).floor,
+    )
+    expect(barWidth(0, [row('x')]).floor).toContain('55%')
+  })
+
+  it('goes from the floor (0) to the full row (100) and clamps', () => {
+    const rows = [row('x')]
+    expect(barWidth(0, rows).width).toContain('* 0)')
+    expect(barWidth(100, rows).width).toContain('* 1)')
+    expect(barWidth(250, rows).width).toBe(barWidth(100, rows).width)
+    expect(barWidth(-5, rows).width).toBe(barWidth(0, rows).width)
   })
 })
 

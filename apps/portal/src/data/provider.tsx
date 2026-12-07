@@ -1,23 +1,29 @@
 import { useQueryClient } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { createContext, useContext, useEffect, useState } from 'react'
+import { ApiRepository } from './api/api-repository'
 import { MockRepository } from './mock/mock-repository'
 import { createMockStore } from './mock/store'
 import type { AnalyticsRepository } from './repository'
 
 const RepositoryContext = createContext<AnalyticsRepository | null>(null)
 
-/** Choose the data source from VITE_DATA_SOURCE. Phase 2 adds 'api'. */
+/** Choose the data source from VITE_DATA_SOURCE: 'mock' (default) or 'api'. */
 export function createRepository(): AnalyticsRepository {
-  const source = import.meta.env.VITE_DATA_SOURCE ?? 'mock'
+  // Typed as string: env values are text at runtime, whatever the .d.ts says.
+  const source: string = import.meta.env.VITE_DATA_SOURCE ?? 'mock'
   if (source === 'mock') {
     const storage =
       typeof window === 'undefined' ? undefined : window.localStorage
     return new MockRepository({ store: createMockStore(storage) })
   }
-  throw new Error(
-    `VITE_DATA_SOURCE="${source}" is not available yet (phase 2).`,
-  )
+  if (source === 'api') {
+    return new ApiRepository({
+      baseUrl: import.meta.env.VITE_API_URL ?? 'http://localhost:8787',
+      token: import.meta.env.VITE_API_TOKEN ?? 'dev-token',
+    })
+  }
+  throw new Error(`Unknown VITE_DATA_SOURCE="${source}". Use "mock" or "api".`)
 }
 
 export function RepositoryProvider({

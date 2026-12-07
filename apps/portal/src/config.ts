@@ -30,7 +30,14 @@ export const DOCS_URL: string | null = null
 /** Origin that serves the tracker. Mock default; override with VITE_TRACKER_ORIGIN. */
 export const TRACKER_ORIGIN: string =
   import.meta.env.VITE_TRACKER_ORIGIN ?? 'https://analytics.node101.io'
-export const TRACKER_VERSION = '1.0.0'
-/** Placeholder SRI hash until the real tracker is built in phase 2 (step 2.1). */
+export const TRACKER_VERSION: string =
+  import.meta.env.VITE_TRACKER_VERSION ?? '1.0.0'
+/** Placeholder SRI hash, used when no tracker build is found (mock mode). */
 export const TRACKER_SRI_MOCK =
   'sha384-N3rXk8vQp0LwZ2bYtHf5uJmEoA7cD1gS9iTq4PzVyKxWnB6lRhCeUd3MaFj0OsGt'
+/**
+ * Real SRI hash of the built tracker. `vite.config.ts` reads it from
+ * `packages/tracker/dist` (run `pnpm --filter @n101/tracker build` first).
+ */
+export const TRACKER_SRI: string =
+  import.meta.env.VITE_TRACKER_SRI ?? TRACKER_SRI_MOCK

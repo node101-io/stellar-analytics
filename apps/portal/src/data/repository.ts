@@ -20,6 +20,11 @@ import type {
 export interface AnalyticsRepository {
   /** Stable id, used in query keys so switching sources never mixes caches. */
   readonly id: string
+  /**
+   * How often statistics should refresh while the tab is visible (ms). Leave
+   * unset for sources that only change when the user acts (the mock).
+   */
+  readonly refreshMs?: number
 
   listSites: () => Promise<Site[]>
   getSite: (siteId: string) => Promise<Site | null>

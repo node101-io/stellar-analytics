@@ -1,10 +1,18 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** 'mock' (default) or 'api' (phase 2). */
+  /** 'mock' (default) or 'api' (the ingest service). */
   readonly VITE_DATA_SOURCE?: 'mock' | 'api'
+  /** Origin of the ingest service (api mode). Default http://localhost:8787. */
+  readonly VITE_API_URL?: string
+  /** Bearer token that picks the tenant (api mode, local dev only: it ships in the bundle). */
+  readonly VITE_API_TOKEN?: string
   /** Origin that serves the tracker, shown in script tags. */
   readonly VITE_TRACKER_ORIGIN?: string
+  /** Tracker version shown in script tags. Filled from packages/tracker by vite.config.ts. */
+  readonly VITE_TRACKER_VERSION?: string
+  /** sha384 integrity of that version. Filled from the tracker build by vite.config.ts. */
+  readonly VITE_TRACKER_SRI?: string
 }
 
 interface ImportMeta {
