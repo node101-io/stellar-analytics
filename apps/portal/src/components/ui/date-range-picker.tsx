@@ -1,6 +1,6 @@
-import { useId } from 'react'
 import type { DateRangeValue, RangePreset } from '#/lib/date-range'
-import { PRESET_LABELS, isValidRange, resolvePreset } from '#/lib/date-range'
+import { PRESET_LABELS, resolvePreset } from '#/lib/date-range'
+import { DateRangeCalendar } from './date-range-calendar'
 import { DropdownSelect } from './dropdown'
 
 const PRESETS: RangePreset[] = ['today', '7d', '30d', '90d', 'custom']
@@ -12,14 +12,15 @@ interface DateRangePickerProps {
   today: string
 }
 
+/**
+ * Preset menu; "Custom range" adds the same calendar popover as the erasure
+ * form (From and To buttons, quick ranges, no future days).
+ */
 export function DateRangePicker({
   value,
   onChange,
   today,
 }: DateRangePickerProps) {
-  const id = useId()
-  const valid = isValidRange(value, today)
-
   function pick(preset: RangePreset) {
     if (preset === 'custom') onChange({ ...value, preset: 'custom' })
     else onChange(resolvePreset(preset, today))
@@ -35,36 +36,13 @@ export function DateRangePicker({
         options={PRESETS.map((p) => ({ value: p, label: PRESET_LABELS[p] }))}
       />
       {value.preset === 'custom' ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor={`${id}-from`} className="sr-only-clip">
-            From
-          </label>
-          <input
-            id={`${id}-from`}
-            type="date"
-            value={value.from}
-            max={value.to}
-            onChange={(e) => onChange({ ...value, from: e.target.value })}
-            aria-invalid={!valid}
-            className="h-[42px] rounded-md border border-line bg-white px-3 text-sm"
-          />
-          <span aria-hidden className="text-muted-strong">
-            to
-          </span>
-          <label htmlFor={`${id}-to`} className="sr-only-clip">
-            To
-          </label>
-          <input
-            id={`${id}-to`}
-            type="date"
-            value={value.to}
-            min={value.from}
-            max={today}
-            onChange={(e) => onChange({ ...value, to: e.target.value })}
-            aria-invalid={!valid}
-            className="h-[42px] rounded-md border border-line bg-white px-3 text-sm"
-          />
-        </div>
+        <DateRangeCalendar
+          compact
+          from={value.from}
+          to={value.to}
+          today={today}
+          onChange={(r) => onChange({ preset: 'custom', ...r })}
+        />
       ) : null}
     </div>
   )

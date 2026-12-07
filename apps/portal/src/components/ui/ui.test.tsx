@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Button, IconButton } from './button'
@@ -9,7 +9,7 @@ import { DateRangePicker } from './date-range-picker'
 import { Field, Input } from './field'
 import { MetricTile } from './metric-tile'
 import { Pill } from './pill'
-import { RankedCard, barWidth } from './ranked-card'
+import { RankedCard, layoutLabel, placeLabel } from './ranked-card'
 import { Segmented } from './segmented'
 import { ErrorState } from './states'
 import { SortTh, Table, THead, Tr } from './table'
@@ -131,8 +131,7 @@ describe('RankedCard', () => {
       { label: 'Singapore', value: '22', pct: 22 },
       { label: 'United States', value: '100', pct: 100 },
     ]
-    expect(barWidth(22, tied).width).toBe(barWidth(22, tied).width)
-    render(
+    const { container } = render(
       <TooltipProvider>
         <RankedCard
           title="Countries"
@@ -143,11 +142,10 @@ describe('RankedCard', () => {
         />
       </TooltipProvider>,
     )
-    const bar = (label: string) =>
-      screen.getByText(label).parentElement?.style.width
-    expect(bar('Nigeria')).toBeTruthy()
-    expect(bar('Nigeria')).toBe(bar('Singapore'))
-    expect(bar('Nigeria')).not.toBe(bar('United States'))
+    const widths = [
+      ...container.querySelectorAll<HTMLElement>('span.bg-data-bar'),
+    ].map((el) => el.style.width)
+    expect(widths).toEqual(['max(22%, 8px)', 'max(22%, 8px)', 'max(100%, 8px)'])
   })
   it('shows an empty message', () => {
     render(
@@ -165,37 +163,69 @@ describe('RankedCard', () => {
   })
 })
 
-describe('barWidth', () => {
-  const row = (label: string, extra = {}) => ({
-    label,
-    value: '1',
-    pct: 50,
-    ...extra,
-  })
-
-  it('uses one floor per card, sized by the longest label', () => {
-    const short = barWidth(0, [row('a'), row('bb')])
-    const long = barWidth(0, [row('a'), row('a-much-longer-label')])
-    expect(short.floor).toContain('2ch')
-    expect(long.floor).toContain('19ch')
-    expect(barWidth(10, [row('a'), row('bb')]).floor).toBe(short.floor)
-  })
-
-  it('makes room for a flag, leaves a badge outside the bar, and caps the floor', () => {
-    expect(barWidth(0, [row('x')]).floor).toContain('24px')
-    expect(barWidth(0, [row('x', { flag: 'red' })]).floor).toContain('54px')
-    expect(barWidth(0, [row('x', { badge: 'normalized' })]).floor).toBe(
-      barWidth(0, [row('x')]).floor,
+describe('placeLabel', () => {
+  it('keeps a label that fits inside its bar', () => {
+    expect(placeLabel({ rowWidth: 400, barWidth: 200, labelWidth: 150 })).toBe(
+      'inside',
     )
-    expect(barWidth(0, [row('x')]).floor).toContain('55%')
+    // exactly the room left after 12px padding on each side
+    expect(placeLabel({ rowWidth: 400, barWidth: 200, labelWidth: 176 })).toBe(
+      'inside',
+    )
   })
 
-  it('goes from the floor (0) to the full row (100) and clamps', () => {
-    const rows = [row('x')]
-    expect(barWidth(0, rows).width).toContain('* 0)')
-    expect(barWidth(100, rows).width).toContain('* 1)')
-    expect(barWidth(250, rows).width).toBe(barWidth(100, rows).width)
-    expect(barWidth(-5, rows).width).toBe(barWidth(0, rows).width)
+  it('writes a label beside a bar it would spill out of', () => {
+    expect(placeLabel({ rowWidth: 400, barWidth: 60, labelWidth: 150 })).toBe(
+      'outside',
+    )
+    expect(placeLabel({ rowWidth: 400, barWidth: 8, labelWidth: 120 })).toBe(
+      'outside',
+    )
+  })
+
+  it('picks the roomier side when neither fits, so the label is cut least', () => {
+    // inside has 278, beside the bar only 90: stay inside (cut)
+    expect(placeLabel({ rowWidth: 400, barWidth: 302, labelWidth: 300 })).toBe(
+      'inside',
+    )
+    expect(placeLabel({ rowWidth: 400, barWidth: 64, labelWidth: 380 })).toBe(
+      'outside',
+    )
+    // a nearly full bar has no room beside it
+    expect(placeLabel({ rowWidth: 400, barWidth: 390, labelWidth: 500 })).toBe(
+      'inside',
+    )
+  })
+})
+
+describe('layoutLabel', () => {
+  const base = { rowWidth: 400, labelWidth: 150, badgeWidth: 0 }
+
+  it('keeps the badge when label and badge fit together', () => {
+    expect(layoutLabel({ ...base, barWidth: 360, badgeWidth: 90 })).toEqual({
+      place: 'inside',
+      showBadge: true,
+    })
+    expect(layoutLabel({ ...base, barWidth: 40, badgeWidth: 90 })).toEqual({
+      place: 'outside',
+      showBadge: true,
+    })
+  })
+
+  it('hides the badge, not the path, when both do not fit', () => {
+    // beside the bar there is 400 - 130 - 8 = 262, label + badge needs 250 + 10
+    const r = layoutLabel({
+      ...base,
+      barWidth: 130,
+      labelWidth: 160,
+      badgeWidth: 100,
+    })
+    expect(r.place).toBe('outside')
+    expect(r.showBadge).toBe(false)
+  })
+
+  it('has no badge to show for rows without one', () => {
+    expect(layoutLabel({ ...base, barWidth: 360 }).showBadge).toBe(false)
   })
 })
 
@@ -225,7 +255,7 @@ describe('Table', () => {
 })
 
 describe('DateRangePicker', () => {
-  it('shows date inputs for a custom range and reports edits', () => {
+  it('shows From and To buttons for a custom range and reports a picked range', async () => {
     const onChange = vi.fn()
     render(
       <DateRangePicker
@@ -234,13 +264,37 @@ describe('DateRangePicker', () => {
         onChange={onChange}
       />,
     )
-    const from = screen.getByLabelText('From')
-    fireEvent.change(from, { target: { value: '2026-11-30' } })
-    expect(onChange).toHaveBeenCalledWith({
-      preset: 'custom',
-      from: '2026-11-30',
-      to: '2026-12-03',
+    expect(
+      screen.getByRole('button', { name: 'From: 1 Dec 2026' }),
+    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'To: 3 Dec 2026' })).toBeTruthy()
+    await userEvent.click(
+      screen.getByRole('button', { name: 'From: 1 Dec 2026' }),
+    )
+    const dialog = await screen.findByRole('dialog', {
+      name: 'Choose a date range',
     })
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: '2 Dec 2026' }),
+    )
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: '4 Dec 2026' }),
+    )
+    expect(onChange).toHaveBeenLastCalledWith({
+      preset: 'custom',
+      from: '2026-12-02',
+      to: '2026-12-04',
+    })
+  })
+  it('shows no calendar buttons for a preset range', () => {
+    render(
+      <DateRangePicker
+        today="2026-12-04"
+        value={{ preset: '30d', from: '2026-11-05', to: '2026-12-04' }}
+        onChange={() => undefined}
+      />,
+    )
+    expect(screen.queryByRole('button', { name: /^From:/ })).toBeNull()
   })
   it('names the current preset on the trigger', () => {
     render(
