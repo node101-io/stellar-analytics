@@ -143,9 +143,13 @@ describe('RankedCard', () => {
       </TooltipProvider>,
     )
     const widths = [
-      ...container.querySelectorAll<HTMLElement>('span.bg-data-accent'),
+      ...container.querySelectorAll<HTMLElement>('span.bg-data-bar'),
     ].map((el) => el.style.width)
-    expect(widths).toEqual(['max(22%, 6px)', 'max(22%, 6px)', 'max(100%, 6px)'])
+    expect(widths).toEqual([
+      'max(22%, 12px)',
+      'max(22%, 12px)',
+      'max(100%, 12px)',
+    ])
   })
   it('shows an empty message', () => {
     render(

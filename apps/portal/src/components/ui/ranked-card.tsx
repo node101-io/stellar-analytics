@@ -25,60 +25,8 @@ export interface RankedTab {
   rows: RankedRow[]
 }
 
-/** A bar never shrinks below this, so a tiny value is a dot, not nothing. */
-const MIN_BAR_PX = 6
-
-/**
- * One leaderboard row: the label on its own line, always starting at the same
- * place, and under it a thin bar whose length is value / top value of the
- * card. The label can never collide with the bar, equal values always get
- * equal bars, and a long label is cut with an ellipsis (its full text is the
- * tooltip) without touching the bar.
- */
-function BarRow({
-  row,
-  index,
-  mono,
-}: {
-  row: RankedRow
-  index: number
-  mono: boolean | undefined
-}) {
-  return (
-    <div className="flex min-h-[46px] min-w-0 flex-col justify-center gap-1.5 py-1.5">
-      <div className="flex min-w-0 items-center gap-2.5">
-        {row.flag ? (
-          <span
-            aria-hidden
-            className="h-3.5 w-5 flex-none rounded-[3px] border border-brown/20"
-            style={{ background: row.flag }}
-          />
-        ) : null}
-        <span
-          className={cn('min-w-0 truncate text-sm', mono && 'font-mono')}
-          title={row.label}
-        >
-          {mono ? <PlaceholderText text={row.label} /> : row.label}
-        </span>
-        {row.badge ? (
-          <Pill variant="sky" className="flex-none">
-            {row.badge}
-          </Pill>
-        ) : null}
-      </div>
-      {/* The bar grows from the left when the row appears. */}
-      <div aria-hidden className="h-1.5 w-full rounded-full bg-data-bar">
-        <span
-          className="block h-full origin-left animate-bar-grow rounded-full bg-data-accent"
-          style={{
-            width: `max(${row.pct}%, ${MIN_BAR_PX}px)`,
-            animationDelay: `${Math.min(index, 8) * 45}ms`,
-          }}
-        />
-      </div>
-    </div>
-  )
-}
+/** Narrowest bar for a non-zero value. */
+const MIN_BAR_PX = 12
 
 interface RankedCardProps {
   title: string
@@ -210,13 +158,45 @@ export function RankedCard({
             <tbody key={tab}>
               {visible.map((r, i) => (
                 <tr key={r.label}>
-                  <td className="num w-7 p-0 pt-2 align-top text-[13px] text-muted">
+                  <td className="num w-7 p-0 text-[13px] text-muted">
                     {i + 1}
                   </td>
                   <td className="p-0">
-                    <BarRow row={r} index={i} mono={mono} />
+                    <div className="relative flex h-[38px] min-w-0 items-center gap-2.5 rounded-[9px] px-3">
+                      {/* The bar grows from the left when the row appears. */}
+                      <span
+                        aria-hidden
+                        className="absolute inset-y-0 left-0 origin-left animate-bar-grow rounded-[9px] bg-data-bar"
+                        style={{
+                          // A tiny value is a small rounded bar, not a hairline.
+                          width: `max(${r.pct}%, ${MIN_BAR_PX}px)`,
+                          animationDelay: `${Math.min(i, 8) * 45}ms`,
+                        }}
+                      />
+                      {r.flag ? (
+                        <span
+                          aria-hidden
+                          className="relative h-3.5 w-5 flex-none rounded-[3px] border border-brown/20"
+                          style={{ background: r.flag }}
+                        />
+                      ) : null}
+                      <span
+                        className={cn(
+                          'relative min-w-0 truncate text-sm',
+                          mono && 'font-mono',
+                        )}
+                        title={r.label}
+                      >
+                        {mono ? <PlaceholderText text={r.label} /> : r.label}
+                      </span>
+                      {r.badge ? (
+                        <Pill variant="sky" className="relative ml-1">
+                          {r.badge}
+                        </Pill>
+                      ) : null}
+                    </div>
                   </td>
-                  <td className="num pt-1.5 pr-0 pb-0 pl-3 text-right align-top text-sm font-medium whitespace-nowrap">
+                  <td className="num py-0 pl-3 text-right text-sm font-medium whitespace-nowrap">
                     {r.value}
                   </td>
                 </tr>
