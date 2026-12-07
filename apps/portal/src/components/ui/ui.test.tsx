@@ -9,7 +9,7 @@ import { DateRangePicker } from './date-range-picker'
 import { Field, Input } from './field'
 import { MetricTile } from './metric-tile'
 import { Pill } from './pill'
-import { RankedCard, layoutLabel, placeLabel } from './ranked-card'
+import { RankedCard } from './ranked-card'
 import { Segmented } from './segmented'
 import { ErrorState } from './states'
 import { SortTh, Table, THead, Tr } from './table'
@@ -143,9 +143,9 @@ describe('RankedCard', () => {
       </TooltipProvider>,
     )
     const widths = [
-      ...container.querySelectorAll<HTMLElement>('span.bg-data-bar'),
+      ...container.querySelectorAll<HTMLElement>('span.bg-data-accent'),
     ].map((el) => el.style.width)
-    expect(widths).toEqual(['max(22%, 8px)', 'max(22%, 8px)', 'max(100%, 8px)'])
+    expect(widths).toEqual(['max(22%, 6px)', 'max(22%, 6px)', 'max(100%, 6px)'])
   })
   it('shows an empty message', () => {
     render(
@@ -160,72 +160,6 @@ describe('RankedCard', () => {
       </TooltipProvider>,
     )
     expect(screen.getByText('No data in this range.')).toBeTruthy()
-  })
-})
-
-describe('placeLabel', () => {
-  it('keeps a label that fits inside its bar', () => {
-    expect(placeLabel({ rowWidth: 400, barWidth: 200, labelWidth: 150 })).toBe(
-      'inside',
-    )
-    // exactly the room left after 12px padding on each side
-    expect(placeLabel({ rowWidth: 400, barWidth: 200, labelWidth: 176 })).toBe(
-      'inside',
-    )
-  })
-
-  it('writes a label beside a bar it would spill out of', () => {
-    expect(placeLabel({ rowWidth: 400, barWidth: 60, labelWidth: 150 })).toBe(
-      'outside',
-    )
-    expect(placeLabel({ rowWidth: 400, barWidth: 8, labelWidth: 120 })).toBe(
-      'outside',
-    )
-  })
-
-  it('picks the roomier side when neither fits, so the label is cut least', () => {
-    // inside has 278, beside the bar only 90: stay inside (cut)
-    expect(placeLabel({ rowWidth: 400, barWidth: 302, labelWidth: 300 })).toBe(
-      'inside',
-    )
-    expect(placeLabel({ rowWidth: 400, barWidth: 64, labelWidth: 380 })).toBe(
-      'outside',
-    )
-    // a nearly full bar has no room beside it
-    expect(placeLabel({ rowWidth: 400, barWidth: 390, labelWidth: 500 })).toBe(
-      'inside',
-    )
-  })
-})
-
-describe('layoutLabel', () => {
-  const base = { rowWidth: 400, labelWidth: 150, badgeWidth: 0 }
-
-  it('keeps the badge when label and badge fit together', () => {
-    expect(layoutLabel({ ...base, barWidth: 360, badgeWidth: 90 })).toEqual({
-      place: 'inside',
-      showBadge: true,
-    })
-    expect(layoutLabel({ ...base, barWidth: 40, badgeWidth: 90 })).toEqual({
-      place: 'outside',
-      showBadge: true,
-    })
-  })
-
-  it('hides the badge, not the path, when both do not fit', () => {
-    // beside the bar there is 400 - 130 - 8 = 262, label + badge needs 250 + 10
-    const r = layoutLabel({
-      ...base,
-      barWidth: 130,
-      labelWidth: 160,
-      badgeWidth: 100,
-    })
-    expect(r.place).toBe('outside')
-    expect(r.showBadge).toBe(false)
-  })
-
-  it('has no badge to show for rows without one', () => {
-    expect(layoutLabel({ ...base, barWidth: 360 }).showBadge).toBe(false)
   })
 })
 

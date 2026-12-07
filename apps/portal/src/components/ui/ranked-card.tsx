@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { cn } from '#/lib/cn'
 import { downloadCsv, toCsv } from '#/lib/csv'
 import { IconButton } from './button'
@@ -25,53 +25,16 @@ export interface RankedTab {
   rows: RankedRow[]
 }
 
-const LABEL_PAD_PX = 12
-const LABEL_GAP_PX = 8
-/** A bar never shrinks below this, so a tiny value is a small bar, not a hairline. */
-const MIN_BAR_PX = 8
-
-export type LabelPlace = 'inside' | 'outside'
+/** A bar never shrinks below this, so a tiny value is a dot, not nothing. */
+const MIN_BAR_PX = 6
 
 /**
- * Bars are plain proportional: width = value / top value of the row. A label
- * that fits inside its bar stays there; one that would spill over the bar's edge
- * is written beside the bar instead, so text never straddles an edge. If it fits
- * in neither place it goes where there is more room and is cut with an ellipsis.
+ * One leaderboard row: the label on its own line, always starting at the same
+ * place, and under it a thin bar whose length is value / top value of the
+ * card. The label can never collide with the bar, equal values always get
+ * equal bars, and a long label is cut with an ellipsis (its full text is the
+ * tooltip) without touching the bar.
  */
-export function placeLabel(m: {
-  rowWidth: number
-  barWidth: number
-  labelWidth: number
-}): LabelPlace {
-  const inside = m.barWidth - 2 * LABEL_PAD_PX
-  if (m.labelWidth <= inside) return 'inside'
-  const outside = m.rowWidth - m.barWidth - LABEL_GAP_PX
-  return outside > inside ? 'outside' : 'inside'
-}
-
-/**
- * Where the label goes, and whether the "normalized" badge still fits next to
- * it. The path matters more than the badge (the placeholder in the path already
- * says what was replaced), so when both do not fit the badge is hidden and the
- * label keeps its full text.
- */
-export function layoutLabel(m: {
-  rowWidth: number
-  barWidth: number
-  /** Flag and text, without the badge. */
-  labelWidth: number
-  /** 0 when the row has no badge. */
-  badgeWidth: number
-}): { place: LabelPlace; showBadge: boolean } {
-  const withBadge = m.badgeWidth > 0 ? m.labelWidth + 10 + m.badgeWidth : 0
-  const place = placeLabel({ ...m, labelWidth: withBadge || m.labelWidth })
-  const room =
-    place === 'inside'
-      ? m.barWidth - 2 * LABEL_PAD_PX
-      : m.rowWidth - m.barWidth - LABEL_GAP_PX
-  return { place, showBadge: m.badgeWidth > 0 && withBadge <= room }
-}
-
 function BarRow({
   row,
   index,
@@ -81,79 +44,9 @@ function BarRow({
   index: number
   mono: boolean | undefined
 }) {
-  const rowRef = useRef<HTMLDivElement>(null)
-  const groupRef = useRef<HTMLDivElement>(null)
-  const [layout, setLayout] = useState<{
-    place: LabelPlace
-    showBadge: boolean
-  }>({ place: 'inside', showBadge: true })
-  const { place, showBadge } = layout
-  const barCss = `max(${row.pct}%, ${MIN_BAR_PX}px)`
-
-  // Measured before paint, and again whenever the row is resized.
-  useLayoutEffect(() => {
-    const rowEl = rowRef.current
-    const group = groupRef.current
-    if (!rowEl || !group) return undefined
-    const measure = () => {
-      const rowWidth = rowEl.clientWidth
-      let labelWidth = 0
-      let badgeWidth = 0
-      let gaps = 0
-      for (const el of Array.from(group.children)) {
-        if (!(el instanceof HTMLElement)) continue
-        if (el.dataset.badge !== undefined) {
-          badgeWidth = el.getBoundingClientRect().width
-        } else {
-          // A truncated label reports its full width through scrollWidth.
-          labelWidth +=
-            el.dataset.label !== undefined
-              ? el.scrollWidth
-              : el.getBoundingClientRect().width
-          gaps += 1
-        }
-      }
-      labelWidth += Math.max(0, gaps - 1) * 10
-      const next = layoutLabel({
-        rowWidth,
-        barWidth: Math.max((rowWidth * row.pct) / 100, MIN_BAR_PX),
-        labelWidth,
-        badgeWidth,
-      })
-      setLayout((cur) =>
-        cur.place === next.place && cur.showBadge === next.showBadge
-          ? cur
-          : next,
-      )
-    }
-    measure()
-    const observer =
-      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
-    observer?.observe(rowEl)
-    return () => observer?.disconnect()
-  }, [row.label, row.pct, row.flag, row.badge, mono])
-
   return (
-    <div ref={rowRef} className="relative flex h-[38px] min-w-0 items-center">
-      {/* The bar grows from the left when the row appears. */}
-      <span
-        aria-hidden
-        className="absolute inset-y-0 left-0 origin-left animate-bar-grow rounded-[9px] bg-data-bar"
-        style={{
-          width: barCss,
-          animationDelay: `${Math.min(index, 8) * 45}ms`,
-        }}
-      />
-      <div
-        ref={groupRef}
-        className="relative flex min-w-0 items-center gap-2.5"
-        style={{
-          marginLeft:
-            place === 'outside'
-              ? `calc(${barCss} + ${LABEL_GAP_PX}px)`
-              : `${LABEL_PAD_PX}px`,
-        }}
-      >
+    <div className="flex min-h-[46px] min-w-0 flex-col justify-center gap-1.5 py-1.5">
+      <div className="flex min-w-0 items-center gap-2.5">
         {row.flag ? (
           <span
             aria-hidden
@@ -162,23 +55,26 @@ function BarRow({
           />
         ) : null}
         <span
-          data-label=""
           className={cn('min-w-0 truncate text-sm', mono && 'font-mono')}
-          title={row.badge ? `${row.label} (${row.badge})` : row.label}
+          title={row.label}
         >
           {mono ? <PlaceholderText text={row.label} /> : row.label}
         </span>
         {row.badge ? (
-          // Kept in the DOM when hidden so its width can still be measured.
-          <Pill
-            variant="sky"
-            data-badge=""
-            aria-hidden={showBadge ? undefined : true}
-            className={cn('flex-none', !showBadge && 'invisible absolute')}
-          >
+          <Pill variant="sky" className="flex-none">
             {row.badge}
           </Pill>
         ) : null}
+      </div>
+      {/* The bar grows from the left when the row appears. */}
+      <div aria-hidden className="h-1.5 w-full rounded-full bg-data-bar">
+        <span
+          className="block h-full origin-left animate-bar-grow rounded-full bg-data-accent"
+          style={{
+            width: `max(${row.pct}%, ${MIN_BAR_PX}px)`,
+            animationDelay: `${Math.min(index, 8) * 45}ms`,
+          }}
+        />
       </div>
     </div>
   )
@@ -314,13 +210,13 @@ export function RankedCard({
             <tbody key={tab}>
               {visible.map((r, i) => (
                 <tr key={r.label}>
-                  <td className="num w-7 p-0 text-[13px] text-muted">
+                  <td className="num w-7 p-0 pt-2 align-top text-[13px] text-muted">
                     {i + 1}
                   </td>
                   <td className="p-0">
                     <BarRow row={r} index={i} mono={mono} />
                   </td>
-                  <td className="num py-0 pl-3 text-right text-sm font-medium whitespace-nowrap">
+                  <td className="num pt-1.5 pr-0 pb-0 pl-3 text-right align-top text-sm font-medium whitespace-nowrap">
                     {r.value}
                   </td>
                 </tr>
