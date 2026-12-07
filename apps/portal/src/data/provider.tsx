@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { ApiRepository } from './api/api-repository'
+import { API_URL, sessionStore } from './auth'
 import { MockRepository } from './mock/mock-repository'
 import { createMockStore } from './mock/store'
 import type { AnalyticsRepository } from './repository'
@@ -19,8 +20,12 @@ export function createRepository(): AnalyticsRepository {
   }
   if (source === 'api') {
     return new ApiRepository({
-      baseUrl: import.meta.env.VITE_API_URL ?? 'http://localhost:8787',
-      token: import.meta.env.VITE_API_TOKEN ?? 'dev-token',
+      baseUrl: API_URL,
+      // The session ended (expired, or removed from the team): back to log in.
+      onUnauthorized: () => {
+        sessionStore.set(null)
+        if (typeof window !== 'undefined') window.location.assign('/login')
+      },
     })
   }
   throw new Error(`Unknown VITE_DATA_SOURCE="${source}". Use "mock" or "api".`)

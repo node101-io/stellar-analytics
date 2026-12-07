@@ -4,7 +4,7 @@ import { ApiError, ApiRepository } from './api-repository'
 interface Call {
   url: string
   method: string
-  auth: string | null
+  credentials: RequestCredentials | undefined
   body: string | undefined
 }
 
@@ -16,7 +16,7 @@ function repo(
     calls.push({
       url,
       method: init?.method ?? 'GET',
-      auth: new Headers(init?.headers).get('authorization'),
+      credentials: init?.credentials,
       body: typeof init?.body === 'string' ? init.body : undefined,
     })
     const r = respond(url)
@@ -29,7 +29,6 @@ function repo(
     calls,
     repo: new ApiRepository({
       baseUrl: 'http://api.test/',
-      token: 'secret-token',
       fetch: fetchImpl,
     }),
   }
@@ -62,19 +61,18 @@ describe('ApiRepository', () => {
     expect(repo(() => ({})).repo.refreshMs).toBe(15_000)
     const custom = new ApiRepository({
       baseUrl: 'http://x',
-      token: 't',
       refreshMs: 5000,
     })
     expect(custom.refreshMs).toBe(5000)
   })
 
-  it('sends the token and parses sites', async () => {
+  it('sends the session cookie with every call and parses sites', async () => {
     const { repo: r, calls } = repo(() => ({ json: [site] }))
     expect(await r.listSites()).toEqual([site])
     expect(calls[0]).toMatchObject({
       url: 'http://api.test/api/sites',
       method: 'GET',
-      auth: 'Bearer secret-token',
+      credentials: 'include',
     })
   })
 
@@ -158,7 +156,6 @@ describe('ApiRepository', () => {
       )) as unknown as typeof fetch
     const r = new ApiRepository({
       baseUrl: 'http://x',
-      token: 't',
       fetch: fetchImpl,
     })
     await expect(r.listSites()).rejects.toThrow('answered 502')
@@ -180,5 +177,138 @@ describe('ApiRepository', () => {
       },
     }))
     expect((await r.getTenant()).members[0]?.role).toBe('owner')
+  })
+})
+
+describe('ApiRepository changes', () => {
+  const member = {
+    id: 'u_2',
+    name: 'Grace',
+    email: 'grace@example.org',
+    role: 'owner',
+    status: 'active',
+  }
+  const invited = { ...member, id: 'i_1', status: 'invited', role: 'member' }
+
+  it('is live, unlike the demo', () => {
+    expect(repo(() => ({})).repo.liveActions).toBe(true)
+  })
+
+  it('invites, and returns the one-time link', async () => {
+    const { repo: r, calls } = repo(() => ({
+      status: 201,
+      json: { member: invited, link: 'http://localhost:3000/join?token=abc' },
+    }))
+    const res = await r.inviteMember({
+      email: 'grace@example.org',
+      role: 'member',
+    })
+    expect(res.link).toContain('/join?token=')
+    expect(calls[0]).toMatchObject({
+      url: 'http://api.test/api/members/invites',
+      method: 'POST',
+      body: '{"email":"grace@example.org","role":"member"}',
+    })
+  })
+
+  it('resends, changes role and removes with the right verbs and paths', async () => {
+    const { repo: r, calls } = repo((url) =>
+      url.endsWith('/resend')
+        ? { json: { member: invited, link: 'http://x/join?token=n' } }
+        : { json: member },
+    )
+    await r.resendInvite('i_1')
+    await r.changeRole('u_2', 'owner')
+    await r.removeMember('u_2')
+    expect(
+      calls.map(
+        (c) => `${c.method} ${c.url.replace('http://api.test/api', '')}`,
+      ),
+    ).toEqual([
+      'POST /members/i_1/resend',
+      'PATCH /members/u_2',
+      'DELETE /members/u_2',
+    ])
+    expect(calls[1]?.body).toBe('{"role":"owner"}')
+  })
+
+  it('regenerates a key, deletes a site, erases data and deletes the organization', async () => {
+    const { repo: r, calls } = repo((url) => {
+      if (url.endsWith('/regenerate-key')) return { json: site }
+      if (url.endsWith('/erase')) return { json: { deleted: 7 } }
+      return { json: {} }
+    })
+    expect((await r.regenerateSiteKey('s_1')).domain).toBe('shop.example.com')
+    await r.deleteSite('s_1', 'shop.example.com')
+    expect(
+      await r.eraseData('s_1', {
+        scope: 'path',
+        confirm: 'shop.example.com',
+        prefix: '/a/',
+      }),
+    ).toEqual({ deleted: 7 })
+    await r.eraseData('s_1', {
+      scope: 'range',
+      confirm: 'shop.example.com',
+      from: '2026-12-01',
+      to: '2026-12-02',
+    })
+    await r.deleteOrganization('Acme')
+    expect(
+      calls.map(
+        (c) => `${c.method} ${c.url.replace('http://api.test/api', '')}`,
+      ),
+    ).toEqual([
+      'POST /sites/s_1/regenerate-key',
+      'DELETE /sites/s_1',
+      'POST /sites/s_1/erase',
+      'POST /sites/s_1/erase',
+      'DELETE /tenant',
+    ])
+    expect(calls[1]?.body).toBe('{"confirm":"shop.example.com"}')
+    expect(calls[2]?.body).toBe(
+      '{"scope":"path","confirm":"shop.example.com","prefix":"/a/"}',
+    )
+    expect(calls[4]?.body).toBe('{"confirm":"Acme"}')
+  })
+
+  it('shows the reason the service refused a change', async () => {
+    const { repo: r } = repo(() => ({
+      status: 409,
+      json: { error: 'An organization needs at least one owner.' },
+    }))
+    await expect(r.changeRole('u_1', 'member')).rejects.toThrow(
+      'at least one owner',
+    )
+  })
+})
+
+describe('ApiRepository signed-out handling', () => {
+  function signedOut(path: string) {
+    let calls = 0
+    const fetchImpl = (() =>
+      Promise.resolve(
+        new Response('{"error":"Unauthorized."}', { status: 401 }),
+      )) as unknown as typeof fetch
+    const r = new ApiRepository({
+      baseUrl: 'http://x',
+      fetch: fetchImpl,
+      onUnauthorized: () => {
+        calls += 1
+      },
+    })
+    return { r, path, count: () => calls }
+  }
+
+  it('tells the app when a data request finds the session gone', async () => {
+    const { r, count } = signedOut('/sites')
+    await expect(r.listSites()).rejects.toThrow('Unauthorized')
+    expect(count()).toBe(1)
+  })
+
+  it('does not treat a refused change as a reason to sign out twice', async () => {
+    const { r, count } = signedOut('/members')
+    await expect(r.removeMember('u_1')).rejects.toThrow()
+    expect(count()).toBe(1)
   })
 })

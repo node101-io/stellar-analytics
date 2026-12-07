@@ -8,8 +8,8 @@ const WORDS = ['Analytics', 'without', 'the', 'creepy', 'part']
 const FEATURES = [
   {
     icon: 'cookie',
-    title: 'No cookies',
-    body: 'Nothing stored in the browser.',
+    title: 'No tracking cookies',
+    body: "Your visitors' browsers store nothing.",
   },
   { icon: 'eyeOff', title: 'No IP stored', body: 'Never written to disk.' },
   {
@@ -151,8 +151,8 @@ export function LoginHero() {
           className="hero-rise max-w-[520px] text-lg"
           style={{ animationDelay: '0.8s' }}
         >
-          Paste one script tag and see who visits. No cookies, no IP addresses,
-          no consent banner.
+          Paste one script tag and see who visits. No tracking cookies, no IP
+          addresses, no consent banner.
         </p>
         <div
           className="hero-rise grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3.5"

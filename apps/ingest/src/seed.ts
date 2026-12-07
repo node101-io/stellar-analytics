@@ -1,10 +1,13 @@
 import { mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ensureFirstTenant } from './bootstrap.ts'
+import { loadSecretKey } from './dev-secret.ts'
 import { collect } from './ingest.ts'
 import { randomAlnum } from './ids.ts'
 import { RateLimiter } from './rate-limit.ts'
+import { scryptHasher } from './scrypt-hasher.ts'
+import { encryptSecret } from './secrets.ts'
+import { otpauthUri } from './totp.ts'
 import { SaltService } from './salts.ts'
 import { SqliteStorage } from './sqlite-storage.ts'
 
@@ -132,10 +135,45 @@ const EVENTS = [
 const storage = new SqliteStorage(
   (mkdirSync(dirname(dbFile), { recursive: true }), dbFile),
 )
-await ensureFirstTenant(storage, {
-  token: process.env.API_TOKEN ?? 'dev-token',
-  name: process.env.TENANT_NAME ?? 'Local workspace',
-})
+if (process.env.NODE_ENV === 'production') {
+  console.error('The seed script is for local development only.')
+  process.exit(1)
+}
+
+// A demo account that can sign in. Its two-factor key is fixed and printed, so
+// you can add it to an authenticator app once and keep using it.
+const DEMO_EMAIL = process.env.SEED_EMAIL ?? 'owner@example.org'
+const DEMO_PASSWORD =
+  process.env.SEED_PASSWORD ?? 'correct horse battery staple'
+const DEMO_TOTP_SECRET = process.env.SEED_TOTP_SECRET ?? 'JBSWY3DPEHPK3PXP'
+if (!(await storage.getTenant('t_local'))) {
+  await storage.createTenant({
+    id: 't_local',
+    name: 'Local workspace',
+    createdAt: new Date().toISOString().slice(0, 10),
+  })
+}
+if (!(await storage.userByEmail(DEMO_EMAIL))) {
+  const secretKey = loadSecretKey({
+    fromEnv: process.env.AUTH_SECRET_KEY,
+    production: false,
+    devFile: `${dirname(dbFile)}/dev-secret.key`,
+  })
+  await storage.createUser({
+    id: 'u_local',
+    tenantId: 't_local',
+    name: 'Local owner',
+    email: DEMO_EMAIL,
+    passwordHash: await scryptHasher().hash(DEMO_PASSWORD),
+    role: 'owner',
+    totpSecretEnc: await encryptSecret(secretKey, DEMO_TOTP_SECRET),
+    createdAt: Date.now(),
+  })
+  await storage.enableTotp('u_local', 0)
+}
+console.log(`Demo account: ${DEMO_EMAIL} / ${DEMO_PASSWORD}`)
+console.log(`Two-factor key (add to an authenticator app): ${DEMO_TOTP_SECRET}`)
+console.log(`  ${otpauthUri('101 Analytics', DEMO_EMAIL, DEMO_TOTP_SECRET)}`)
 const tenant = 't_local'
 let site = (await storage.listSites(tenant)).find((s) => s.domain === DOMAIN)
 if (!site) {

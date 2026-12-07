@@ -22,7 +22,7 @@ describe('tenant isolation', () => {
   const idB = () => h.sites.b?.id ?? ''
 
   it("tenant A gets 404 on every endpoint for tenant B's site", async () => {
-    const paths: [string, string?][] = [
+    const paths: [string, string?, unknown?][] = [
       [`/sites/${idB()}`],
       [`/sites/${idB()}/summary?${RANGE}`],
       [`/sites/${idB()}/timeseries?${RANGE}`],
@@ -30,15 +30,32 @@ describe('tenant isolation', () => {
       [`/sites/${idB()}/events?${RANGE}`],
       [`/sites/${idB()}/sparkline`],
       [`/sites/${idB()}/verify`, 'POST'],
+      [`/sites/${idB()}/regenerate-key`, 'POST'],
+      [
+        `/sites/${idB()}/erase`,
+        'POST',
+        {
+          scope: 'range',
+          confirm: 'b.example.org',
+          from: '2026-12-01',
+          to: '2026-12-07',
+        },
+      ],
+      [`/sites/${idB()}`, 'DELETE', { confirm: 'b.example.org' }],
     ]
-    for (const [path, method] of paths) {
+    for (const [path, method, body] of paths) {
       const res = await h.api(path, {
-        token: h.tokens.a,
+        as: 'a',
         ...(method ? { method } : {}),
+        ...(body === undefined ? {} : { body }),
       })
-      expect(res.status, path).toBe(404)
+      expect(res.status, `${method ?? 'GET'} ${path}`).toBe(404)
       expect(await res.text(), path).not.toContain('secret-b')
     }
+    // and nothing of B was touched
+    const site = await h.storage.getSite('t_b', idB())
+    expect(site?.storedEvents).toBe(2)
+    expect(site?.key).toBe(h.sites.b?.key)
   })
 
   it('the same calls work for the owner (so the 404s are not a broken route)', async () => {
@@ -47,17 +64,17 @@ describe('tenant isolation', () => {
       `/sites/${idB()}/summary?${RANGE}`,
       `/sites/${idB()}/events?${RANGE}`,
     ]) {
-      expect((await h.api(path, { token: h.tokens.b })).status, path).toBe(200)
+      expect((await h.api(path, { as: 'b' })).status, path).toBe(200)
     }
     const rows = await (
       await h.api(`/sites/${idB()}/breakdown?${RANGE}&dimension=page`, {
-        token: h.tokens.b,
+        as: 'b',
       })
     ).json()
     expect(rows).toEqual([expect.objectContaining({ key: '/secret-b' })])
   })
 
-  it("lists only the caller's sites and members", async () => {
+  it("lists only the caller's sites, members and tenant", async () => {
     const sites = (await (await h.api('/sites')).json()) as { id: string }[]
     expect(sites.map((s) => s.id)).toEqual(['s_a'])
     const tenant = (await (await h.api('/tenant')).json()) as {
@@ -65,7 +82,10 @@ describe('tenant isolation', () => {
       members: { email: string }[]
     }
     expect(tenant.tenant.id).toBe('t_a')
-    expect(tenant.members.map((m) => m.email)).toEqual(['a@example.org'])
+    expect(tenant.members.map((m) => m.email).sort()).toEqual([
+      'a-member@example.org',
+      'a@example.org',
+    ])
   })
 
   it("A's statistics never include B's events", async () => {
@@ -76,29 +96,54 @@ describe('tenant isolation', () => {
     expect(await (await h.api(`/sites/s_a/events?${RANGE}`)).json()).toEqual([])
   })
 
-  it('refuses requests without a valid token', async () => {
-    for (const token of [null, 'wrong', '']) {
-      expect((await h.api('/sites', { token })).status).toBe(401)
-    }
-    const noScheme = await h.app.request('/api/sites', {
-      headers: { authorization: h.tokens.a ?? '' },
+  it('tenant A cannot change or remove a member of tenant B', async () => {
+    const role = await h.api('/members/u_b', {
+      method: 'PATCH',
+      body: { role: 'member' },
     })
-    expect(noScheme.status).toBe(401)
+    expect(role.status).toBe(404)
+    const remove = await h.api('/members/u_b', { method: 'DELETE' })
+    expect(remove.status).toBe(404)
+    expect((await h.storage.userById('u_b'))?.role).toBe('owner')
+  })
+
+  it('refuses requests without a valid session', async () => {
+    for (const cookie of [
+      undefined,
+      'n101_session=wrong',
+      'n101_session=',
+      'other=sess-a',
+    ]) {
+      const res = await h.api('/sites', {
+        as: null,
+        ...(cookie ? { cookie } : {}),
+      })
+      expect(res.status, String(cookie)).toBe(401)
+    }
+  })
+
+  it('a session of a deleted or unfinished account is refused', async () => {
+    await h.storage.deleteUser('u_a-member')
+    expect((await h.api('/sites', { as: 'a-member' })).status).toBe(401)
+  })
+
+  it('an expired session is refused', async () => {
+    h.clock.now += 15 * 86_400_000
+    expect((await h.api('/sites')).status).toBe(401)
   })
 
   it('the same domain can exist in two tenants without mixing data', async () => {
     const mine = await h.api('/sites', {
       method: 'POST',
-      token: h.tokens.b,
+      as: 'b',
       body: { domain: 'a.example.org' },
     })
     expect(mine.status).toBe(201)
     const created = (await mine.json()) as { key: string; id: string }
     expect(created.key).not.toBe(h.sites.a?.key)
-    // events for A's key do not appear under B's new site
     const rows = await (
       await h.api(`/sites/${created.id}/breakdown?${RANGE}&dimension=page`, {
-        token: h.tokens.b,
+        as: 'b',
       })
     ).json()
     expect(rows).toEqual([])

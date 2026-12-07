@@ -219,6 +219,133 @@ export const IngestEvent = z.object({
 })
 export type IngestEvent = z.infer<typeof IngestEvent>
 
+// ---------- accounts, sessions, team ----------
+
+const Email = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email('Enter a valid email address.'))
+  .pipe(z.string().max(254))
+
+export const Password = z
+  .string()
+  .min(12, 'Use at least 12 characters.')
+  .max(256, 'Use at most 256 characters.')
+
+export const SignUpInput = z.object({
+  org: z.string().trim().min(1, 'Enter a name.').max(80),
+  email: Email,
+  password: Password,
+  /** Defaults to the part of the email before the @. */
+  name: z.string().trim().min(1).max(80).optional(),
+})
+export type SignUpInput = z.infer<typeof SignUpInput>
+
+export const LoginInput = z.object({
+  email: Email,
+  password: z.string().min(1).max(256),
+})
+export type LoginInput = z.infer<typeof LoginInput>
+
+/** Six digits from an authenticator app. */
+export const TotpCode = z.string().regex(/^\d{6}$/, 'Enter the 6-digit code.')
+/** `xxxxx-xxxxx`, base32 letters and digits. Case does not matter. */
+export const RecoveryCode = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(/^[a-z2-7]{5}-[a-z2-7]{5}$/, 'Enter a recovery code like abcde-fghij.')
+
+export const TotpRequired = z.object({
+  step: z.literal('totp'),
+  /** Short-lived, single purpose token for the second step. */
+  challenge: z.string(),
+})
+/** First-time setup: the secret to add to an authenticator app. */
+export const TotpSetup = z.object({
+  step: z.literal('totp-setup'),
+  challenge: z.string(),
+  /** Base32, shown once for manual entry. */
+  secret: z.string(),
+  otpauthUri: z.string(),
+})
+export const AuthStepResponse = z.discriminatedUnion('step', [
+  TotpRequired,
+  TotpSetup,
+])
+export type AuthStepResponse = z.infer<typeof AuthStepResponse>
+
+export const TotpLoginInput = z
+  .object({
+    challenge: z.string().min(1),
+    code: TotpCode.optional(),
+    recoveryCode: RecoveryCode.optional(),
+  })
+  .refine(
+    (v) => (v.code === undefined) !== (v.recoveryCode === undefined),
+    'Send either a code or a recovery code.',
+  )
+export type TotpLoginInput = z.infer<typeof TotpLoginInput>
+
+export const EnrollInput = z.object({
+  challenge: z.string().min(1),
+  code: TotpCode,
+})
+export type EnrollInput = z.infer<typeof EnrollInput>
+
+export const EnrollResult = z.object({
+  session: Session,
+  /** Eight one-time codes, shown once. Only their hashes are stored. */
+  recoveryCodes: z.array(z.string()),
+})
+export type EnrollResult = z.infer<typeof EnrollResult>
+
+export const InviteInput = z.object({ email: Email, role: Role })
+export type InviteInput = z.infer<typeof InviteInput>
+
+/** `link` is the one-time join URL the owner sends to the invited person. */
+export const InviteResult = z.object({ member: Member, link: z.string() })
+export type InviteResult = z.infer<typeof InviteResult>
+
+export const InvitePreview = z.object({
+  email: z.string(),
+  org: z.string(),
+  role: Role,
+})
+export type InvitePreview = z.infer<typeof InvitePreview>
+
+export const AcceptInviteInput = z.object({
+  token: z.string().min(1),
+  name: z.string().trim().min(1, 'Enter your name.').max(80),
+  password: Password,
+})
+export type AcceptInviteInput = z.infer<typeof AcceptInviteInput>
+
+export const ChangeRoleInput = z.object({ role: Role })
+
+/** Destructive calls repeat the thing's name, as the confirm dialogs ask. */
+export const DeleteConfirm = z.object({ confirm: z.string().min(1) })
+
+export const EraseInput = z.discriminatedUnion('scope', [
+  z.object({
+    scope: z.literal('range'),
+    confirm: z.string().min(1),
+    from: IsoDate,
+    to: IsoDate,
+  }),
+  z.object({
+    scope: z.literal('path'),
+    confirm: z.string().min(1),
+    /** Matched against normalized paths, e.g. `/account/`. */
+    prefix: z.string().min(1).max(200).startsWith('/'),
+  }),
+])
+export type EraseInput = z.infer<typeof EraseInput>
+
+export const EraseResult = z.object({ deleted: z.number().int().nonnegative() })
+export type EraseResult = z.infer<typeof EraseResult>
+
 // ---------- domain verification ----------
 
 /** DNS TXT record host the tenant publishes: _node101-verify.<domain>. */

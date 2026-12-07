@@ -3,7 +3,12 @@ import type {
   BreakdownQuery,
   BreakdownRow as BreakdownRowType,
   CustomEventRow as CustomEventRowType,
+  EraseInput,
+  EraseResult as EraseResultType,
+  InviteInput,
+  InviteResult as InviteResultType,
   Member as MemberType,
+  Role,
   Site as SiteType,
   StatsQuery,
   StatsSummary as StatsSummaryType,
@@ -14,6 +19,8 @@ import type {
 import {
   BreakdownRow,
   CustomEventRow,
+  EraseResult,
+  InviteResult,
   Member,
   Site,
   StatsSummary,
@@ -23,26 +30,20 @@ import {
 } from '@n101/schemas'
 import { z } from 'zod'
 import type { AnalyticsRepository } from '../repository'
+import { ApiError, createHttp } from './http'
+import type { Http } from './http'
+
+export { ApiError }
 
 export interface ApiRepositoryOptions {
   /** Origin of the ingest service, e.g. http://localhost:8787 */
   baseUrl: string
-  /** Bearer token that identifies the tenant. Real sign-in is post-MVP. */
-  token: string
+  /** Called when a data request is refused because the session ended. */
+  onUnauthorized?: () => void
   /** Refresh interval for statistics, ms. Default 15 s. */
   refreshMs?: number
   /** Injected in tests. */
   fetch?: typeof fetch
-}
-
-/** A failed call, with the message the service gave (or a plain one). */
-export class ApiError extends Error {
-  readonly status: number
-  constructor(message: string, status: number) {
-    super(message)
-    this.name = 'ApiError'
-    this.status = status
-  }
 }
 
 const TenantResponse = z.object({
@@ -51,53 +52,27 @@ const TenantResponse = z.object({
 })
 
 /**
- * Phase 2 data source: the ingest service's query API. Every response is parsed
- * with the shared Zod schemas, so a service that drifts fails loudly here
- * instead of rendering wrong numbers.
+ * The ingest service's query API. Every response is parsed with the shared Zod
+ * schemas, so a service that drifts fails loudly here instead of rendering
+ * wrong numbers. The signed-in user comes from the session cookie.
  */
 export class ApiRepository implements AnalyticsRepository {
   readonly id = 'api'
+  readonly liveActions = true
   readonly refreshMs: number
-  private readonly baseUrl: string
-  private readonly token: string
-  private readonly fetchImpl: typeof fetch
+  private readonly http: Http
 
   constructor(opts: ApiRepositoryOptions) {
-    this.baseUrl = opts.baseUrl.replace(/\/+$/, '')
-    this.token = opts.token
     this.refreshMs = opts.refreshMs ?? 15_000
-    this.fetchImpl = opts.fetch ?? ((...args) => fetch(...args))
-  }
-
-  private async call(path: string, init?: RequestInit): Promise<Response> {
-    let res: Response
-    try {
-      res = await this.fetchImpl(`${this.baseUrl}/api${path}`, {
-        ...init,
-        headers: {
-          authorization: `Bearer ${this.token}`,
-          ...(init?.body ? { 'content-type': 'application/json' } : {}),
-        },
-      })
-    } catch {
-      throw new ApiError(
-        `The analytics service is not reachable at ${this.baseUrl}.`,
-        0,
-      )
-    }
-    if (res.ok) return res
-    let message = `The analytics service answered ${res.status}.`
-    try {
-      const body = (await res.json()) as { error?: unknown }
-      if (typeof body.error === 'string') message = body.error
-    } catch {
-      // keep the plain message
-    }
-    throw new ApiError(message, res.status)
+    this.http = createHttp({
+      baseUrl: opts.baseUrl,
+      ...(opts.onUnauthorized ? { onUnauthorized: opts.onUnauthorized } : {}),
+      ...(opts.fetch ? { fetch: opts.fetch } : {}),
+    })
   }
 
   private async get<T>(path: string, schema: z.ZodType<T>): Promise<T> {
-    return schema.parse(await (await this.call(path)).json())
+    return schema.parse(await (await this.http.get(path)).json())
   }
 
   private static range(q: StatsQuery): string {
@@ -128,17 +103,11 @@ export class ApiRepository implements AnalyticsRepository {
   }
 
   async addSite(input: AddSiteInput): Promise<SiteType> {
-    const res = await this.call('/sites', {
-      method: 'POST',
-      body: JSON.stringify(input),
-    })
-    return Site.parse(await res.json())
+    return Site.parse(await (await this.http.post('/sites', input)).json())
   }
 
   async verifySite(siteId: string): Promise<VerifyResultType> {
-    const res = await this.call(`${ApiRepository.site(siteId)}/verify`, {
-      method: 'POST',
-    })
+    const res = await this.http.post(`${ApiRepository.site(siteId)}/verify`)
     return VerifyResult.parse(await res.json())
   }
 
@@ -183,5 +152,56 @@ export class ApiRepository implements AnalyticsRepository {
 
   getTenant(): Promise<{ tenant: TenantType; members: MemberType[] }> {
     return this.get('/tenant', TenantResponse)
+  }
+
+  // ---- changes ----
+
+  async inviteMember(input: InviteInput): Promise<InviteResultType> {
+    return InviteResult.parse(
+      await (await this.http.post('/members/invites', input)).json(),
+    )
+  }
+
+  async resendInvite(memberId: string): Promise<InviteResultType> {
+    return InviteResult.parse(
+      await (
+        await this.http.post(`/members/${encodeURIComponent(memberId)}/resend`)
+      ).json(),
+    )
+  }
+
+  async changeRole(memberId: string, role: Role): Promise<MemberType> {
+    const res = await this.http.patch(
+      `/members/${encodeURIComponent(memberId)}`,
+      { role },
+    )
+    return Member.parse(await res.json())
+  }
+
+  async removeMember(memberId: string): Promise<void> {
+    await this.http.del(`/members/${encodeURIComponent(memberId)}`)
+  }
+
+  async regenerateSiteKey(siteId: string): Promise<SiteType> {
+    const res = await this.http.post(
+      `${ApiRepository.site(siteId)}/regenerate-key`,
+    )
+    return Site.parse(await res.json())
+  }
+
+  async deleteSite(siteId: string, confirm: string): Promise<void> {
+    await this.http.del(ApiRepository.site(siteId), { confirm })
+  }
+
+  async eraseData(siteId: string, input: EraseInput): Promise<EraseResultType> {
+    const res = await this.http.post(
+      `${ApiRepository.site(siteId)}/erase`,
+      input,
+    )
+    return EraseResult.parse(await res.json())
+  }
+
+  async deleteOrganization(confirm: string): Promise<void> {
+    await this.http.del('/tenant', { confirm })
   }
 }

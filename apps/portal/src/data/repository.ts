@@ -1,5 +1,10 @@
 import type {
   AddSiteInput,
+  EraseInput,
+  EraseResult,
+  InviteInput,
+  InviteResult,
+  Role,
   BreakdownQuery,
   BreakdownRow,
   CustomEventRow,
@@ -25,6 +30,11 @@ export interface AnalyticsRepository {
    * unset for sources that only change when the user acts (the mock).
    */
   readonly refreshMs?: number
+  /**
+   * True when changes to the team, the site key and the stored data really
+   * happen. The mock says false: those screens then end with a "Demo:" note.
+   */
+  readonly liveActions: boolean
 
   listSites: () => Promise<Site[]>
   getSite: (siteId: string) => Promise<Site | null>
@@ -40,4 +50,18 @@ export interface AnalyticsRepository {
   listEvents: (query: StatsQuery) => Promise<CustomEventRow[]>
 
   getTenant: () => Promise<{ tenant: Tenant; members: Member[] }>
+
+  // ---- changes (owners only; the server checks) ----
+  inviteMember: (input: InviteInput) => Promise<InviteResult>
+  resendInvite: (memberId: string) => Promise<InviteResult>
+  changeRole: (memberId: string, role: Role) => Promise<Member>
+  /** Removes a member, or cancels a pending invite. */
+  removeMember: (memberId: string) => Promise<void>
+  /** New site key. The old one stops reporting at once. */
+  regenerateSiteKey: (siteId: string) => Promise<Site>
+  /** `confirm` repeats the domain. */
+  deleteSite: (siteId: string, confirm: string) => Promise<void>
+  eraseData: (siteId: string, input: EraseInput) => Promise<EraseResult>
+  /** `confirm` repeats the organization name. */
+  deleteOrganization: (confirm: string) => Promise<void>
 }

@@ -1,10 +1,13 @@
 import { createApp } from './app.ts'
-import type { AppDeps } from './app.ts'
+import type { AppDeps } from './context.ts'
 import { DEFAULT_RATE_LIMIT, RateLimiter } from './rate-limit.ts'
 import type { RateLimitOptions } from './rate-limit.ts'
 import { SaltService } from './salts.ts'
+import { scryptHasher } from './scrypt-hasher.ts'
+import { encryptSecret } from './secrets.ts'
 import { SqliteStorage } from './sqlite-storage.ts'
-import type { SiteRecord } from './storage.ts'
+import type { SiteRecord, UserRecord } from './storage.ts'
+import { stepOf, totpCode } from './totp.ts'
 import { devVerifier } from './verifier.ts'
 import { sha256Hex } from './visitor-key.ts'
 
@@ -18,6 +21,18 @@ export const fakeAddress = (lead: 'G' | 'S' | 'C') =>
 
 export const T0 = Date.UTC(2026, 11, 7, 10, 0, 0) // 2026-12-07 10:00 UTC
 
+export const PORTAL = 'http://localhost:3000'
+export const TEST_SECRET_KEY =
+  '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff'
+export const PASSWORD = 'correct horse battery staple'
+export const TOTP_SECRET = 'JBSWY3DPEHPK3PXP'
+
+/** Who a request is made as: a signed-in test user, or nobody. */
+export type Actor = 'a' | 'a-member' | 'b' | null
+
+/** Fast to hash, same code path as production. */
+export const testHasher = scryptHasher({ N: 1 << 10, r: 8, p: 1 })
+
 export interface Harness {
   app: ReturnType<typeof createApp>
   storage: SqliteStorage
@@ -25,7 +40,9 @@ export interface Harness {
   deps: AppDeps
   /** Move the injected clock. */
   clock: { now: number }
-  tokens: Record<string, string>
+  /** Session cookie tokens of the test users. */
+  tokens: Record<'a' | 'a-member' | 'b', string>
+  users: Record<'a' | 'a-member' | 'b', UserRecord>
   sites: Record<string, SiteRecord>
   /** Browser-style POST /e. */
   send: (
@@ -37,42 +54,68 @@ export interface Harness {
       headers?: Record<string, string>
     },
   ) => Promise<Response>
-  /** Authenticated API call. */
+  /** API call as a signed-in user (default: owner of tenant A). */
   api: (
     path: string,
-    opts?: { token?: string | null; method?: string; body?: unknown },
+    opts?: {
+      as?: Actor
+      cookie?: string
+      method?: string
+      body?: unknown
+      origin?: string | null
+      ip?: string
+    },
   ) => Promise<Response>
 }
 
 export async function harness(
   opts: {
     rate?: RateLimitOptions
+    authRate?: RateLimitOptions
     trustProxy?: boolean
     enableDemo?: boolean
   } = {},
 ): Promise<Harness> {
   const storage = new SqliteStorage(':memory:')
   const clock = { now: T0 }
-  const tokens: Record<string, string> = { a: 'token-a', b: 'token-b' }
   const sites: Record<string, SiteRecord> = {}
+  const tokens = { a: 'sess-a', 'a-member': 'sess-a-member', b: 'sess-b' }
+  const users = {} as Harness['users']
+
+  const make = async (
+    key: 'a' | 'a-member' | 'b',
+    tenantId: string,
+    role: 'owner' | 'member',
+  ) => {
+    const user: UserRecord = {
+      id: `u_${key}`,
+      tenantId,
+      name: `User ${key}`,
+      email: `${key}@example.org`,
+      passwordHash: await testHasher.hash(PASSWORD),
+      role,
+      totpSecretEnc: await encryptSecret(TEST_SECRET_KEY, TOTP_SECRET),
+      totpEnabled: false,
+      totpLastStep: null,
+      createdAt: T0 - 86_400_000,
+    }
+    await storage.createUser(user)
+    await storage.enableTotp(user.id, 0)
+    users[key] = { ...user, totpEnabled: true, totpLastStep: 0 }
+    await storage.createSession({
+      idHash: await sha256Hex(tokens[key]),
+      userId: user.id,
+      tenantId,
+      createdAt: T0,
+      expiresAt: T0 + 14 * 86_400_000,
+    })
+  }
 
   for (const [n, name] of [
     ['a', 'Tenant A'],
     ['b', 'Tenant B'],
   ] as const) {
-    await storage.createTenant({
-      id: `t_${n}`,
-      name,
-      tokenHash: await sha256Hex(tokens[n] ?? ''),
-      members: [
-        {
-          id: `u_${n}`,
-          name: `Owner ${n}`,
-          email: `${n}@example.org`,
-          role: 'owner',
-        },
-      ],
-    })
+    await storage.createTenant({ id: `t_${n}`, name, createdAt: '2026-12-01' })
     sites[n] = await storage.addSite({
       id: `s_${n}`,
       tenantId: `t_${n}`,
@@ -84,12 +127,24 @@ export async function harness(
       verificationToken: `verify${n}`,
     })
   }
+  await make('a', 't_a', 'owner')
+  await make('a-member', 't_a', 'member')
+  await make('b', 't_b', 'owner')
 
   const salts = new SaltService(storage)
   const deps: AppDeps = {
     storage,
     salts,
     rateLimiter: new RateLimiter(opts.rate ?? DEFAULT_RATE_LIMIT),
+    authLimiter: new RateLimiter(
+      opts.authRate ?? {
+        windowMs: 15 * 60_000,
+        suspectAfter: 10,
+        rejectAfter: 10,
+      },
+    ),
+    hasher: testHasher,
+    secretKey: TEST_SECRET_KEY,
     tracker: {
       version: '1.0.0',
       get: async (v) =>
@@ -99,7 +154,9 @@ export async function harness(
     },
     verifier: devVerifier,
     clock: () => clock.now,
-    portalOrigins: ['http://localhost:3000'],
+    portalOrigins: [PORTAL],
+    portalUrl: PORTAL,
+    cookieSecure: false,
     trustProxy: opts.trustProxy ?? false,
     enableDemo: opts.enableDemo ?? true,
   }
@@ -112,6 +169,7 @@ export async function harness(
     deps,
     clock,
     tokens,
+    users,
     sites,
     send: (body, o = {}) => {
       const headers: Record<string, string> = {
@@ -134,15 +192,24 @@ export async function harness(
     },
     api: (path, o = {}) => {
       const headers: Record<string, string> = {}
-      const token = o.token === undefined ? tokens.a : o.token
-      if (token) headers.authorization = `Bearer ${token}`
+      const as = o.as === undefined ? 'a' : o.as
+      const cookie = o.cookie ?? (as ? `n101_session=${tokens[as]}` : undefined)
+      if (cookie) headers.cookie = cookie
+      const method = o.method ?? 'GET'
       if (o.body !== undefined) headers['content-type'] = 'application/json'
+      // Browsers send Origin on every request that changes something.
+      const origin = o.origin === undefined ? PORTAL : o.origin
+      if (origin !== null && method !== 'GET') headers.origin = origin
       return Promise.resolve(
-        app.request(`/api${path}`, {
-          method: o.method ?? 'GET',
-          headers,
-          ...(o.body === undefined ? {} : { body: JSON.stringify(o.body) }),
-        }),
+        app.request(
+          `/api${path}`,
+          {
+            method,
+            headers,
+            ...(o.body === undefined ? {} : { body: JSON.stringify(o.body) }),
+          },
+          { incoming: { socket: { remoteAddress: o.ip ?? '203.0.113.5' } } },
+        ),
       )
     },
   }
@@ -153,3 +220,7 @@ export const pageview = (site: SiteRecord | undefined, url = '/') => ({
   type: 'pageview',
   url,
 })
+
+/** The code an authenticator app would show right now for a known secret. */
+export const codeNow = (secret: string, nowMs: number) =>
+  totpCode(secret, stepOf(nowMs))

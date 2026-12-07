@@ -47,7 +47,7 @@ export function SettingsSection({
   )
 }
 
-/** Inline result of a preview-only action. Announced to screen readers. */
+/** Inline result of an action (or of a preview in the demo). Announced to screen readers. */
 export function DemoNotice({ children }: { children: ReactNode }) {
   return (
     <p
@@ -58,3 +58,15 @@ export function DemoNotice({ children }: { children: ReactNode }) {
     </p>
   )
 }
+
+/** An error from the service, in the words it gave. Announced to screen readers. */
+export function ErrorNote({ children }: { children: ReactNode }) {
+  return (
+    <p role="alert" className="text-[13px] text-danger">
+      {children}
+    </p>
+  )
+}
+
+export const errorText = (err: unknown): string =>
+  err instanceof Error ? err.message : 'Something went wrong. Try again.'

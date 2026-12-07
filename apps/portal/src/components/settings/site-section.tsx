@@ -1,7 +1,7 @@
 import type { Site } from '@n101/schemas'
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
-import { useVerifySite } from '#/data/queries'
+import { useLiveActions, useRegenerateKey, useVerifySite } from '#/data/queries'
 import { Icon } from '../icons'
 import { SiteStatusPill } from '../sites/site-status'
 import { ScriptTagBlock } from '../sites/script-tag-block'
@@ -10,12 +10,14 @@ import { ConfirmDialog } from '../ui/dialog'
 import { CopyButton } from '../ui/copy-button'
 import { Pill } from '../ui/pill'
 import { RichSelect, RichSelectAction } from '../ui/rich-select'
-import { DemoNotice, SettingsSection } from './section'
+import { DemoNotice, ErrorNote, SettingsSection, errorText } from './section'
 
 interface SiteSectionProps {
   site: Site
   sites: Site[]
   onSelect: (siteId: string) => void
+  /** Owners only: re-verify and regenerate. */
+  canManage: boolean
 }
 
 /** Status dot + domain + small status pill, used in the site list and its button. */
@@ -37,7 +39,14 @@ export function SiteOptionRow({ site }: { site: Site }) {
   )
 }
 
-export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
+export function SiteSection({
+  site,
+  sites,
+  onSelect,
+  canManage,
+}: SiteSectionProps) {
+  const live = useLiveActions()
+  const regenerate = useRegenerateKey()
   const verify = useVerifySite()
   const [regen, setRegen] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
@@ -72,16 +81,18 @@ export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-[15px]">{site.domain}</span>
           <SiteStatusPill status={site.status} />
-          <Button
-            variant="secondary"
-            size="sm"
-            icon="refresh"
-            className="ml-auto"
-            loading={verify.isPending}
-            onClick={() => verify.mutate(site.id)}
-          >
-            {verify.isPending ? 'Checking…' : 'Re-verify'}
-          </Button>
+          {canManage ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              icon="refresh"
+              className="ml-auto"
+              loading={verify.isPending}
+              onClick={() => verify.mutate(site.id)}
+            >
+              {verify.isPending ? 'Checking…' : 'Re-verify'}
+            </Button>
+          ) : null}
         </div>
         {verify.isSuccess ? (
           <p role="status" className="mt-2 text-[13px] text-muted-strong">
@@ -108,14 +119,16 @@ export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
       <div>
         <div className="mb-2 flex items-center justify-between gap-3">
           <span className="text-[13px] font-medium">Script tag</span>
-          <Button
-            variant="secondary"
-            size="sm"
-            icon="refresh"
-            onClick={() => setRegen(true)}
-          >
-            Regenerate
-          </Button>
+          {canManage ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              icon="refresh"
+              onClick={() => setRegen(true)}
+            >
+              Regenerate
+            </Button>
+          ) : null}
         </div>
         <ScriptTagBlock site={site} />
         <p className="mt-1.5 text-[13px] text-muted-strong">
@@ -126,6 +139,11 @@ export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
             <DemoNotice>{notice}</DemoNotice>
           </div>
         ) : null}
+        {regenerate.isError ? (
+          <div className="mt-3">
+            <ErrorNote>{errorText(regenerate.error)}</ErrorNote>
+          </div>
+        ) : null}
       </div>
 
       <ConfirmDialog
@@ -133,13 +151,27 @@ export function SiteSection({ site, sites, onSelect }: SiteSectionProps) {
         onOpenChange={setRegen}
         danger={false}
         title="Regenerate the script tag?"
-        description="A new tag stops the current one from reporting once you replace it on your site. Preview only: in this demo nothing changes."
-        actionLabel="Regenerate"
-        onConfirm={() =>
-          setNotice(
-            'Demo: nothing was regenerated. With the real service this would issue a new tag for you to paste.',
-          )
+        description={
+          live
+            ? 'You get a new site key and a new tag. The current tag stops reporting at once, so replace it on your site right away. Your data stays.'
+            : 'A new tag stops the current one from reporting once you replace it on your site. Preview only: in this demo nothing changes.'
         }
+        actionLabel="Regenerate"
+        onConfirm={() => {
+          if (!live) {
+            setNotice(
+              'Demo: nothing was regenerated. With the real service this would issue a new tag for you to paste.',
+            )
+            return
+          }
+          setNotice(null)
+          regenerate.mutate(site.id, {
+            onSuccess: (next) =>
+              setNotice(
+                `New site key ${next.key}. Copy the tag above and replace the old one on your site; the old key no longer reports.`,
+              ),
+          })
+        }}
       />
     </SettingsSection>
   )

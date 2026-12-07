@@ -11,7 +11,9 @@ export const APP_TAGLINE = 'Privacy-first analytics for the Stellar ecosystem'
  * actually run. `REGION_CLAIM` stays null until a real EU deployment exists
  * (docs/DECISIONS.md, Q3). Phrases are not legal advice.
  */
-export const PRIVACY_CLAIM = 'No cookies. No IPs stored.'
+export const PRIVACY_CLAIM = 'No tracking cookies. No IPs stored.'
+/** Sign-in card: one cookie keeps you signed in; visitors of your sites get none. */
+export const PRIVACY_CLAIM_SHORT = 'No tracking cookies. No IP stored.'
 export const REGION_CLAIM: string | null = null
 export const CONSENT_CLAIM =
   'No consent banner needed in the EU, UK and Switzerland.'

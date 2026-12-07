@@ -9,6 +9,7 @@ import { SiteSection } from '#/components/settings/site-section'
 import { TeamSection } from '#/components/settings/team-section'
 import { buttonClasses } from '#/components/ui/button'
 import { ErrorState, Skeleton } from '#/components/ui/states'
+import { useSession } from '#/data/auth'
 import { useSite, useSites, useTenant } from '#/data/queries'
 import { todayUtc } from '#/lib/date-range'
 import { setLastSiteId } from '#/lib/last-site'
@@ -25,6 +26,9 @@ function SettingsPage() {
   const sites = useSites()
   const tenant = useTenant()
   const today = useMemo(() => todayUtc(), [])
+  const session = useSession()
+  // Owners manage the team, the site and the data; the service checks it too.
+  const canManage = session?.role === 'owner'
 
   useEffect(() => {
     if (site.data) setLastSiteId(site.data.id)
@@ -69,10 +73,12 @@ function SettingsPage() {
   return (
     <>
       <div className="mb-2 flex justify-end">
-        <a href="#invite" className={buttonClasses()}>
-          <Icon name="plus" size={18} />
-          Invite member
-        </a>
+        {canManage ? (
+          <a href="#invite" className={buttonClasses()}>
+            <Icon name="plus" size={18} />
+            Invite member
+          </a>
+        ) : null}
       </div>
       <PageHeader
         crumbs={[{ label: 'Sites', to: '/sites' }, { label: 'Settings' }]}
@@ -83,6 +89,7 @@ function SettingsPage() {
         <SiteSection
           site={site.data}
           sites={sites.data}
+          canManage={canManage}
           onSelect={(id) =>
             void navigate({
               to: '/sites/$siteId/settings',
@@ -90,14 +97,21 @@ function SettingsPage() {
             })
           }
         />
-        <TeamSection members={tenant.data.members} />
-        <ErasureSection
-          key={site.data.id}
-          site={site.data}
-          sites={sites.data}
-          today={today}
+        <TeamSection
+          members={tenant.data.members}
+          canManage={canManage}
+          {...(session ? { currentUserId: session.user.id } : {})}
         />
-        <DangerSection site={site.data} orgName={tenant.data.tenant.name} />
+        {canManage ? (
+          <>
+            <ErasureSection key={site.data.id} site={site.data} today={today} />
+            <DangerSection site={site.data} orgName={tenant.data.tenant.name} />
+          </>
+        ) : (
+          <p className="m-0 text-sm text-muted-strong">
+            Only owners can erase data or delete sites and the organization.
+          </p>
+        )}
       </div>
     </>
   )

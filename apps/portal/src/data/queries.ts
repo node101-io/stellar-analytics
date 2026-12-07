@@ -1,4 +1,11 @@
-import type { AddSiteInput, BreakdownQuery, StatsQuery } from '@n101/schemas'
+import type {
+  AddSiteInput,
+  BreakdownQuery,
+  EraseInput,
+  InviteInput,
+  Role,
+  StatsQuery,
+} from '@n101/schemas'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRepository } from './provider'
 import type { AnalyticsRepository } from './repository'
@@ -104,4 +111,65 @@ export function useVerifySite() {
     mutationFn: (siteId: string) => repo.verifySite(siteId),
     onSuccess: () => qc.invalidateQueries({ queryKey: [repo.id] }),
   })
+}
+
+/** True when team, key and data changes really happen (see the repository). */
+export function useLiveActions(): boolean {
+  return useRepository().liveActions
+}
+
+/** Mutations that change what the pages show: refetch everything under this source. */
+function useChange<TVars, TData>(run: (vars: TVars) => Promise<TData>) {
+  const qc = useQueryClient()
+  const repo = useRepository()
+  return useMutation({
+    mutationFn: run,
+    onSuccess: () => qc.invalidateQueries({ queryKey: [repo.id] }),
+  })
+}
+
+export function useInviteMember() {
+  const repo = useRepository()
+  return useChange((input: InviteInput) => repo.inviteMember(input))
+}
+
+export function useResendInvite() {
+  const repo = useRepository()
+  return useChange((memberId: string) => repo.resendInvite(memberId))
+}
+
+export function useChangeRole() {
+  const repo = useRepository()
+  return useChange((v: { memberId: string; role: Role }) =>
+    repo.changeRole(v.memberId, v.role),
+  )
+}
+
+export function useRemoveMember() {
+  const repo = useRepository()
+  return useChange((memberId: string) => repo.removeMember(memberId))
+}
+
+export function useRegenerateKey() {
+  const repo = useRepository()
+  return useChange((siteId: string) => repo.regenerateSiteKey(siteId))
+}
+
+export function useDeleteSite() {
+  const repo = useRepository()
+  return useChange((v: { siteId: string; confirm: string }) =>
+    repo.deleteSite(v.siteId, v.confirm),
+  )
+}
+
+export function useEraseData() {
+  const repo = useRepository()
+  return useChange((v: { siteId: string; input: EraseInput }) =>
+    repo.eraseData(v.siteId, v.input),
+  )
+}
+
+export function useDeleteOrganization() {
+  const repo = useRepository()
+  return useChange((confirm: string) => repo.deleteOrganization(confirm))
 }

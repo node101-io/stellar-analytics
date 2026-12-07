@@ -3,7 +3,8 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createApp } from './app.ts'
-import { ensureFirstTenant } from './bootstrap.ts'
+import { loadSecretKey } from './dev-secret.ts'
+import { scryptHasher } from './scrypt-hasher.ts'
 import { DEFAULT_RATE_LIMIT, RateLimiter } from './rate-limit.ts'
 import { SaltService } from './salts.ts'
 import { SqliteStorage } from './sqlite-storage.ts'
@@ -30,18 +31,6 @@ const trackerPkg = JSON.parse(
 mkdirSync(dirname(dbFile), { recursive: true })
 const storage = new SqliteStorage(dbFile)
 
-if ((await storage.tenantCount()) === 0) {
-  const token = env.API_TOKEN ?? (production ? '' : 'dev-token')
-  if (!token) throw new Error('Set API_TOKEN to create the first tenant.')
-  await ensureFirstTenant(storage, {
-    token,
-    name: env.TENANT_NAME ?? 'Local workspace',
-  })
-  console.log(
-    `Created the first tenant. API token: ${production ? '(from API_TOKEN)' : token}`,
-  )
-}
-
 // Real DNS TXT check by default. `*.localhost` is accepted outside production so
 // the local demo page works; VERIFY_MODE=dev accepts everything (laptop only).
 const verifyMode = env.VERIFY_MODE ?? 'dns'
@@ -56,16 +45,33 @@ const verifier =
       ? dnsVerifier()
       : allowLocalhost(dnsVerifier())
 
+const portalOrigins = (env.PORTAL_ORIGINS ?? 'http://localhost:3000')
+  .split(',')
+  .map((s) => s.trim())
+
 const app = createApp({
   storage,
   salts: new SaltService(storage),
   rateLimiter: new RateLimiter(DEFAULT_RATE_LIMIT),
+  // Fifteen minutes, ten attempts per email or address.
+  authLimiter: new RateLimiter({
+    windowMs: 15 * 60_000,
+    suspectAfter: 10,
+    rejectAfter: 10,
+  }),
+  hasher: scryptHasher(),
+  secretKey: loadSecretKey({
+    fromEnv: env.AUTH_SECRET_KEY,
+    production,
+    devFile: `${dirname(dbFile)}/dev-secret.key`,
+  }),
+  portalUrl: env.PORTAL_URL ?? portalOrigins[0] ?? 'http://localhost:3000',
+  // A Secure cookie is never sent over plain http, so only local development turns it off.
+  cookieSecure: production || env.COOKIE_SECURE === 'true',
   tracker: fileTrackerAssets(trackerDist, trackerPkg.version),
   verifier,
   clock: () => Date.now(),
-  portalOrigins: (env.PORTAL_ORIGINS ?? 'http://localhost:3000')
-    .split(',')
-    .map((s) => s.trim()),
+  portalOrigins,
   trustProxy: env.TRUST_PROXY === 'true',
   enableDemo: !production && env.ENABLE_DEMO !== 'false',
 })

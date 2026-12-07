@@ -1,11 +1,12 @@
 import { APP_NAME_PLAIN } from '#/config'
+import { useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { AuthCard } from '#/components/auth/auth-card'
-import type { AuthMode, AuthResult } from '#/components/auth/auth-card'
+import type { AuthResult } from '#/components/auth/auth-card'
 import { LoginHero } from '#/components/auth/login-hero'
 import { useMockControls } from '#/data/mock-controls'
-import { getSession, nameFromEmail, signIn } from '#/data/session'
+import { authClient, ensureSession, nameFromEmail } from '#/data/auth'
 
 const searchSchema = z.object({
   mode: z.enum(['login', 'signup']).optional().catch(undefined),
@@ -14,8 +15,8 @@ const searchSchema = z.object({
 export const Route = createFileRoute('/login')({
   head: () => ({ meta: [{ title: `Log in · ${APP_NAME_PLAIN}` }] }),
   validateSearch: searchSchema,
-  beforeLoad: () => {
-    if (getSession()) throw redirect({ to: '/' })
+  beforeLoad: async () => {
+    if (await ensureSession()) throw redirect({ to: '/' })
   },
   component: LoginPage,
 })
@@ -23,11 +24,12 @@ export const Route = createFileRoute('/login')({
 function LoginPage() {
   const { mode = 'login' } = Route.useSearch()
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const mock = useMockControls()
 
   function complete(r: AuthResult) {
+    // The demo keeps its sample data in the browser: a new account starts empty.
     if (r.mode === 'signup') {
-      // Demo sign-up starts an empty account named after the project.
       mock?.startNewAccount({
         org: r.org ?? '',
         name: nameFromEmail(r.email),
@@ -36,7 +38,8 @@ function LoginPage() {
     } else {
       mock?.startSampleAccount()
     }
-    signIn({ email: r.email, ...(r.org ? { org: r.org } : {}) })
+    // Whatever was cached belongs to whoever used this tab before.
+    queryClient.clear()
     void navigate({ to: '/' })
   }
 
@@ -48,7 +51,8 @@ function LoginPage() {
           // Remount on mode change so each mode starts at step 1 with clean fields.
           key={mode}
           mode={mode}
-          onModeChange={(m: AuthMode) =>
+          auth={authClient}
+          onModeChange={(m) =>
             void navigate({ to: '/login', search: { mode: m }, replace: true })
           }
           onComplete={complete}
