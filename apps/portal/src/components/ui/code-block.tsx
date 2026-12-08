@@ -52,7 +52,7 @@ export function CodeBlock({
         tabIndex={0}
         role="region"
         aria-label={label}
-        className="overflow-x-auto rounded-[14px] bg-brown px-[22px] py-5 pr-24 font-mono text-[12.5px] leading-[1.75] whitespace-pre text-code-text"
+        className="overflow-x-auto rounded-[14px] bg-code-bg px-[22px] py-5 pr-24 font-mono text-[12.5px] leading-[1.75] whitespace-pre text-code-text"
       >
         {children}
       </div>

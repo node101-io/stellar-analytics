@@ -43,6 +43,8 @@ export interface AuthClient {
   loginTotp: (input: TotpLoginInput) => Promise<Session>
   /** Last step of sign-up or of accepting an invite. */
   enroll: (input: EnrollInput) => Promise<EnrollResult>
+  /** One click into the read-only demo account. Only when the service allows it. */
+  demoLogin: () => Promise<Session>
   previewInvite: (token: string) => Promise<InvitePreview>
   acceptInvite: (input: AcceptInviteInput) => Promise<AuthStepResponse>
   logout: () => Promise<void>
@@ -124,6 +126,14 @@ export class ApiAuthClient implements AuthClient {
     return result
   }
 
+  async demoLogin(): Promise<Session> {
+    const session = SessionSchema.parse(
+      await (await this.http.post('/auth/demo')).json(),
+    )
+    sessionStore.set(session)
+    return session
+  }
+
   async previewInvite(token: string): Promise<InvitePreview> {
     return InvitePreviewSchema.parse(
       await (
@@ -181,6 +191,11 @@ export class MockAuthClient implements AuthClient {
     return Promise.resolve({ session: this.finish(), recoveryCodes: [] })
   }
 
+  demoLogin(): Promise<Session> {
+    this.pending = { email: 'demo@example.org' }
+    return Promise.resolve(this.finish())
+  }
+
   previewInvite(): Promise<InvitePreview> {
     return Promise.reject(new Error('Invites are not available in the demo.'))
   }
@@ -203,6 +218,8 @@ export class MockAuthClient implements AuthClient {
 // ---------- which one ----------
 
 export const IS_API = (import.meta.env.VITE_DATA_SOURCE ?? 'mock') === 'api'
+/** Show the "Try the demo" button (the service must also have DEMO_LOGIN on). */
+export const DEMO_LOGIN = import.meta.env.VITE_DEMO_LOGIN === 'true'
 export const API_URL: string =
   import.meta.env.VITE_API_URL ?? 'http://localhost:8787'
 

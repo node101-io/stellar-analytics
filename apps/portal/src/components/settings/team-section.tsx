@@ -28,7 +28,7 @@ import { DemoNotice, ErrorNote, SettingsSection, errorText } from './section'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const AVATARS = [
-  ['#d7eaf1', '#17587d'],
+  ['#e5e5e5', '#2b1408'],
   ['#ffebd0', '#8a4b00'],
   ['#e3f2ee', '#0f5c4a'],
   ['#f0ebe7', '#5f5347'],

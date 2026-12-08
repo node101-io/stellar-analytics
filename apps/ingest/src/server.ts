@@ -74,6 +74,8 @@ const app = createApp({
   portalOrigins,
   trustProxy: env.TRUST_PROXY === 'true',
   enableDemo: !production && env.ENABLE_DEMO !== 'false',
+  demoEmail:
+    env.DEMO_LOGIN === 'true' ? (env.DEMO_EMAIL ?? 'demo@example.org') : null,
 })
 
 serve({ fetch: app.fetch, port, hostname: host }, (info) => {
@@ -81,4 +83,8 @@ serve({ fetch: app.fetch, port, hostname: host }, (info) => {
   console.log(`  database   ${dbFile}`)
   console.log(`  tracker    v${trackerPkg.version} from ${trackerDist}`)
   console.log(`  verifier   ${verifier.mode}`)
+  if (env.DEMO_LOGIN === 'true')
+    console.log(
+      `  demo login ON: anyone can sign in read-only as ${env.DEMO_EMAIL ?? 'demo@example.org'}`,
+    )
 })

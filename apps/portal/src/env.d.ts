@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly VITE_DATA_SOURCE?: 'mock' | 'api'
   /** Origin of the ingest service (api mode). Default http://localhost:8787. */
   readonly VITE_API_URL?: string
+  /** 'true' shows the "Try the demo" button on the sign-in card. The service must allow it too (DEMO_LOGIN). */
+  readonly VITE_DEMO_LOGIN?: string
   /** Origin that serves the tracker, shown in script tags. */
   readonly VITE_TRACKER_ORIGIN?: string
   /** Tracker version shown in script tags. Filled from packages/tracker by vite.config.ts. */

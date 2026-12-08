@@ -10,7 +10,7 @@ import { SuspectShare } from './suspect-share'
 
 function TileSkeleton() {
   return (
-    <div className="flex min-h-[164px] flex-col justify-between rounded-lg border border-[#d3e6ee] bg-data-card px-[22px] py-5">
+    <div className="flex min-h-[164px] flex-col justify-between rounded-lg border border-data-border bg-data-card px-[22px] py-5">
       <Skeleton className="h-3.5 w-28" />
       <div className="flex items-end justify-between">
         <Skeleton className="h-[34px] w-[120px]" />

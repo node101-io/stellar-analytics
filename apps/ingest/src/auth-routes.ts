@@ -14,6 +14,7 @@ import {
   LOGIN_CHALLENGE_TTL_MS,
   MAX_CODE_ATTEMPTS,
   PRODUCT_ISSUER,
+  DEMO_SESSION_TTL_MS,
   SESSION_TTL_MS,
   SETUP_CHALLENGE_TTL_MS,
   UNFINISHED_ACCOUNT_TTL_MS,
@@ -66,6 +67,7 @@ export function createAuth(deps: AppDeps) {
   async function startSession(
     c: Context<Env>,
     user: UserRecord,
+    ttlMs: number = SESSION_TTL_MS,
   ): Promise<Session> {
     const token = newToken()
     const now = deps.clock()
@@ -74,14 +76,14 @@ export function createAuth(deps: AppDeps) {
       userId: user.id,
       tenantId: user.tenantId,
       createdAt: now,
-      expiresAt: now + SESSION_TTL_MS,
+      expiresAt: now + ttlMs,
     })
     setCookie(c, cookieName, token, {
       httpOnly: true,
       secure: deps.cookieSecure,
       sameSite: 'Lax',
       path: '/',
-      maxAge: SESSION_TTL_MS / 1000,
+      maxAge: ttlMs / 1000,
     })
     const tenant = await storage.getTenant(user.tenantId)
     return session(user, tenant?.name ?? '')
@@ -362,6 +364,32 @@ export function createAuth(deps: AppDeps) {
     return c.json(
       await setupResponse(user, await newChallenge(user.id, 'setup')),
     )
+  })
+
+  /**
+   * The "Try the demo" button. Off unless DEMO_LOGIN is set. It signs in as one
+   * fixed account without a password or a code, so that account must be a
+   * read-only member: this refuses to do it for anyone who could change things.
+   */
+  routes.post('/demo', async (c) => {
+    if (deps.demoEmail === null) return c.notFound()
+    if (await throttled('demo-ip', addressOf(c)))
+      return c.json({ error: 'Too many attempts. Try again later.' }, 429)
+    const user = await storage.userByEmail(deps.demoEmail)
+    if (!user?.totpEnabled)
+      return c.json(
+        {
+          error:
+            'The demo account is not set up. Run `pnpm seed` on the server.',
+        },
+        503,
+      )
+    if (user.role !== 'member')
+      return c.json(
+        { error: 'The demo account must be a read-only member.' },
+        403,
+      )
+    return c.json(await startSession(c, user, DEMO_SESSION_TTL_MS))
   })
 
   routes.get('/me', requireSession, async (c) =>

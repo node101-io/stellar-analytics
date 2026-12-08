@@ -67,12 +67,14 @@ export function SiteSection({
           content: <SiteOptionRow site={s} />,
         }))}
         footer={
-          <RichSelectAction>
-            <Link to="/sites/new">
-              <Icon name="plus" size={16} className="text-muted-strong" />
-              <span className="font-medium">Add site</span>
-            </Link>
-          </RichSelectAction>
+          canManage ? (
+            <RichSelectAction>
+              <Link to="/sites/new">
+                <Icon name="plus" size={16} className="text-muted-strong" />
+                <span className="font-medium">Add site</span>
+              </Link>
+            </RichSelectAction>
+          ) : undefined
         }
       />
 

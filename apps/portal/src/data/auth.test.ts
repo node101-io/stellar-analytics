@@ -135,6 +135,29 @@ describe('ApiAuthClient', () => {
     })
   })
 
+  it('the demo button signs in through its own endpoint, with the cookie', async () => {
+    const { auth, calls } = client(() => ({
+      json: { ...session, role: 'member' },
+    }))
+    const result = await auth.demoLogin()
+    expect(result.role).toBe('member')
+    expect(calls[0]).toMatchObject({
+      url: 'http://api.test/api/auth/demo',
+      method: 'POST',
+      credentials: 'include',
+    })
+    expect(sessionStore.get()?.role).toBe('member')
+  })
+
+  it('shows the reason the demo is unavailable', async () => {
+    const { auth } = client(() => ({
+      status: 404,
+      json: { error: 'Not found.' },
+    }))
+    await expect(auth.demoLogin()).rejects.toThrow('Not found.')
+    expect(sessionStore.get()).toBeNull()
+  })
+
   it('previews and accepts invites (token is encoded in the path)', async () => {
     const { auth, calls } = client((url) => ({
       json: url.includes('/accept')
@@ -192,6 +215,13 @@ describe('MockAuthClient (the demo)', () => {
     })
     await mock.logout()
     expect(getSession()).toBeNull()
+  })
+
+  it('the demo button signs into the sample account', async () => {
+    const mock = new MockAuthClient()
+    const s = await mock.demoLogin()
+    expect(s.user.email).toBe('demo@example.org')
+    expect(getSession()?.user.email).toBe('demo@example.org')
   })
 
   it('has no invites', async () => {

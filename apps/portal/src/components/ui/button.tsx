@@ -22,7 +22,7 @@ export function buttonClasses({
       ? 'h-[42px] rounded-md px-[18px] text-sm'
       : 'h-[34px] rounded-sm px-3.5 text-[13px]',
     variant === 'primary' &&
-      'border-transparent bg-brown text-white hover:-translate-y-px hover:bg-brown-hover hover:text-white hover:shadow-[0_6px_16px_rgba(43,20,8,0.22)] active:translate-y-0 active:shadow-none',
+      'border-transparent bg-primary text-brown hover:-translate-y-px hover:bg-primary-hover hover:text-brown hover:shadow-[0_6px_16px_rgba(43,20,8,0.22)] active:translate-y-0 active:shadow-none',
     variant === 'secondary' &&
       'border-line bg-white text-ink hover:-translate-y-px hover:border-line-hover hover:bg-[#fdfbfa] hover:shadow-[0_4px_12px_rgba(43,20,8,0.08)] active:translate-y-0 active:shadow-none',
     variant === 'danger' &&

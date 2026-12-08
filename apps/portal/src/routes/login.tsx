@@ -6,7 +6,12 @@ import { AuthCard } from '#/components/auth/auth-card'
 import type { AuthResult } from '#/components/auth/auth-card'
 import { LoginHero } from '#/components/auth/login-hero'
 import { useMockControls } from '#/data/mock-controls'
-import { authClient, ensureSession, nameFromEmail } from '#/data/auth'
+import {
+  DEMO_LOGIN,
+  authClient,
+  ensureSession,
+  nameFromEmail,
+} from '#/data/auth'
 
 const searchSchema = z.object({
   mode: z.enum(['login', 'signup']).optional().catch(undefined),
@@ -52,6 +57,7 @@ function LoginPage() {
           key={mode}
           mode={mode}
           auth={authClient}
+          demo={DEMO_LOGIN}
           onModeChange={(m) =>
             void navigate({ to: '/login', search: { mode: m }, replace: true })
           }

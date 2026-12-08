@@ -7,7 +7,7 @@ import { randomAlnum } from './ids.ts'
 import { RateLimiter } from './rate-limit.ts'
 import { scryptHasher } from './scrypt-hasher.ts'
 import { encryptSecret } from './secrets.ts'
-import { otpauthUri } from './totp.ts'
+import { newTotpSecret, otpauthUri } from './totp.ts'
 import { SaltService } from './salts.ts'
 import { SqliteStorage } from './sqlite-storage.ts'
 
@@ -153,12 +153,12 @@ if (!(await storage.getTenant('t_local'))) {
     createdAt: new Date().toISOString().slice(0, 10),
   })
 }
+const secretKey = loadSecretKey({
+  fromEnv: process.env.AUTH_SECRET_KEY,
+  production: false,
+  devFile: `${dirname(dbFile)}/dev-secret.key`,
+})
 if (!(await storage.userByEmail(DEMO_EMAIL))) {
-  const secretKey = loadSecretKey({
-    fromEnv: process.env.AUTH_SECRET_KEY,
-    production: false,
-    devFile: `${dirname(dbFile)}/dev-secret.key`,
-  })
   await storage.createUser({
     id: 'u_local',
     tenantId: 't_local',
@@ -171,9 +171,29 @@ if (!(await storage.userByEmail(DEMO_EMAIL))) {
   })
   await storage.enableTotp('u_local', 0)
 }
+
+// The "Try the demo" button signs in as this read-only member. Nobody knows its
+// password, so it can be reached only through the button (DEMO_LOGIN=true).
+const READONLY_EMAIL = process.env.DEMO_EMAIL ?? 'demo@example.org'
+if (!(await storage.userByEmail(READONLY_EMAIL))) {
+  await storage.createUser({
+    id: 'u_demo',
+    tenantId: 't_local',
+    name: 'Demo visitor',
+    email: READONLY_EMAIL,
+    passwordHash: await scryptHasher().hash(randomAlnum(48)),
+    role: 'member',
+    totpSecretEnc: await encryptSecret(secretKey, newTotpSecret()),
+    createdAt: Date.now(),
+  })
+  await storage.enableTotp('u_demo', 0)
+}
 console.log(`Demo account: ${DEMO_EMAIL} / ${DEMO_PASSWORD}`)
 console.log(`Two-factor key (add to an authenticator app): ${DEMO_TOTP_SECRET}`)
 console.log(`  ${otpauthUri('101 Analytics', DEMO_EMAIL, DEMO_TOTP_SECRET)}`)
+console.log(
+  `"Try the demo" signs in read-only as ${READONLY_EMAIL} (start the ingest with DEMO_LOGIN=true)`,
+)
 const tenant = 't_local'
 let site = (await storage.listSites(tenant)).find((s) => s.domain === DOMAIN)
 if (!site) {

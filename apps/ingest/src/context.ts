@@ -28,6 +28,11 @@ export interface AppDeps {
   /** Trust CF-Connecting-IP / X-Forwarded-For. Only behind a proxy you control. */
   trustProxy: boolean
   enableDemo: boolean
+  /**
+   * Email of the account the "Try the demo" button signs in as, or null when
+   * the button is off (the default). That account must be a read-only member.
+   */
+  demoEmail: string | null
 }
 
 /** What the Node adapter puts on `c.env`. Declared structurally: no Node import here. */
@@ -43,6 +48,8 @@ export type Env = {
 export const DAY_MS = 86_400_000
 export const SESSION_TTL_MS = 14 * DAY_MS
 export const INVITE_TTL_MS = 7 * DAY_MS
+/** A demo session is short: it needs no password, so it should not linger. */
+export const DEMO_SESSION_TTL_MS = 12 * 60 * 60_000
 export const LOGIN_CHALLENGE_TTL_MS = 10 * 60_000
 export const SETUP_CHALLENGE_TTL_MS = 30 * 60_000
 export const UNFINISHED_ACCOUNT_TTL_MS = 60 * 60_000

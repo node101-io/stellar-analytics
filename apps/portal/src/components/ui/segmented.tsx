@@ -56,7 +56,7 @@ export function Segmented<T extends string>({
       {thumb ? (
         <span
           aria-hidden
-          className="absolute top-[3px] bottom-[3px] rounded-[9px] bg-brown transition-[left,width] duration-300 ease-[var(--n101-ease)]"
+          className="absolute top-[3px] bottom-[3px] rounded-[9px] bg-peach transition-[left,width] duration-300 ease-[var(--n101-ease)]"
           style={{ left: thumb.left, width: thumb.width }}
         />
       ) : null}
@@ -74,8 +74,8 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className={cn(
               'relative inline-flex h-[34px] flex-1 cursor-pointer items-center justify-center rounded-[9px] border-0 px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 active:scale-[0.96]',
-              on ? 'text-white' : 'bg-transparent hover:bg-[#f5f1ee]',
-              on && !thumb && 'bg-brown',
+              on ? 'text-brown' : 'bg-transparent hover:bg-[#f5f1ee]',
+              on && !thumb && 'bg-peach',
             )}
           >
             {o.label}

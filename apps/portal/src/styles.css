@@ -16,7 +16,7 @@
  */
 :root {
   /* surfaces */
-  --n101-sky: #d7eaf1;
+  --n101-sky: #f2f2f2;
   --n101-panel: #fafafa;
   --n101-card: #ffffff;
   --n101-hairline: #ece5e0;
@@ -26,18 +26,31 @@
   --n101-text: #491b08;
   --n101-brown: #2b1408;
   --n101-brown-hover: #43210f;
+  /* the designer's orange: primary buttons (brown text on it, about 8:1) */
+  --n101-primary: #f9a260;
+  --n101-primary-hover: #f28e44;
+  /* soft peach: selected segment, login hero, add-site tile */
+  --n101-peach: #ffd2b0;
+  /* neutral grey chips and avatars, same grey as leaderboard bars */
+  --n101-gray-soft: #e5e5e5;
+  /* donut track, chart crosshair, empty-state dashes */
+  --n101-data-track: #f4decd;
+  /* quick-start banners */
+  --n101-banner: #fff4eb;
+  /* code block ground */
+  --n101-code-bg: #1f1d1c;
   --n101-muted: #7a6c65;
   --n101-muted-strong: #6b5a52;
   --n101-focus: #1d6fa0;
 
   /* data and charts */
-  --n101-data-card: #eaf4f8;
-  --n101-data-border: #bfd9e5;
+  --n101-data-card: #fce9da;
+  --n101-data-border: #f4decd;
   --n101-data-value: #2b1408;
   --n101-data-accent: #1d6fa0;
-  --n101-data-bar: #d7eaf1;
+  --n101-data-bar: #e5e5e5;
   --n101-chart: #ff9404;
-  --n101-chart-2: #2f9fd0;
+  --n101-chart-2: #c2650a;
   --n101-chart-grid: #efe9e5;
 
   /* status */
@@ -62,8 +75,8 @@
   --n101-menu-border: #e3dad5;
   --n101-skeleton-a: #eee8e4;
   --n101-skeleton-b: #f8f5f2;
-  --n101-hero-from: #c9e3ee;
-  --n101-hero-to: #e6f3f8;
+  --n101-hero-from: #ffd2b0;
+  --n101-hero-to: #ffe6d2;
 
   /* code block */
   --n101-code-text: #f4e9e2;
@@ -99,6 +112,13 @@
   --color-ink: var(--n101-text);
   --color-brown: var(--n101-brown);
   --color-brown-hover: var(--n101-brown-hover);
+  --color-primary: var(--n101-primary);
+  --color-primary-hover: var(--n101-primary-hover);
+  --color-peach: var(--n101-peach);
+  --color-gray-soft: var(--n101-gray-soft);
+  --color-data-track: var(--n101-data-track);
+  --color-banner: var(--n101-banner);
+  --color-code-bg: var(--n101-code-bg);
   --color-muted: var(--n101-muted);
   --color-muted-strong: var(--n101-muted-strong);
   --color-focus: var(--n101-focus);

@@ -74,6 +74,7 @@ export async function harness(
     authRate?: RateLimitOptions
     trustProxy?: boolean
     enableDemo?: boolean
+    demoEmail?: string | null
   } = {},
 ): Promise<Harness> {
   const storage = new SqliteStorage(':memory:')
@@ -159,6 +160,7 @@ export async function harness(
     cookieSecure: false,
     trustProxy: opts.trustProxy ?? false,
     enableDemo: opts.enableDemo ?? true,
+    demoEmail: opts.demoEmail ?? null,
   }
   const app = createApp(deps)
 

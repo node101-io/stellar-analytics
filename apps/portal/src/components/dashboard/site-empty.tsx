@@ -6,6 +6,7 @@ import { Icon } from '../icons'
 import { Button, buttonClasses } from '../ui/button'
 import { Pill, PulseDot } from '../ui/pill'
 import { scriptTagText } from '../sites/script-tag'
+import { OwnerOnly } from '#/components/ui/owner-only'
 
 const GHOSTS = ['Page views', 'Unique visitors', 'Visits', 'Bounce rate']
 
@@ -100,14 +101,16 @@ export function SiteEmpty({ site }: { site: Site }) {
               <span className="sr-only-clip"> (opens in a new tab)</span>
             </a>
           ) : (
-            <Link
-              to="/sites/new"
-              search={{ site: site.id, step: 'verify' }}
-              className={buttonClasses()}
-            >
-              Verify now
-              <Icon name="arrowRight" size={16} />
-            </Link>
+            <OwnerOnly>
+              <Link
+                to="/sites/new"
+                search={{ site: site.id, step: 'verify' }}
+                className={buttonClasses()}
+              >
+                Verify now
+                <Icon name="arrowRight" size={16} />
+              </Link>
+            </OwnerOnly>
           )}
           <Button
             variant="secondary"

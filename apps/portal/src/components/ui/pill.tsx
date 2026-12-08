@@ -8,7 +8,7 @@ const variants: Record<PillVariant, string> = {
   warn: 'bg-warn-bg text-warn-text',
   neutral: 'bg-neutral-bg text-neutral-text',
   dark: 'bg-brown text-white',
-  sky: 'bg-sky text-sky-text',
+  sky: 'bg-gray-soft text-sky-text',
 }
 
 const dots: Partial<Record<PillVariant, string>> = {

@@ -33,6 +33,7 @@ function fakeAuth(over: Partial<AuthClient> = {}): AuthClient {
         recoveryCodes: ['aaaaa-bbbbb', 'ccccc-ddddd'],
       }),
     ),
+    demoLogin: vi.fn(() => Promise.resolve(session)),
     previewInvite: vi.fn(),
     acceptInvite: vi.fn(() => Promise.resolve(setup)),
     logout: vi.fn(() => Promise.resolve()),
@@ -43,6 +44,7 @@ function fakeAuth(over: Partial<AuthClient> = {}): AuthClient {
 function setupCard(
   auth: AuthClient,
   mode: 'login' | 'signup' | 'join' = 'login',
+  demo = false,
 ) {
   const onComplete = vi.fn()
   render(
@@ -51,6 +53,7 @@ function setupCard(
       auth={auth}
       onModeChange={() => undefined}
       onComplete={onComplete}
+      demo={demo}
       {...(mode === 'join'
         ? {
             invite: { token: 'tok', email: 'grace@example.org', org: 'Aquila' },
@@ -341,5 +344,52 @@ describe('AuthCard: cookies', () => {
     setupCard(fakeAuth())
     expect(screen.getByText(/no tracking cookies/i)).toBeTruthy()
     expect(screen.queryByText(/^No cookies/)).toBeNull()
+  })
+})
+
+describe('AuthCard: Try the demo', () => {
+  it('is not shown unless the flag is on', () => {
+    setupCard(fakeAuth())
+    expect(screen.queryByRole('button', { name: 'Try the demo' })).toBeNull()
+  })
+
+  it('signs in with one click, no fields filled', async () => {
+    const auth = fakeAuth()
+    const onComplete = setupCard(auth, 'login', true)
+    await userEvent.click(screen.getByRole('button', { name: 'Try the demo' }))
+    expect(auth.demoLogin).toHaveBeenCalledTimes(1)
+    expect(auth.login).not.toHaveBeenCalled()
+    expect(onComplete).toHaveBeenCalledWith(
+      expect.objectContaining({
+        mode: 'login',
+        email: 'ada@example.org',
+        session,
+      }),
+    )
+  })
+
+  it('says it is read-only, and is on the create-account tab too', async () => {
+    setupCard(fakeAuth(), 'signup', true)
+    expect(screen.getByText(/Read-only, no account needed/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Try the demo' })).toBeTruthy()
+  })
+
+  it('shows why when the service says no, and stays on the card', async () => {
+    const auth = fakeAuth({
+      demoLogin: vi.fn(() =>
+        Promise.reject(new Error('The demo account is not set up.')),
+      ),
+    })
+    const onComplete = setupCard(auth, 'login', true)
+    await userEvent.click(screen.getByRole('button', { name: 'Try the demo' }))
+    expect(
+      await screen.findByText('The demo account is not set up.'),
+    ).toBeTruthy()
+    expect(onComplete).not.toHaveBeenCalled()
+  })
+
+  it('is not offered on an invite page or after the password step', async () => {
+    setupCard(fakeAuth(), 'join', true)
+    expect(screen.queryByRole('button', { name: 'Try the demo' })).toBeNull()
   })
 })

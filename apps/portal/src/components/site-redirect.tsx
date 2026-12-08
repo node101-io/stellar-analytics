@@ -3,6 +3,7 @@ import { useSites } from '#/data/queries'
 import { getLastSiteId } from '#/lib/last-site'
 import { buttonClasses } from './ui/button'
 import { ErrorState, Skeleton } from './ui/states'
+import { OwnerOnly } from '#/components/ui/owner-only'
 
 /**
  * Target of the sidebar entries "Custom events" and "Settings": go to the site
@@ -35,9 +36,11 @@ export function SiteRedirect({
         <p className="text-muted-strong">
           This page is per site, and you have none yet.
         </p>
-        <Link to="/sites/new" className={buttonClasses()}>
-          Add site
-        </Link>
+        <OwnerOnly>
+          <Link to="/sites/new" className={buttonClasses()}>
+            Add site
+          </Link>
+        </OwnerOnly>
       </div>
     )
   }

@@ -10,7 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
 <style>
-body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#F2F2F2;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -28,7 +28,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
 .logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
-.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-primary{background:#F9A260;color:#2B1408}.btn-primary:hover{background:#F28E44;color:#2B1408}
 .btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
 .btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
 .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
@@ -37,7 +37,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .lift{transition:transform .18s ease,box-shadow .18s ease}
 .lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#E5E5E5;color:#17587D}
 .dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
 .iconbtn:hover{background:#F1ECE8;color:#2B1408}
@@ -59,7 +59,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
 .seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
-.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#F2F2F2;color:#491B08}
 .panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
 .topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
 .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
@@ -68,7 +68,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
 .tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
 .tbl tbody tr:hover td{background:#FBF9F7}
-.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code{background:#1F1D1C;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
 .code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
 .pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
 .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
@@ -83,7 +83,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 </style>
 
 </helmet>
-<div style="background:#D7EAF1;padding:24px;min-height:100vh">
+<div style="background:#F2F2F2;padding:24px;min-height:100vh">
 <div style="background:#FAFAFA;border-radius:24px;padding:48px 56px 56px;max-width:1392px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
 
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
@@ -135,7 +135,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 <span class="eyebrow">Radius</span>
 <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end">
 <sc-for list="{{ radii }}" as="r" hint-placeholder-count="5">
-<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><div style="width:64px;height:64px;background:#EAF4F8;border:1px solid #BFD9E5;border-radius:{{ r.px }}px"></div><span style="font-size:13px;font-weight:500">{{ r.name }}</span><span class="mono muted" style="font-size:12px">{{ r.px }}px · {{ r.use }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><div style="width:64px;height:64px;background:#FCE9DA;border:1px solid #F4DECD;border-radius:{{ r.px }}px"></div><span style="font-size:13px;font-weight:500">{{ r.name }}</span><span class="mono muted" style="font-size:12px">{{ r.px }}px · {{ r.use }}</span></div>
 </sc-for>
 </div>
 </div>
@@ -184,7 +184,7 @@ class Component extends DCLogic {
   renderVals() {
     var groups = [
       { name: 'Surfaces', items: [
-        { name: 'App and sidebar', hex: '#D7EAF1', bg: '#D7EAF1', fg: '#491B08', token: '--n101-sky', note: 'Page ground. 11.7:1 with brown text.' },
+        { name: 'App and sidebar', hex: '#F2F2F2', bg: '#F2F2F2', fg: '#491B08', token: '--n101-sky', note: 'Page ground. 11.7:1 with brown text.' },
         { name: 'Content panel', hex: '#FAFAFA', bg: '#FAFAFA', fg: '#491B08', token: '--n101-panel', note: 'One floating panel, 24px radius.' },
         { name: 'Card', hex: '#FFFFFF', bg: '#FFFFFF', fg: '#491B08', token: '--n101-card', note: '16px radius, hairline border.' },
         { name: 'Hairline', hex: '#ECE5E0', bg: '#ECE5E0', fg: '#491B08', token: '--n101-hairline', note: 'Card and table dividers.' },
@@ -192,26 +192,27 @@ class Component extends DCLogic {
       ]},
       { name: 'Text and actions', items: [
         { name: 'Text primary', hex: '#491B08', bg: '#491B08', fg: '#FFFFFF', token: '--n101-text', note: '13.9:1 on panel.' },
-        { name: 'Deep brown', hex: '#2B1408', bg: '#2B1408', fg: '#FFFFFF', token: '--n101-brown', note: 'Primary button, tooltips, code. 17.4:1 with white.' },
+        { name: 'Deep brown', hex: '#2B1408', bg: '#2B1408', fg: '#FFFFFF', token: '--n101-brown', note: 'Tooltips, code, text on primary buttons. 17.4:1 with white.' },
+        { name: 'Primary button', hex: '#F9A260', bg: '#F9A260', fg: '#2B1408', token: '--n101-primary', note: 'Brown #2B1408 text, about 8:1. Hover #F28E44.' },
         { name: 'Muted', hex: '#7A6C65', bg: '#7A6C65', fg: '#FFFFFF', token: '--n101-muted', note: '4.8:1 on panel. Not for use on sky blue.' },
         { name: 'Muted strong', hex: '#6B5A52', bg: '#6B5A52', fg: '#FFFFFF', token: '--n101-muted-strong', note: '5.3:1 on sky, 5.9:1 on data card. Labels.' },
         { name: 'Focus ring', hex: '#1D6FA0', bg: '#1D6FA0', fg: '#FFFFFF', token: '--n101-focus', note: '2px, 2px offset. 5.5:1 on white.' }
       ]},
       { name: 'Data and charts', items: [
-        { name: 'Data card', hex: '#EAF4F8', bg: '#EAF4F8', fg: '#2B1408', token: '--n101-data-card', note: 'Metric tiles. Sky tint, 15.6:1 with brown.' },
-        { name: 'Data border', hex: '#BFD9E5', bg: '#BFD9E5', fg: '#2B1408', token: '--n101-data-border', note: '1px on metric tiles.' },
+        { name: 'Data card', hex: '#FCE9DA', bg: '#FCE9DA', fg: '#2B1408', token: '--n101-data-card', note: 'Metric tiles. Sky tint, 15.6:1 with brown.' },
+        { name: 'Data border', hex: '#F4DECD', bg: '#F4DECD', fg: '#2B1408', token: '--n101-data-border', note: '1px on metric tiles.' },
         { name: 'Data value', hex: '#2B1408', bg: '#2B1408', fg: '#FFFFFF', token: '--n101-data-value', note: 'Big numbers. 15.6:1 on data card.' },
         { name: 'Data accent', hex: '#1D6FA0', bg: '#1D6FA0', fg: '#FFFFFF', token: '--n101-data-accent', note: 'Icons and {placeholders}. 4.9:1 on data card.' },
-        { name: 'Bar fill', hex: '#D7EAF1', bg: '#D7EAF1', fg: '#2B1408', token: '--n101-data-bar', note: 'Leaderboard bars.' },
+        { name: 'Bar fill', hex: '#E5E5E5', bg: '#E5E5E5', fg: '#2B1408', token: '--n101-data-bar', note: 'Leaderboard bars.' },
         { name: 'Chart orange', hex: '#FF9404', bg: '#FF9404', fg: '#2B1408', token: '--n101-chart', note: 'Main line and area. 2.2:1 alone, so every point also has a value.' },
-        { name: 'Chart blue', hex: '#2F9FD0', bg: '#2F9FD0', fg: '#2B1408', token: '--n101-chart-2', note: 'Sparklines, suspect comparison line.' }
+        { name: 'Chart dark orange', hex: '#C2650A', bg: '#C2650A', fg: '#FFFFFF', token: '--n101-chart-2', note: 'Suspect comparison line. Sparklines use chart orange.' }
       ]},
       { name: 'Status', items: [
         { name: 'Verified dot', hex: '#1F9E82', bg: '#1F9E82', fg: '#FFFFFF', token: '--n101-ok-dot', note: 'Graphic only.' },
         { name: 'Verified pill', hex: '#E3F2EE', bg: '#E3F2EE', fg: '#0F5C4A', token: '--n101-ok-bg', note: 'Text #0F5C4A, 6.9:1.' },
         { name: 'Suspect pill', hex: '#FFEBD0', bg: '#FFEBD0', fg: '#8A4B00', token: '--n101-warn-bg', note: 'Text #8A4B00, 5.8:1. Orange tint of #FF9404.' },
         { name: 'Danger', hex: '#A3320B', bg: '#A3320B', fg: '#FFFFFF', token: '--n101-danger', note: '7.0:1 on white. Destructive text and outline only.' },
-        { name: 'Sky hero', hex: '#C9E3EE → #E6F3F8', bg: 'linear-gradient(135deg,#C9E3EE,#E6F3F8)', fg: '#2B1408', token: '--n101-hero', note: 'Login hero and empty states. Same blue family as the app, no purple.' }
+        { name: 'Sky hero', hex: '#FFD2B0 → #FFE6D2', bg: 'linear-gradient(135deg,#FFD2B0,#FFE6D2)', fg: '#2B1408', token: '--n101-hero', note: 'Login hero and empty states. Warm peach, same family as the data cards.' }
       ]}
     ];
     var radii = [
@@ -222,16 +223,16 @@ class Component extends DCLogic {
     var spaces = [4, 8, 12, 16, 24, 32, 40, 48].map(function (p, i) { return { name: 'space-' + (i + 1), px: p }; });
     var cssVars = [
       ':root {',
-      '  --n101-sky: #D7EAF1;          --n101-panel: #FAFAFA;        --n101-card: #FFFFFF;',
+      '  --n101-sky: #F2F2F2;          --n101-panel: #FAFAFA;        --n101-card: #FFFFFF;',
       '  --n101-hairline: #ECE5E0;     --n101-input-border: #9A8A81;',
-      '  --n101-text: #491B08;         --n101-brown: #2B1408;',
+      '  --n101-text: #491B08;         --n101-brown: #2B1408;        --n101-primary: #F9A260;',
       '  --n101-muted: #7A6C65;        --n101-muted-strong: #6B5A52;',
-      '  --n101-data-card: #EAF4F8;    --n101-data-border: #BFD9E5;  --n101-data-value: #2B1408;',
-      '  --n101-data-bar: #D7EAF1;     --n101-chart: #FF9404;        --n101-chart-2: #2F9FD0;',
+      '  --n101-data-card: #FCE9DA;    --n101-data-border: #F4DECD;  --n101-data-value: #2B1408;',
+      '  --n101-data-bar: #E5E5E5;     --n101-chart: #FF9404;        --n101-chart-2: #C2650A;',
       '  --n101-data-accent: #1D6FA0;',
       '  --n101-ok-dot: #1F9E82;       --n101-ok-bg: #E3F2EE;        --n101-ok-text: #0F5C4A;',
       '  --n101-warn-bg: #FFEBD0;      --n101-warn-text: #8A4B00;    --n101-danger: #A3320B;',
-      '  --n101-hero-from: #C9E3EE;    --n101-hero-to: #E6F3F8;      --n101-focus: #1D6FA0;',
+      '  --n101-hero-from: #FFD2B0;    --n101-hero-to: #FFE6D2;      --n101-focus: #1D6FA0;',
       '',
       '  --n101-font: "IBM Plex Sans", system-ui, sans-serif;',
       '  --n101-font-mono: "IBM Plex Mono", ui-monospace, monospace;',

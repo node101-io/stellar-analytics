@@ -31,6 +31,8 @@ interface AuthCardProps {
   auth: AuthClient
   /** Only with mode "join": who invited this person, and the one-time token. */
   invite?: InviteContext
+  /** Show the "Try the demo" button (log in and create account only). */
+  demo?: boolean
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -69,6 +71,7 @@ export function AuthCard({
   onComplete,
   auth,
   invite,
+  demo: demoButton = false,
 }: AuthCardProps) {
   const [stage, setStage] = useState<Stage>('credentials')
   const [org, setOrg] = useState('')
@@ -88,6 +91,8 @@ export function AuthCard({
   const [saved, setSaved] = useState(false)
   const [copied, setCopied] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [demoBusy, setDemoBusy] = useState(false)
+  const [demoError, setDemoError] = useState<string | null>(null)
   const headingId = useId()
   const signup = mode === 'signup'
   const join = mode === 'join'
@@ -215,6 +220,20 @@ export function AuthCard({
       setErrors({ code: messageOf(err) })
     } finally {
       setBusy(false)
+    }
+  }
+
+  /** One click into the read-only demo account (no password, no code). */
+  async function tryDemo() {
+    setDemoError(null)
+    setDemoBusy(true)
+    try {
+      const session = await auth.demoLogin()
+      onComplete({ mode: 'login', email: session.user.email, session })
+    } catch (err) {
+      setDemoError(messageOf(err))
+    } finally {
+      setDemoBusy(false)
     }
   }
 
@@ -575,6 +594,27 @@ export function AuthCard({
             <Icon name="arrowRight" size={16} />
           </Button>
         </section>
+      ) : null}
+
+      {stage === 'credentials' && demoButton && !join ? (
+        <div className="flex flex-col gap-2.5 border-t border-hairline pt-5">
+          <Button
+            variant="secondary"
+            className="h-[46px] w-full"
+            loading={demoBusy}
+            onClick={() => void tryDemo()}
+          >
+            Try the demo
+          </Button>
+          <p className="m-0 text-center text-[13px] text-muted-strong">
+            Look around with sample data. Read-only, no account needed.
+          </p>
+          {demoError ? (
+            <p role="alert" className="m-0 text-center text-[13px] text-danger">
+              {demoError}
+            </p>
+          ) : null}
+        </div>
       ) : null}
 
       <div className="flex flex-wrap justify-between gap-2.5 border-t border-hairline pt-5 text-sm">
