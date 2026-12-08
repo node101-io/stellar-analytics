@@ -220,6 +220,8 @@ export class MockAuthClient implements AuthClient {
 export const IS_API = (import.meta.env.VITE_DATA_SOURCE ?? 'mock') === 'api'
 /** Show the "Try the demo" button (the service must also have DEMO_LOGIN on). */
 export const DEMO_LOGIN = import.meta.env.VITE_DEMO_LOGIN === 'true'
+/** Statistics refresh interval in ms for api mode; 0 means the default (15 s). */
+export const REFRESH_MS = Number(import.meta.env.VITE_REFRESH_MS) || 0
 export const API_URL: string =
   import.meta.env.VITE_API_URL ?? 'http://localhost:8787'
 

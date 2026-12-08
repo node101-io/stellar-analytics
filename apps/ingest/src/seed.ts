@@ -12,7 +12,7 @@ import { SaltService } from './salts.ts'
 import { SqliteStorage } from './sqlite-storage.ts'
 
 /**
- * Local demo data: ~30 days of traffic for the site "demo.localhost", fed
+ * Demo data: ~30 days of traffic for the site DEMO_DOMAIN (default "demo.localhost"), fed
  * through the same collect() pipeline as real events (so paths are normalized,
  * visitor keys are salted HMACs, and no IP or user agent is stored).
  *
@@ -24,7 +24,10 @@ const here = dirname(fileURLToPath(import.meta.url))
 const dbFile = resolve(
   process.env.DATABASE_FILE ?? `${here}/../data/analytics.sqlite`,
 )
-const DOMAIN = 'demo.localhost'
+// The demo site's domain. A hosted demo sets DEMO_DOMAIN to the host that serves /demo
+// (for example the ingest's own hostname), because events are accepted only when the
+// page's hostname equals the site's domain.
+const DOMAIN = process.env.DEMO_DOMAIN ?? 'demo.localhost'
 const DAYS = 30
 const DAY_MS = 86_400_000
 

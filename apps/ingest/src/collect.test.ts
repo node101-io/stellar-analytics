@@ -274,7 +274,7 @@ describe('tracker file and demo page', () => {
     expect(html).not.toContain('alert(1)')
   })
 
-  it('tells the demo page whether its hostname matches the site', async () => {
+  it('tells the demo page whether its hostname matches the site, and where the dashboard is', async () => {
     const wrong = await (
       await h.app.request('http://localhost/demo/check?site=st_siteA00001')
     ).json()
@@ -283,6 +283,7 @@ describe('tracker file and demo page', () => {
       domain: 'a.example.org',
       pageHost: 'localhost',
       match: false,
+      dashboardUrl: 'http://localhost:3000/sites/s_a',
     })
     const right = await (
       await h.app.request('http://a.example.org/demo/check?site=st_siteA00001')
@@ -291,7 +292,59 @@ describe('tracker file and demo page', () => {
     const unknown = await (
       await h.app.request('http://localhost/demo/check?site=st_nope')
     ).json()
-    expect(unknown).toMatchObject({ known: false, domain: null, match: false })
+    expect(unknown).toEqual({
+      known: false,
+      domain: null,
+      pageHost: 'localhost',
+      match: false,
+      dashboardUrl: null,
+    })
+  })
+
+  it('reports what the server stored today, so the demo page can prove the tracker works', async () => {
+    const stats = async () =>
+      (await (
+        await h.app.request(
+          'http://a.example.org/demo/stats?site=st_siteA00001',
+        )
+      ).json()) as { pageViews: number; events: number }
+    expect(await stats()).toEqual({ pageViews: 0, events: 0 })
+    await h.send(pageview(h.sites.a, '/one'))
+    await h.send(pageview(h.sites.a, '/two'))
+    await h.send({
+      ...pageview(h.sites.a),
+      type: 'event',
+      name: 'demo_clicked',
+    })
+    // suspect traffic is stored too, so it counts here
+    await h.send(pageview(h.sites.a), { ua: 'curl/8', ip: '203.0.113.9' })
+    // another site's events are not counted
+    await h.send(pageview(h.sites.b), { origin: 'https://b.example.org' })
+    expect(await stats()).toEqual({ pageViews: 3, events: 1 })
+    // yesterday is not today
+    h.clock.now += 24 * 3_600_000
+    expect(await stats()).toEqual({ pageViews: 0, events: 0 })
+  })
+
+  it('does not report stats for an unknown site, or at all when the demo is off', async () => {
+    expect(
+      (await h.app.request('http://localhost/demo/stats?site=st_nope')).status,
+    ).toBe(404)
+    const off = await harness({ enableDemo: false })
+    expect(
+      (await off.app.request('http://localhost/demo/stats?site=st_siteA00001'))
+        .status,
+    ).toBe(404)
+    off.storage.close()
+  })
+
+  it('the demo page shows the real tag and reads the server back', async () => {
+    const html = await (await h.app.request('/demo?site=st_siteA00001')).text()
+    expect(html).toContain('/v/1.0.0/sc.js')
+    expect(html).toContain('integrity=&#34;sha384-test&#34;') // the tag is shown escaped
+    expect(html).toContain('/demo/stats?site=')
+    expect(html).toContain('Stored by the server today')
+    expect(html).toContain('real tracker')
   })
 
   it('is off when the demo is disabled', async () => {

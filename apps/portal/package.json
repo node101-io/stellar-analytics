@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "vite dev --port 3000",
-    "dev:api": "VITE_DATA_SOURCE=api VITE_DEMO_LOGIN=true VITE_TRACKER_ORIGIN=http://localhost:8787 vite dev --port 3000",
+    "dev:api": "VITE_DATA_SOURCE=api VITE_DEMO_LOGIN=true VITE_REFRESH_MS=5000 VITE_TRACKER_ORIGIN=http://localhost:8787 vite dev --port 3000",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

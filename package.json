@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "pnpm --filter @n101/portal dev",
     "dev:api": "pnpm --filter @n101/tracker build && pnpm --parallel --filter @n101/ingest --filter @n101/portal run dev:api",
+    "demo": "pnpm --filter @n101/ingest seed && echo 'Open http://localhost:3000 and press Try the demo.' && pnpm dev:api",
     "seed": "pnpm --filter @n101/ingest seed",
     "build": "pnpm -r build",
     "test": "pnpm -r --if-present test",

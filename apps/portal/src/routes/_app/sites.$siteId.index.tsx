@@ -23,6 +23,7 @@ import {
   toStatsSearch,
 } from '#/lib/stats-search'
 import type { StatsQuery } from '@n101/schemas'
+import { DemoGuide } from '#/components/dashboard/demo-guide'
 import { OwnerOnly } from '#/components/ui/owner-only'
 
 export const Route = createFileRoute('/_app/sites/$siteId/')({
@@ -119,6 +120,8 @@ function DashboardPage() {
           ) : null
         }
       />
+
+      <DemoGuide site={s} />
 
       {hasEvents ? (
         <div className="flex flex-col gap-5">

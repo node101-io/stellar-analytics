@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createApp } from './app.ts'
+import { demoPageEnabled } from './demo-config.ts'
 import { loadSecretKey } from './dev-secret.ts'
 import { scryptHasher } from './scrypt-hasher.ts'
 import { DEFAULT_RATE_LIMIT, RateLimiter } from './rate-limit.ts'
@@ -73,7 +74,7 @@ const app = createApp({
   clock: () => Date.now(),
   portalOrigins,
   trustProxy: env.TRUST_PROXY === 'true',
-  enableDemo: !production && env.ENABLE_DEMO !== 'false',
+  enableDemo: demoPageEnabled(env, production),
   demoEmail:
     env.DEMO_LOGIN === 'true' ? (env.DEMO_EMAIL ?? 'demo@example.org') : null,
 })
@@ -83,6 +84,10 @@ serve({ fetch: app.fetch, port, hostname: host }, (info) => {
   console.log(`  database   ${dbFile}`)
   console.log(`  tracker    v${trackerPkg.version} from ${trackerDist}`)
   console.log(`  verifier   ${verifier.mode}`)
+  if (production && demoPageEnabled(env, production))
+    console.log(
+      '  demo page ON in production (ENABLE_DEMO=true): /demo is public',
+    )
   if (env.DEMO_LOGIN === 'true')
     console.log(
       `  demo login ON: anyone can sign in read-only as ${env.DEMO_EMAIL ?? 'demo@example.org'}`,

@@ -1,5 +1,7 @@
 # Planning and project notes stay local (all markdown)
 *.md
+# ...except the note that hands the project over (the rest of the docs stay local)
+!HANDOVER.md
 
 # Dependencies and build output
 node_modules/

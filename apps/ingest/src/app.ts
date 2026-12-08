@@ -6,6 +6,7 @@ import type { AppDeps, Env } from './context.ts'
 import { demoPage } from './demo-page.ts'
 import { MAX_BODY_CHARS, collect } from './ingest.ts'
 import { createSiteRoutes } from './site-routes.ts'
+import { isoDay, windowMs } from './stats.ts'
 import { createTeamRoutes } from './team-routes.ts'
 
 export type { AppDeps } from './context.ts'
@@ -97,6 +98,22 @@ export function createApp(deps: AppDeps): Hono<Env> {
         domain: site?.domain ?? null,
         pageHost,
         match: site !== null && site.domain === pageHost,
+        dashboardUrl: site
+          ? `${deps.portalUrl.replace(/\/+$/, '')}/sites/${encodeURIComponent(site.id)}`
+          : null,
+      })
+    })
+    // What the server has stored for the site today (UTC). Lets the demo page show
+    // that the events really arrived. Only exists while the demo page does.
+    app.get('/demo/stats', async (c) => {
+      const site = await storage.siteByKey(c.req.query('site') ?? '')
+      if (!site) return c.json({ error: 'Unknown site.' }, 404)
+      const today = isoDay(deps.clock())
+      const [from, to] = windowMs({ from: today, to: today })
+      const rows = await storage.eventsInRange(site.id, from, to)
+      return c.json({
+        pageViews: rows.filter((e) => e.type === 'pageview').length,
+        events: rows.filter((e) => e.type === 'event').length,
       })
     })
     app.get('/demo/*', (c) => demoResponse(c))

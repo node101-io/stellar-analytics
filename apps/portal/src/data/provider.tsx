@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { ApiRepository } from './api/api-repository'
-import { API_URL, sessionStore } from './auth'
+import { API_URL, REFRESH_MS, sessionStore } from './auth'
 import { MockRepository } from './mock/mock-repository'
 import { createMockStore } from './mock/store'
 import type { AnalyticsRepository } from './repository'
@@ -21,6 +21,8 @@ export function createRepository(): AnalyticsRepository {
   if (source === 'api') {
     return new ApiRepository({
       baseUrl: API_URL,
+      // `pnpm dev:api` sets a short interval so the demo's numbers move quickly.
+      ...(REFRESH_MS ? { refreshMs: REFRESH_MS } : {}),
       // The session ended (expired, or removed from the team): back to log in.
       onUnauthorized: () => {
         sessionStore.set(null)
