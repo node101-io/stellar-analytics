@@ -58,14 +58,14 @@ export function Sparkline({
     >
       <path
         d={spark.area}
-        fill="var(--n101-chart-2)"
-        fillOpacity=".1"
+        fill="var(--n101-chart)"
+        fillOpacity=".14"
         className="animate-fade-in"
       />
       <path
         d={spark.line}
         fill="none"
-        stroke="var(--n101-chart-2)"
+        stroke="var(--n101-chart)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -82,7 +82,7 @@ export function Sparkline({
         cx={last[0]}
         cy={last[1]}
         r="3.2"
-        fill="var(--n101-chart-2)"
+        fill="var(--n101-chart)"
         stroke="#fff"
         strokeWidth="1.5"
       />

@@ -14,6 +14,7 @@ import { ErrorState, Skeleton } from '#/components/ui/states'
 import { useSites } from '#/data/queries'
 import { greeting } from '#/lib/greeting'
 import { cn } from '#/lib/cn'
+import { OwnerOnly } from '#/components/ui/owner-only'
 
 export const Route = createFileRoute('/_app/')({
   head: () => ({ meta: [{ title: `Home · ${APP_NAME_PLAIN}` }] }),
@@ -52,10 +53,12 @@ function HomePage() {
         actions={
           <>
             <DocsLink />
-            <Link to="/sites/new" className={buttonClasses()}>
-              <Icon name="plus" size={18} />
-              Add site
-            </Link>
+            <OwnerOnly>
+              <Link to="/sites/new" className={buttonClasses()}>
+                <Icon name="plus" size={18} />
+                Add site
+              </Link>
+            </OwnerOnly>
           </>
         }
       />
@@ -76,10 +79,12 @@ function HomePage() {
             emphasis="in 2 minutes."
             body="Add your site, paste one script tag, verify with a DNS record. That is the whole setup."
             action={
-              <Link to="/sites/new" className={buttonClasses()}>
-                Add your site
-                <Icon name="arrowRight" size={16} />
-              </Link>
+              <OwnerOnly>
+                <Link to="/sites/new" className={buttonClasses()}>
+                  Add your site
+                  <Icon name="arrowRight" size={16} />
+                </Link>
+              </OwnerOnly>
             }
           />
         </div>
@@ -117,19 +122,23 @@ function GetStarted({
     switch (id) {
       case 'site':
         return (
-          <Link to="/sites/new" className={cls(p)}>
-            Add site
-          </Link>
+          <OwnerOnly>
+            <Link to="/sites/new" className={cls(p)}>
+              Add site
+            </Link>
+          </OwnerOnly>
         )
       case 'verify':
         return pending ? (
-          <Link
-            to="/sites/new"
-            search={{ site: pending.id, step: 'verify' }}
-            className={cls(p)}
-          >
-            Verify
-          </Link>
+          <OwnerOnly>
+            <Link
+              to="/sites/new"
+              search={{ site: pending.id, step: 'verify' }}
+              className={cls(p)}
+            >
+              Verify
+            </Link>
+          </OwnerOnly>
         ) : (
           <span aria-disabled="true" className={cn(cls(false), 'opacity-55')}>
             Verify

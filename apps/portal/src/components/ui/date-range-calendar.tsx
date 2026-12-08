@@ -24,6 +24,12 @@ interface DateRangeCalendarProps {
   /** Latest selectable day. */
   today: string
   onChange: (range: { from: string; to: string }) => void
+  /**
+   * One compact row for toolbars: no visible "From"/"To" captions (they stay
+   * as the buttons' accessible names) and the same 42px height as the other
+   * toolbar controls.
+   */
+  compact?: boolean
 }
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
@@ -40,6 +46,7 @@ export function DateRangeCalendar({
   to,
   today,
   onChange,
+  compact = false,
 }: DateRangeCalendarProps) {
   const [open, setOpen] = useState(false)
   const [sel, setSel] = useState<RangeSelection>({ from, to, stage: 0 })
@@ -123,8 +130,14 @@ export function DateRangeCalendar({
       onOpenChange={(o) => (o ? setOpen(true) : close())}
     >
       <Popover.Anchor asChild>
-        <div className="flex flex-wrap items-end gap-2.5">
+        <div
+          className={cn(
+            'flex flex-wrap gap-2.5',
+            compact ? 'items-center' : 'items-end',
+          )}
+        >
           <DateButton
+            compact={compact}
             label="From"
             expanded={open && sel.stage === 0}
             onClick={(el) => openAt(0, el)}
@@ -132,11 +145,15 @@ export function DateRangeCalendar({
           />
           <span
             aria-hidden
-            className="flex h-11 items-center text-input-border"
+            className={cn(
+              'flex items-center text-input-border',
+              compact ? 'h-[42px]' : 'h-11',
+            )}
           >
             <Icon name="arrowRight" size={16} />
           </span>
           <DateButton
+            compact={compact}
             label="To"
             expanded={open && sel.stage === 1}
             onClick={(el) => openAt(1, el)}
@@ -309,24 +326,32 @@ function DateButton({
   text,
   expanded,
   muted,
+  compact,
   onClick,
 }: {
   label: string
   text: string
   expanded: boolean
   muted?: boolean
+  compact: boolean
   onClick: (el: HTMLButtonElement) => void
 }) {
   return (
-    <div className="min-w-0 flex-[1_1_170px]">
-      <span className="mb-1.5 block text-[13px] font-medium">{label}</span>
+    <div className={cn('min-w-0', compact ? 'flex-none' : 'flex-[1_1_170px]')}>
+      {compact ? null : (
+        <span className="mb-1.5 block text-[13px] font-medium">{label}</span>
+      )}
       <button
         type="button"
         aria-haspopup="dialog"
         aria-expanded={expanded}
         aria-label={`${label}: ${text}`}
         onClick={(e) => onClick(e.currentTarget)}
-        className="flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-md border border-input-border bg-white px-3.5 text-left text-[15px] transition-[border-color,box-shadow] duration-150 hover:border-muted-strong aria-expanded:border-brown aria-expanded:shadow-[0_0_0_3px_rgba(43,20,8,0.08)]"
+        className={cn(
+          'flex w-full cursor-pointer items-center gap-2.5 rounded-md border border-input-border bg-white text-left transition-[border-color,box-shadow] duration-150',
+          compact ? 'h-[42px] px-3 text-sm' : 'h-11 px-3.5 text-[15px]',
+          'hover:border-muted-strong aria-expanded:border-brown aria-expanded:shadow-[0_0_0_3px_rgba(43,20,8,0.08)]',
+        )}
       >
         <Icon name="calendar" size={18} className="text-muted-strong" />
         <span className={cn('num', muted && 'text-muted')}>{text}</span>

@@ -25,6 +25,9 @@ export interface RankedTab {
   rows: RankedRow[]
 }
 
+/** Narrowest bar for a non-zero value. */
+const MIN_BAR_PX = 12
+
 interface RankedCardProps {
   title: string
   tip: string
@@ -165,7 +168,8 @@ export function RankedCard({
                         aria-hidden
                         className="absolute inset-y-0 left-0 origin-left animate-bar-grow rounded-[9px] bg-data-bar"
                         style={{
-                          width: `${r.pct}%`,
+                          // A tiny value is a small rounded bar, not a hairline.
+                          width: `max(${r.pct}%, ${MIN_BAR_PX}px)`,
                           animationDelay: `${Math.min(i, 8) * 45}ms`,
                         }}
                       />

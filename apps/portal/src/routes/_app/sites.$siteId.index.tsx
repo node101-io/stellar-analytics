@@ -23,6 +23,8 @@ import {
   toStatsSearch,
 } from '#/lib/stats-search'
 import type { StatsQuery } from '@n101/schemas'
+import { DemoGuide } from '#/components/dashboard/demo-guide'
+import { OwnerOnly } from '#/components/ui/owner-only'
 
 export const Route = createFileRoute('/_app/sites/$siteId/')({
   head: () => ({ meta: [{ title: `Dashboard · ${APP_NAME_PLAIN}` }] }),
@@ -77,10 +79,12 @@ function DashboardPage() {
     <>
       <div className="mb-2 flex flex-wrap justify-end gap-3">
         <SiteSwitcher siteId={s.id} to="/sites/$siteId" />
-        <Link to="/sites/new" className={buttonClasses()}>
-          <Icon name="plus" size={18} />
-          Add site
-        </Link>
+        <OwnerOnly>
+          <Link to="/sites/new" className={buttonClasses()}>
+            <Icon name="plus" size={18} />
+            Add site
+          </Link>
+        </OwnerOnly>
       </div>
       <PageHeader
         crumbs={[{ label: 'Sites', to: '/sites' }, { label: s.domain }]}
@@ -116,6 +120,8 @@ function DashboardPage() {
           ) : null
         }
       />
+
+      <DemoGuide site={s} />
 
       {hasEvents ? (
         <div className="flex flex-col gap-5">

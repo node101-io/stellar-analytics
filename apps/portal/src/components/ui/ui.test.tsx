@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Button, IconButton } from './button'
@@ -125,6 +125,32 @@ describe('RankedCard', () => {
     expect(screen.queryByText('/pools')).toBeNull()
     expect(screen.getByText('/swap')).toBeTruthy()
   })
+  it('gives equal values equal bars, whatever the label length', () => {
+    const tied = [
+      { label: 'Nigeria', value: '22', pct: 22 },
+      { label: 'Singapore', value: '22', pct: 22 },
+      { label: 'United States', value: '100', pct: 100 },
+    ]
+    const { container } = render(
+      <TooltipProvider>
+        <RankedCard
+          title="Countries"
+          tip="tip"
+          col1="Country"
+          col2="Visitors"
+          rows={tied}
+        />
+      </TooltipProvider>,
+    )
+    const widths = [
+      ...container.querySelectorAll<HTMLElement>('span.bg-data-bar'),
+    ].map((el) => el.style.width)
+    expect(widths).toEqual([
+      'max(22%, 12px)',
+      'max(22%, 12px)',
+      'max(100%, 12px)',
+    ])
+  })
   it('shows an empty message', () => {
     render(
       <TooltipProvider>
@@ -167,7 +193,7 @@ describe('Table', () => {
 })
 
 describe('DateRangePicker', () => {
-  it('shows date inputs for a custom range and reports edits', () => {
+  it('shows From and To buttons for a custom range and reports a picked range', async () => {
     const onChange = vi.fn()
     render(
       <DateRangePicker
@@ -176,13 +202,37 @@ describe('DateRangePicker', () => {
         onChange={onChange}
       />,
     )
-    const from = screen.getByLabelText('From')
-    fireEvent.change(from, { target: { value: '2026-11-30' } })
-    expect(onChange).toHaveBeenCalledWith({
-      preset: 'custom',
-      from: '2026-11-30',
-      to: '2026-12-03',
+    expect(
+      screen.getByRole('button', { name: 'From: 1 Dec 2026' }),
+    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'To: 3 Dec 2026' })).toBeTruthy()
+    await userEvent.click(
+      screen.getByRole('button', { name: 'From: 1 Dec 2026' }),
+    )
+    const dialog = await screen.findByRole('dialog', {
+      name: 'Choose a date range',
     })
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: '2 Dec 2026' }),
+    )
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: '4 Dec 2026' }),
+    )
+    expect(onChange).toHaveBeenLastCalledWith({
+      preset: 'custom',
+      from: '2026-12-02',
+      to: '2026-12-04',
+    })
+  })
+  it('shows no calendar buttons for a preset range', () => {
+    render(
+      <DateRangePicker
+        today="2026-12-04"
+        value={{ preset: '30d', from: '2026-11-05', to: '2026-12-04' }}
+        onChange={() => undefined}
+      />,
+    )
+    expect(screen.queryByRole('button', { name: /^From:/ })).toBeNull()
   })
   it('names the current preset on the trigger', () => {
     render(

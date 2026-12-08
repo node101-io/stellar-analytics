@@ -8,9 +8,9 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
 <style>
-body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5; background-color: #F2F2F2; }
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -28,7 +28,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
 .logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
-.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-primary{background:#F9A260;color:#2B1408}.btn-primary:hover{background:#F28E44;color:#2B1408}
 .btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
 .btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
 .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
@@ -37,7 +37,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .lift{transition:transform .18s ease,box-shadow .18s ease}
 .lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#E5E5E5;color:#17587D}
 .dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
 .iconbtn:hover{background:#F1ECE8;color:#2B1408}
@@ -59,7 +59,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
 .seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
-.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#F2F2F2;color:#491B08}
 .panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
 .topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
 .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
@@ -87,7 +87,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .nav:hover{background:rgba(255,255,255,.6);color:#2B1408}
 </style>
 </helmet>
-<nav aria-label="Main" style="width:248px;height:min(100vh,900px);position:sticky;top:0;align-self:flex-start;flex:none;padding:28px 20px 20px;display:flex;flex-direction:column;background:#D7EAF1;color:#491B08">
+<nav aria-label="Main" style="width:248px;height:min(100vh,900px);position:sticky;top:0;align-self:flex-start;flex:none;padding:28px 20px 20px;display:flex;flex-direction:column;background:#F2F2F2;color:#491B08">
 <div style="padding:0 12px 30px"><a class="logo" href="Home.dc.html" aria-label="101 Analytics home"><span class="l101">101</span><span class="ldot">·</span><span>ANALYTICS</span></a></div>
 <div style="display:flex;flex-direction:column;gap:26px;flex:1;min-height:0;overflow:auto">
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
@@ -113,7 +113,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 <div style="background:#fff;border:1px solid rgba(43,20,8,.06);border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px;margin-top:16px">
 <div style="width:40px;height:40px;border-radius:50%;background:#2B1408;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex:none">{{ initials }}</div>
 <div style="min-width:0;flex:1"><div style="font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ org }}</div><div style="font-size:12px;color:#6B5A52">{{ role }}</div></div>
-<button type="button" class="iconbtn" aria-label="Account menu" style="width:32px;height:32px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"/></svg></button>
+<button type="button" class="iconbtn" aria-label="Account menu" style="width:32px;height:32px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m6 9 6 6 6-6"></path></svg></button>
 </div>
 </sc-if>
 <sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}">

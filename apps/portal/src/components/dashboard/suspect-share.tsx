@@ -42,7 +42,7 @@ export function SuspectShare({
           cy="70"
           r={R}
           fill="none"
-          stroke="#d3e6ee"
+          stroke="var(--n101-data-track)"
           strokeWidth="16"
         />
         <circle

@@ -28,6 +28,7 @@ import {
   statsSearchSchema,
   toStatsSearch,
 } from '#/lib/stats-search'
+import { OwnerOnly } from '#/components/ui/owner-only'
 
 export const Route = createFileRoute('/_app/sites/$siteId/events')({
   head: () => ({ meta: [{ title: `Custom events · ${APP_NAME_PLAIN}` }] }),
@@ -69,10 +70,12 @@ function EventsPage() {
     <>
       <div className="mb-2 flex flex-wrap justify-end gap-3">
         <SiteSwitcher siteId={s.id} to="/sites/$siteId/events" />
-        <Link to="/sites/new" className={buttonClasses()}>
-          <Icon name="plus" size={18} />
-          Add site
-        </Link>
+        <OwnerOnly>
+          <Link to="/sites/new" className={buttonClasses()}>
+            <Icon name="plus" size={18} />
+            Add site
+          </Link>
+        </OwnerOnly>
       </div>
       <PageHeader
         crumbs={[{ label: 'Sites', to: '/sites' }, { label: 'Custom events' }]}

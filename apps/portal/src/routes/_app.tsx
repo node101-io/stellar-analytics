@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import {
   Outlet,
   createFileRoute,
@@ -6,14 +7,14 @@ import {
 } from '@tanstack/react-router'
 import { AppShell } from '#/components/layout/app-shell'
 import { MockSwitcher } from '#/components/layout/mock-switcher'
-import { getSession, signOut, useSession } from '#/data/session'
+import { authClient, ensureSession, useSession } from '#/data/auth'
 
 export const Route = createFileRoute('/_app')({
-  // The fake session lives in the browser, so the app renders client-side only.
-  // Real auth (post-MVP) moves this to server sessions and turns SSR back on.
+  // The session is known only to the browser (a cookie the server checks on every
+  // call), so the app area renders client-side only.
   ssr: false,
-  beforeLoad: () => {
-    if (!getSession()) throw redirect({ to: '/login' })
+  beforeLoad: async () => {
+    if (!(await ensureSession())) throw redirect({ to: '/login' })
   },
   component: AppLayout,
 })
@@ -21,6 +22,7 @@ export const Route = createFileRoute('/_app')({
 function AppLayout() {
   const session = useSession()
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   return (
     <AppShell
       account={
@@ -32,8 +34,11 @@ function AppLayout() {
           : null
       }
       onSignOut={() => {
-        signOut()
-        void navigate({ to: '/login' })
+        void authClient.logout().finally(() => {
+          // The next person to sign in on this tab must not see this one's data.
+          queryClient.clear()
+          void navigate({ to: '/login' })
+        })
       }}
       footerExtra={<MockSwitcher />}
     >

@@ -11,7 +11,9 @@ export const APP_TAGLINE = 'Privacy-first analytics for the Stellar ecosystem'
  * actually run. `REGION_CLAIM` stays null until a real EU deployment exists
  * (docs/DECISIONS.md, Q3). Phrases are not legal advice.
  */
-export const PRIVACY_CLAIM = 'No cookies. No IPs stored.'
+export const PRIVACY_CLAIM = 'No tracking cookies. No IPs stored.'
+/** Sign-in card: one cookie keeps you signed in; visitors of your sites get none. */
+export const PRIVACY_CLAIM_SHORT = 'No tracking cookies. No IP stored.'
 export const REGION_CLAIM: string | null = null
 export const CONSENT_CLAIM =
   'No consent banner needed in the EU, UK and Switzerland.'
@@ -30,7 +32,14 @@ export const DOCS_URL: string | null = null
 /** Origin that serves the tracker. Mock default; override with VITE_TRACKER_ORIGIN. */
 export const TRACKER_ORIGIN: string =
   import.meta.env.VITE_TRACKER_ORIGIN ?? 'https://analytics.node101.io'
-export const TRACKER_VERSION = '1.0.0'
-/** Placeholder SRI hash until the real tracker is built in phase 2 (step 2.1). */
+export const TRACKER_VERSION: string =
+  import.meta.env.VITE_TRACKER_VERSION ?? '1.0.0'
+/** Placeholder SRI hash, used when no tracker build is found (mock mode). */
 export const TRACKER_SRI_MOCK =
   'sha384-N3rXk8vQp0LwZ2bYtHf5uJmEoA7cD1gS9iTq4PzVyKxWnB6lRhCeUd3MaFj0OsGt'
+/**
+ * Real SRI hash of the built tracker. `vite.config.ts` reads it from
+ * `packages/tracker/dist` (run `pnpm --filter @n101/tracker build` first).
+ */
+export const TRACKER_SRI: string =
+  import.meta.env.VITE_TRACKER_SRI ?? TRACKER_SRI_MOCK

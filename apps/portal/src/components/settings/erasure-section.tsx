@@ -7,9 +7,9 @@ import { Button } from '../ui/button'
 import { ConfirmDialog } from '../ui/dialog'
 import { Field, Input } from '../ui/field'
 import { DateRangeCalendar } from '../ui/date-range-calendar'
-import { RichSelect } from '../ui/rich-select'
 import { Icon } from '../icons'
-import { DemoNotice, SettingsSection } from './section'
+import { useEraseData, useLiveActions } from '#/data/queries'
+import { DemoNotice, ErrorNote, SettingsSection, errorText } from './section'
 
 type Scope = 'range' | 'path'
 
@@ -32,14 +32,16 @@ export function validateErasure(
 }
 
 interface ErasureSectionProps {
+  /** The site chosen at the top of the settings page. There is no second selector. */
   site: Site
-  sites: Site[]
   today: string
 }
 
-/** Erasure form. UI only in phase 1: confirming shows a preview notice and erases nothing. */
-export function ErasureSection({ site, sites, today }: ErasureSectionProps) {
-  const [siteId, setSiteId] = useState(site.id)
+/**
+ * Erasure form for the site chosen at the top of the page. With the real
+ * service confirming erases; in the demo it only shows a note.
+ */
+export function ErasureSection({ site, today }: ErasureSectionProps) {
   const [scope, setScope] = useState<Scope>('range')
   // Start on last month (as in the design). Nothing is erased until the domain is typed.
   const initial = rangePresets(today).find((p) => p.id === 'last-month')
@@ -50,20 +52,19 @@ export function ErasureSection({ site, sites, today }: ErasureSectionProps) {
   const [confirm, setConfirm] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const uid = useId()
-  // Only verified sites that actually hold data can be erased.
-  const erasable = sites.filter(
-    (s) => s.status === 'verified' && s.storedEvents > 0,
-  )
-  const target = erasable.find((s) => s.id === siteId) ?? erasable[0] ?? site
+  const live = useLiveActions()
+  const erase = useEraseData()
+  const target = site
 
-  if (erasable.length === 0) {
+  if (site.storedEvents === 0) {
     return (
       <SettingsSection
         title="Data erasure"
         description="Permanently remove stored data for a site. This cannot be undone."
       >
         <p className="text-sm text-muted-strong">
-          No site has stored data yet, so there is nothing to erase.
+          <span className="font-mono">{site.domain}</span> has no stored data
+          yet, so there is nothing to erase.
         </p>
       </SettingsSection>
     )
@@ -87,38 +88,23 @@ export function ErasureSection({ site, sites, today }: ErasureSectionProps) {
       title="Data erasure"
       description="Permanently remove stored data for a site. This cannot be undone."
     >
-      <RichSelect
-        label="Site"
-        value={target.id}
-        onChange={setSiteId}
-        header="Sites with stored data"
-        trigger={
-          <>
-            <span
-              aria-hidden
-              className="size-[7px] flex-none rounded-full bg-ok-dot"
-            />
-            <span className="font-mono text-sm">{target.domain}</span>
-          </>
-        }
-        options={erasable.map((s) => ({
-          value: s.id,
-          content: (
-            <>
-              <span
-                aria-hidden
-                className="size-[7px] flex-none rounded-full bg-ok-dot"
-              />
-              <span className="min-w-0 truncate font-mono text-[13.5px]">
-                {s.domain}
-              </span>
-              <span className="num ml-auto text-[12.5px] text-muted-strong">
-                {formatEventCount(s.storedEvents)}
-              </span>
-            </>
-          ),
-        }))}
-      />
+      <div>
+        <div className="mb-1.5 text-[13px] font-medium">Site</div>
+        <div className="flex flex-wrap items-center gap-2.5 text-sm">
+          <span
+            aria-hidden
+            className="size-[7px] flex-none rounded-full bg-ok-dot"
+          />
+          <span className="font-mono">{site.domain}</span>
+          <span className="num text-[13px] text-muted-strong">
+            {formatEventCount(site.storedEvents)}
+          </span>
+        </div>
+        <p className="mt-1.5 text-[13px] text-muted-strong">
+          The site chosen at the top of this page. To erase another site, pick
+          it there first.
+        </p>
+      </div>
 
       <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
         <legend className="mb-1.5 p-0 text-[13px] font-medium">Scope</legend>
@@ -208,6 +194,7 @@ export function ErasureSection({ site, sites, today }: ErasureSectionProps) {
         </Button>
       </div>
       {notice ? <DemoNotice>{notice}</DemoNotice> : null}
+      {erase.isError ? <ErrorNote>{errorText(erase.error)}</ErrorNote> : null}
 
       <ConfirmDialog
         open={confirm}
@@ -215,16 +202,39 @@ export function ErasureSection({ site, sites, today }: ErasureSectionProps) {
         title="Erase this data?"
         description={
           scope === 'range'
-            ? `All data for ${target.domain} from ${from} to ${to} would be removed permanently. Preview only: in this demo nothing is erased.`
-            : `All page views for ${target.domain} under ${prefix.trim()} would be removed permanently. Preview only: in this demo nothing is erased.`
+            ? `All data for ${target.domain} from ${from} to ${to} will be removed permanently.${live ? '' : ' Preview only: in this demo nothing is erased.'}`
+            : `All page views for ${target.domain} under ${prefix.trim()} will be removed permanently.${live ? '' : ' Preview only: in this demo nothing is erased.'}`
         }
         confirmText={target.domain}
         actionLabel="Erase data"
-        onConfirm={() =>
-          setNotice(
-            `Demo: nothing was erased. With the real service this removes the selected data for ${target.domain} and records it in an audit log.`,
+        onConfirm={() => {
+          if (!live) {
+            setNotice(
+              `Demo: nothing was erased. With the real service this removes the selected data for ${target.domain} and records it in an audit log.`,
+            )
+            return
+          }
+          setNotice(null)
+          erase.mutate(
+            {
+              siteId: target.id,
+              input:
+                scope === 'range'
+                  ? { scope: 'range', confirm: target.domain, from, to }
+                  : {
+                      scope: 'path',
+                      confirm: target.domain,
+                      prefix: prefix.trim(),
+                    },
+            },
+            {
+              onSuccess: (r) =>
+                setNotice(
+                  `Erased ${r.deleted.toLocaleString('en')} ${r.deleted === 1 ? 'event' : 'events'} from ${target.domain}. It is recorded in the audit log.`,
+                ),
+            },
           )
-        }
+        }}
       />
     </SettingsSection>
   )

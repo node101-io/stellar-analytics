@@ -8,8 +8,8 @@ const WORDS = ['Analytics', 'without', 'the', 'creepy', 'part']
 const FEATURES = [
   {
     icon: 'cookie',
-    title: 'No cookies',
-    body: 'Nothing stored in the browser.',
+    title: 'No tracking cookies',
+    body: "Your visitors' browsers store nothing.",
   },
   { icon: 'eyeOff', title: 'No IP stored', body: 'Never written to disk.' },
   {
@@ -22,7 +22,7 @@ const FEATURES = [
 /** Left half of the login screen: animated sky, display headline, privacy facts. */
 export function LoginHero() {
   return (
-    <section className="relative isolate flex min-h-[620px] flex-1 basis-[560px] flex-col justify-between gap-9 overflow-hidden rounded-xl bg-[#e1f0f6] px-6 py-8 text-brown min-[700px]:px-[52px] min-[700px]:py-11">
+    <section className="relative isolate flex min-h-[620px] flex-1 basis-[560px] flex-col justify-between gap-9 overflow-hidden rounded-xl bg-peach px-6 py-8 text-brown min-[700px]:px-[52px] min-[700px]:py-11">
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <div
           className="hero-blob"
@@ -32,7 +32,7 @@ export function LoginHero() {
             left: -140,
             top: -120,
             background:
-              'radial-gradient(circle at 40% 40%,#4FA8D3,#C9E3EE 70%)',
+              'radial-gradient(circle at 40% 40%,#FFB36B,#FCE2CC 70%)',
             filter: 'blur(60px)',
             animation: 'hero-d1 9s ease-in-out infinite alternate',
           }}
@@ -45,7 +45,7 @@ export function LoginHero() {
             right: -160,
             top: 60,
             background:
-              'radial-gradient(circle at 50% 50%,#7DBFE0,#D7EAF1 70%)',
+              'radial-gradient(circle at 50% 50%,#FFCB96,#FDEBDD 70%)',
             filter: 'blur(60px)',
             animation: 'hero-d2 11s ease-in-out infinite alternate',
           }}
@@ -86,7 +86,7 @@ export function LoginHero() {
             height: 200,
             borderRadius: '50%',
             background:
-              'linear-gradient(90deg,rgba(124,142,230,0),rgba(124,142,230,.85),rgba(120,196,230,.75),rgba(124,142,230,0))',
+              'linear-gradient(90deg,rgba(255,160,80,0),rgba(255,160,80,.7),rgba(255,206,150,.7),rgba(255,160,80,0))',
             filter: 'blur(40px)',
             animation: 'hero-sway 7s ease-in-out infinite alternate',
           }}
@@ -118,7 +118,7 @@ export function LoginHero() {
               numOctaves="2"
               stitchTiles="stitch"
             />
-            <feColorMatrix values="0 0 0 0 .25  0 0 0 0 .25  0 0 0 0 .35  0 0 0 .7 0" />
+            <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .7 0" />
           </filter>
           <rect width="100%" height="100%" filter="url(#hero-grain)" />
         </svg>
@@ -151,8 +151,8 @@ export function LoginHero() {
           className="hero-rise max-w-[520px] text-lg"
           style={{ animationDelay: '0.8s' }}
         >
-          Paste one script tag and see who visits. No cookies, no IP addresses,
-          no consent banner.
+          Paste one script tag and see who visits. No tracking cookies, no IP
+          addresses, no consent banner.
         </p>
         <div
           className="hero-rise grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3.5"

@@ -10,7 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
 <style>
-body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#F2F2F2;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -28,7 +28,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
 .logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
-.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-primary{background:#F9A260;color:#2B1408}.btn-primary:hover{background:#F28E44;color:#2B1408}
 .btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
 .btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
 .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
@@ -37,7 +37,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .lift{transition:transform .18s ease,box-shadow .18s ease}
 .lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#E5E5E5;color:#17587D}
 .dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
 .iconbtn:hover{background:#F1ECE8;color:#2B1408}
@@ -59,7 +59,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
 .seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
-.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#F2F2F2;color:#491B08}
 .panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
 .topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
 .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
@@ -68,7 +68,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
 .tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
 .tbl tbody tr:hover td{background:#FBF9F7}
-.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code{background:#1F1D1C;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
 .code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
 .pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
 .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
@@ -128,9 +128,9 @@ a{color:#491B08}a:hover{color:#2B1408}
 <button type="button" class="btn btn-sm" onClick="{{ copy }}" style="position:absolute;top:12px;right:12px;background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)"><sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Copied</sc-if><sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>Copy</sc-if></button>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px">
-<div style="padding:14px 16px;border-radius:12px;background:#EAF4F8;border:1px solid #BFD9E5"><div class="eyebrow">Version</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">1.0.0, pinned</div></div>
-<div style="padding:14px 16px;border-radius:12px;background:#EAF4F8;border:1px solid #BFD9E5"><div class="eyebrow">Integrity</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">SHA-384 hash</div></div>
-<div style="padding:14px 16px;border-radius:12px;background:#EAF4F8;border:1px solid #BFD9E5"><div class="eyebrow">Site key</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">st_7Kq2Xm</div></div>
+<div style="padding:14px 16px;border-radius:12px;background:#FCE9DA;border:1px solid #F4DECD"><div class="eyebrow">Version</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">1.0.0, pinned</div></div>
+<div style="padding:14px 16px;border-radius:12px;background:#FCE9DA;border:1px solid #F4DECD"><div class="eyebrow">Integrity</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">SHA-384 hash</div></div>
+<div style="padding:14px 16px;border-radius:12px;background:#FCE9DA;border:1px solid #F4DECD"><div class="eyebrow">Site key</div><div class="mono" style="font-size:14px;margin-top:4px;color:#1D6FA0">st_7Kq2Xm</div></div>
 </div>
 <div style="display:flex;justify-content:space-between;gap:12px"><button type="button" class="btn btn-secondary" onClick="{{ go1 }}">Back</button><button type="button" class="btn btn-primary" onClick="{{ go3 }}">I added it<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </sc-if>
@@ -150,7 +150,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 <div style="display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:#FFF6E8;border:1px solid #FFD9A8" role="status"><span style="padding-top:6px"><span class="pulse"></span></span><div><div style="font-size:15px;font-weight:600">Waiting for DNS</div><div style="font-size:14px;color:#5F5347">We check every 30 seconds. DNS changes can take up to an hour to show up.</div></div></div>
 </sc-if>
 <sc-if value="{{ vChecking }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:#EAF4F8;border:1px solid #BFD9E5" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D6FA0" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="animation:spin .9s linear infinite;flex:none;margin-top:1px"><path d="M12 3a9 9 0 1 0 9 9" /></svg><div><div style="font-size:15px;font-weight:600">Checking now</div><div style="font-size:14px;color:#5F5347" class="mono">_node101-verify.{{ domain }}</div></div></div>
+<div style="display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:#FCE9DA;border:1px solid #F4DECD" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D6FA0" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="animation:spin .9s linear infinite;flex:none;margin-top:1px"><path d="M12 3a9 9 0 1 0 9 9" /></svg><div><div style="font-size:15px;font-weight:600">Checking now</div><div style="font-size:14px;color:#5F5347" class="mono">_node101-verify.{{ domain }}</div></div></div>
 </sc-if>
 <sc-if value="{{ vOk }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:#E3F2EE;border:1px solid #B5DDD1" role="status"><span style="width:24px;height:24px;border-radius:50%;background:#0F5C4A;color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><div style="font-size:15px;font-weight:600;color:#0F5C4A">Domain verified</div><div style="font-size:14px;color:#2F4B44">{{ domain }} is ready. Open your site once and the first event lands on your dashboard.</div></div></div>

@@ -10,7 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
 <style>
-body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#F2F2F2;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -28,7 +28,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
 .logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
-.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-primary{background:#F9A260;color:#2B1408}.btn-primary:hover{background:#F28E44;color:#2B1408}
 .btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
 .btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
 .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
@@ -37,7 +37,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .lift{transition:transform .18s ease,box-shadow .18s ease}
 .lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#E5E5E5;color:#17587D}
 .dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
 .iconbtn:hover{background:#F1ECE8;color:#2B1408}
@@ -57,9 +57,9 @@ a{color:#491B08}a:hover{color:#2B1408}
 .menu button:hover{background:#F5F1EE}
 .seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
 .seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
-.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#FFD2B0;color:#2B1408}
 .seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
-.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#F2F2F2;color:#491B08}
 .panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
 .topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
 .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
@@ -96,17 +96,17 @@ a{color:#491B08}a:hover{color:#2B1408}
 @keyframes rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
 </style>
 </helmet>
-<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08;padding:24px;gap:24px">
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F2F2F2;color:#491B08;padding:24px;gap:24px">
 
-<section style="position:relative;overflow:hidden;isolation:isolate;flex:1 1 560px;min-height:620px;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;background:#E1F0F6;color:#2B1408">
+<section style="position:relative;overflow:hidden;isolation:isolate;flex:1 1 560px;min-height:620px;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;background:#FFD2B0;color:#2B1408">
 <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;overflow:hidden">
-<div class="blob" style="width:620px;height:620px;left:-140px;top:-120px;background:radial-gradient(circle at 40% 40%,#4FA8D3,#C9E3EE 70%);filter:blur(60px);animation:d1 9s ease-in-out infinite alternate"></div>
-<div class="blob" style="width:560px;height:560px;right:-160px;top:60px;background:radial-gradient(circle at 50% 50%,#7DBFE0,#D7EAF1 70%);filter:blur(60px);animation:d2 11s ease-in-out infinite alternate"></div>
+<div class="blob" style="width:620px;height:620px;left:-140px;top:-120px;background:radial-gradient(circle at 40% 40%,#FFB36B,#FCE2CC 70%);filter:blur(60px);animation:d1 9s ease-in-out infinite alternate"></div>
+<div class="blob" style="width:560px;height:560px;right:-160px;top:60px;background:radial-gradient(circle at 50% 50%,#FFCB96,#FDEBDD 70%);filter:blur(60px);animation:d2 11s ease-in-out infinite alternate"></div>
 <div class="blob" style="width:360px;height:360px;right:80px;bottom:-90px;background:radial-gradient(circle,#FFA94D,rgba(255,169,77,0) 70%);filter:blur(50px);opacity:.95;animation:d3 8s ease-in-out infinite alternate"></div>
 <div class="blob" style="width:520px;height:520px;left:20%;bottom:-220px;background:radial-gradient(circle,#FFFFFF,rgba(255,255,255,0) 70%);filter:blur(50px);animation:d1 12s ease-in-out infinite alternate-reverse"></div>
-<div style="position:absolute;left:-10%;top:26%;width:130%;height:200px;border-radius:50%;background:linear-gradient(90deg,rgba(124,142,230,0),rgba(124,142,230,.85),rgba(120,196,230,.75),rgba(124,142,230,0));filter:blur(40px);animation:sway 7s ease-in-out infinite alternate"></div>
+<div style="position:absolute;left:-10%;top:26%;width:130%;height:200px;border-radius:50%;background:linear-gradient(90deg,rgba(255,160,80,0),rgba(255,160,80,.7),rgba(255,206,150,.7),rgba(255,160,80,0));filter:blur(40px);animation:sway 7s ease-in-out infinite alternate"></div>
 <div style="position:absolute;left:-10%;top:52%;width:130%;height:150px;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,169,77,.6),rgba(255,255,255,0));filter:blur(36px);animation:sway 9s ease-in-out infinite alternate-reverse"></div>
-<svg width="100%" height="100%" style="position:absolute;inset:0;opacity:.2;mix-blend-mode:multiply"><filter id="grainA"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .25  0 0 0 0 .35  0 0 0 .7 0"/></filter><rect width="100%" height="100%" filter="url(#grainA)"/></svg>
+<svg width="100%" height="100%" style="position:absolute;inset:0;opacity:.2;mix-blend-mode:multiply"><filter id="grainA"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .7 0"/></filter><rect width="100%" height="100%" filter="url(#grainA)"/></svg>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">

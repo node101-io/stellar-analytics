@@ -24,6 +24,9 @@ const swatches: Array<{ group: string; items: Array<[string, string]> }> = [
     items: [
       ['ink', 'bg-ink'],
       ['brown', 'bg-brown'],
+      ['primary', 'bg-primary'],
+      ['primary-hover', 'bg-primary-hover'],
+      ['peach', 'bg-peach'],
       ['muted', 'bg-muted'],
       ['muted-strong', 'bg-muted-strong'],
       ['focus', 'bg-focus'],
@@ -36,6 +39,10 @@ const swatches: Array<{ group: string; items: Array<[string, string]> }> = [
       ['data-border', 'bg-data-border'],
       ['data-accent', 'bg-data-accent'],
       ['data-bar', 'bg-data-bar'],
+      ['data-track', 'bg-data-track'],
+      ['gray-soft', 'bg-gray-soft'],
+      ['banner', 'bg-banner'],
+      ['code-bg', 'bg-code-bg'],
       ['chart', 'bg-chart'],
       ['chart-2', 'bg-chart-2'],
     ],
@@ -66,8 +73,8 @@ function TokensPage() {
         <header className="flex flex-col gap-3">
           <span className="eyebrow">Design tokens (dev only)</span>
           <h1 className="text-h1 text-[44px]">
-            Warm brown on cool blue.{' '}
-            <span className="emph">Orange only for data.</span>
+            Warm brown on soft grey.{' '}
+            <span className="emph">Orange for actions and data.</span>
           </h1>
         </header>
 

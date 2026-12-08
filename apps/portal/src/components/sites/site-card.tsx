@@ -8,9 +8,11 @@ import { Skeleton } from '../ui/states'
 import { Sparkline } from '../ui/sparkline'
 import { InfoTip } from '../ui/tooltip'
 import { SiteStatusPill } from './site-status'
+import { OwnerOnly, useIsOwner } from '#/components/ui/owner-only'
 
 export function SiteCard({ site }: { site: Site }) {
   const spark = useSparkline(site.id)
+  const owner = useIsOwner()
   const verified = site.status === 'verified'
   const total = spark.data?.reduce((a, b) => a + b, 0) ?? 0
   const hasEvents = site.firstEventAt !== null
@@ -40,7 +42,7 @@ export function SiteCard({ site }: { site: Site }) {
                 >
                   {site.domain}
                 </Link>
-              ) : (
+              ) : owner ? (
                 <Link
                   to="/sites/new"
                   search={{ site: site.id, step: 'verify' }}
@@ -48,6 +50,8 @@ export function SiteCard({ site }: { site: Site }) {
                 >
                   {site.domain}
                 </Link>
+              ) : (
+                site.domain
               )}
             </h2>
             <div className="truncate text-[13px] text-muted-strong">
@@ -108,13 +112,15 @@ export function SiteCard({ site }: { site: Site }) {
             Open dashboard
           </Link>
         ) : (
-          <Link
-            to="/sites/new"
-            search={{ site: site.id, step: 'verify' }}
-            className={buttonClasses({ size: 'sm' })}
-          >
-            Verify now
-          </Link>
+          <OwnerOnly>
+            <Link
+              to="/sites/new"
+              search={{ site: site.id, step: 'verify' }}
+              className={buttonClasses({ size: 'sm' })}
+            >
+              Verify now
+            </Link>
+          </OwnerOnly>
         )}
       </footer>
     </Card>

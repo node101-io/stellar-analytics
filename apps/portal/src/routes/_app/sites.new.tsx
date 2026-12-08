@@ -5,6 +5,7 @@ import { AddSiteFlow } from '#/components/sites/add-site-flow'
 import type { AddSiteStep } from '#/components/sites/add-site-flow'
 import { PageHeader } from '#/components/layout/page-header'
 import { buttonClasses } from '#/components/ui/button'
+import { useIsOwner } from '#/components/ui/owner-only'
 
 const searchSchema = z.object({
   site: z.string().optional().catch(undefined),
@@ -20,12 +21,28 @@ export const Route = createFileRoute('/_app/sites/new')({
 function AddSitePage() {
   const { site, step } = Route.useSearch()
   const navigate = useNavigate()
+  const owner = useIsOwner()
   // A site id in the URL means we are past the domain step.
   const current: AddSiteStep = site
     ? step === 'verify'
       ? 'verify'
       : 'install'
     : 'domain'
+
+  if (!owner) {
+    return (
+      <div className="flex flex-col items-start gap-4">
+        <h1 className="text-h1">Only owners can add sites.</h1>
+        <p className="m-0 max-w-[520px] text-muted-strong">
+          You are signed in as a read-only member. Ask an owner of the
+          organization to add the site.
+        </p>
+        <Link to="/sites" className={buttonClasses({ variant: 'secondary' })}>
+          Back to your sites
+        </Link>
+      </div>
+    )
+  }
 
   return (
     <>

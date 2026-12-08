@@ -43,6 +43,7 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
 export class MockRepository implements AnalyticsRepository {
   readonly id = 'mock'
+  readonly liveActions = false
   readonly store: MockStore
   private readonly now: () => Date
   private readonly latencyMs: number
@@ -261,5 +262,35 @@ export class MockRepository implements AnalyticsRepository {
       }
     }
     return { tenant: MOCK_TENANT, members: MOCK_MEMBERS }
+  }
+
+  // ---- changes: not available in the demo (the screens show a "Demo:" note) ----
+
+  private unavailable(): never {
+    throw new Error('Not available in the demo.')
+  }
+  inviteMember(): Promise<never> {
+    return Promise.resolve().then(() => this.unavailable())
+  }
+  resendInvite(): Promise<never> {
+    return Promise.resolve().then(() => this.unavailable())
+  }
+  changeRole(): Promise<never> {
+    return Promise.resolve().then(() => this.unavailable())
+  }
+  removeMember(): Promise<never> {
+    return Promise.resolve().then(() => this.unavailable())
+  }
+  regenerateSiteKey(): Promise<never> {
+    return Promise.resolve().then(() => this.unavailable())
+  }
+  deleteSite(): Promise<never> {
+    return Promise.resolve().then(() => this.unavailable())
+  }
+  eraseData(): Promise<never> {
+    return Promise.resolve().then(() => this.unavailable())
+  }
+  deleteOrganization(): Promise<never> {
+    return Promise.resolve().then(() => this.unavailable())
   }
 }

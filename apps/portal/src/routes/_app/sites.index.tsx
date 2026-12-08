@@ -8,6 +8,7 @@ import { buttonClasses } from '#/components/ui/button'
 import { Segmented } from '#/components/ui/segmented'
 import { EmptyState, ErrorState, Skeleton } from '#/components/ui/states'
 import { useSites } from '#/data/queries'
+import { OwnerOnly } from '#/components/ui/owner-only'
 
 const searchSchema = z.object({
   status: z.enum(['all', 'verified', 'pending']).optional().catch(undefined),
@@ -62,10 +63,12 @@ function SitesPage() {
                 ]}
               />
             ) : null}
-            <Link to="/sites/new" className={buttonClasses()}>
-              <Icon name="plus" size={18} />
-              Add site
-            </Link>
+            <OwnerOnly>
+              <Link to="/sites/new" className={buttonClasses()}>
+                <Icon name="plus" size={18} />
+                Add site
+              </Link>
+            </OwnerOnly>
           </>
         }
       />
@@ -89,10 +92,12 @@ function SitesPage() {
           title="Add your first site"
           body="One script tag, one DNS record. Your first visitor shows up within seconds."
         >
-          <Link to="/sites/new" className={buttonClasses()}>
-            <Icon name="plus" size={18} />
-            Add site
-          </Link>
+          <OwnerOnly>
+            <Link to="/sites/new" className={buttonClasses()}>
+              <Icon name="plus" size={18} />
+              Add site
+            </Link>
+          </OwnerOnly>
         </EmptyState>
       ) : (
         <div className="stagger grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-6">
@@ -104,18 +109,20 @@ function SitesPage() {
               No {status} sites.
             </p>
           ) : null}
-          <Link
-            to="/sites/new"
-            className="relative flex min-h-[260px] flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border-[1.5px] border-dashed border-input-border bg-[#fcfdfe] text-ink no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-hover"
-          >
-            <span className="flex size-11 items-center justify-center rounded-full bg-brown text-white">
-              <Icon name="plus" size={20} />
-            </span>
-            <span className="text-base font-semibold">Add another site</span>
-            <span className="text-[13px] text-muted-strong">
-              One script tag. One DNS record.
-            </span>
-          </Link>
+          <OwnerOnly>
+            <Link
+              to="/sites/new"
+              className="relative flex min-h-[260px] flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border-[1.5px] border-dashed border-input-border bg-[#fcfdfe] text-ink no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-hover"
+            >
+              <span className="flex size-11 items-center justify-center rounded-full bg-peach text-brown">
+                <Icon name="plus" size={20} />
+              </span>
+              <span className="text-base font-semibold">Add another site</span>
+              <span className="text-[13px] text-muted-strong">
+                One script tag. One DNS record.
+              </span>
+            </Link>
+          </OwnerOnly>
         </div>
       )}
     </>

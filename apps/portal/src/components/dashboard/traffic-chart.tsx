@@ -58,7 +58,7 @@ function TooltipCard({
 }
 
 /**
- * Page views over time. One orange line for verified traffic, a blue line for
+ * Page views over time. One orange line for verified traffic, a dark orange line for
  * suspect traffic when it is included. Keyboard: focus the chart, then use the
  * left and right arrow keys (Recharts accessibility layer). The same numbers
  * are also in a screen-reader table below.
@@ -98,7 +98,7 @@ export function TrafficChart({ data, trust }: TrafficChartProps) {
           >
             Traffic over time
           </h2>
-          <InfoTip text="Page views per day. The orange line is verified traffic. The blue line is suspect traffic, shown when Include suspect is on." />
+          <InfoTip text="Page views per day. The orange line is verified traffic. The dark orange line is suspect traffic, shown when Include suspect is on." />
         </div>
         <div className="flex flex-wrap gap-[18px] text-[13px] text-neutral-text">
           <span className="inline-flex items-center gap-2">

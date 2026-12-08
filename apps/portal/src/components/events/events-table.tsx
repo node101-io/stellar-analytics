@@ -125,9 +125,9 @@ export function EventsTable({
               </Td>
               <Td>
                 <div className="flex items-center gap-2.5">
-                  <div className="h-2 flex-1 overflow-hidden rounded-sm bg-sky">
+                  <div className="h-2 flex-1 overflow-hidden rounded-sm bg-gray-soft">
                     <div
-                      className="h-full origin-left animate-bar-grow rounded-sm bg-chart-2"
+                      className="h-full origin-left animate-bar-grow rounded-sm bg-chart"
                       style={{ width: `${e.sharePct}%` }}
                     />
                   </div>

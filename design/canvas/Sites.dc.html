@@ -10,7 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
 <style>
-body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#F2F2F2;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -28,7 +28,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
 .logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
-.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-primary{background:#F9A260;color:#2B1408}.btn-primary:hover{background:#F28E44;color:#2B1408}
 .btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
 .btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
 .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
@@ -37,7 +37,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .lift{transition:transform .18s ease,box-shadow .18s ease}
 .lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#E5E5E5;color:#17587D}
 .dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
 .iconbtn:hover{background:#F1ECE8;color:#2B1408}
@@ -57,9 +57,9 @@ a{color:#491B08}a:hover{color:#2B1408}
 .menu button:hover{background:#F5F1EE}
 .seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
 .seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
-.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#FFD2B0;color:#2B1408}
 .seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
-.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#F2F2F2;color:#491B08}
 .panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
 .topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
 .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
@@ -101,7 +101,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 <article class="card lift" style="display:flex;flex-direction:column;gap:22px;padding:24px;min-width:0">
 <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
 <div style="display:flex;gap:12px;align-items:center;min-width:0">
-<span aria-hidden="true" style="width:40px;height:40px;border-radius:12px;background:#EAF4F8;border:1px solid #BFD9E5;color:#1D6FA0;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none">{{ s.letter }}</span>
+<span aria-hidden="true" style="width:40px;height:40px;border-radius:12px;background:#FCE9DA;border:1px solid #F4DECD;color:#1D6FA0;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none">{{ s.letter }}</span>
 <div style="min-width:0"><h2 style="font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="{{ s.href }}" style="text-decoration:none">{{ s.domain }}</a></h2><div style="font-size:13px;color:#6B5A52">{{ s.name }}</div></div>
 </div>
 <span class="pill" style="background:{{ s.pillBg }};color:{{ s.pillFg }}"><span class="dotp" style="background:{{ s.dot }}"></span>{{ s.status }}</span>
@@ -111,13 +111,13 @@ a{color:#491B08}a:hover{color:#2B1408}
 <sc-if value="{{ s.hasData }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
 <span class="num" style="font-size:32px;font-weight:500;letter-spacing:-.6px;line-height:1.1;color:#2B1408">{{ s.visitors }}</span>
-<svg width="130" height="44" viewBox="0 0 130 44" aria-hidden="true" style="flex:none;overflow:visible"><path d="{{ s.area }}" fill="#2F9FD0" fill-opacity=".1"/><path d="{{ s.line }}" fill="none" stroke="#2F9FD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="{{ s.lx }}" cy="{{ s.ly }}" r="3.2" fill="#2F9FD0" stroke="#fff" stroke-width="1.5"/></svg>
+<svg width="130" height="44" viewBox="0 0 130 44" aria-hidden="true" style="flex:none;overflow:visible"><path d="{{ s.area }}" fill="#FF9404" fill-opacity=".14"/><path d="{{ s.line }}" fill="none" stroke="#FF9404" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="{{ s.lx }}" cy="{{ s.ly }}" r="3.2" fill="#FF9404" stroke="#fff" stroke-width="1.5"/></svg>
 </div>
 </sc-if>
 <sc-if value="{{ s.noData }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
 <span style="font-size:32px;font-weight:500;line-height:1.1;color:#7A6C65">0</span>
-<svg width="130" height="44" viewBox="0 0 130 44" aria-hidden="true" style="flex:none"><path d="M2 34H128" stroke="#BFD9E5" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg>
+<svg width="130" height="44" viewBox="0 0 130 44" aria-hidden="true" style="flex:none"><path d="M2 34H128" stroke="#F4DECD" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg>
 </div>
 <p style="font-size:13px;color:#6B5A52">No data yet. Add the TXT record to start counting.</p>
 </sc-if>
@@ -130,8 +130,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 </sc-for>
 
 <a class="lift" href="AddSite.dc.html" style="position:relative;overflow:hidden;min-height:260px;border:1.5px dashed #9A8A81;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#491B08;background:#FCFDFE">
-<svg viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true" fill="none" stroke="#C3DCE8" stroke-width="1.2"><circle cx="200" cy="130" r="42" stroke-opacity="0.90"/><circle cx="200" cy="130" r="84" stroke-opacity="0.83"/><circle cx="200" cy="130" r="126" stroke-opacity="0.76"/><circle cx="200" cy="130" r="168" stroke-opacity="0.69"/><circle cx="200" cy="130" r="210" stroke-opacity="0.62"/><circle cx="200" cy="130" r="252" stroke-opacity="0.55"/></svg>
-<span style="position:relative;width:44px;height:44px;border-radius:50%;background:#2B1408;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5v14M5 12h14"/></svg></span>
+<span style="position:relative;width:44px;height:44px;border-radius:50%;background:#FFD2B0;color:#2B1408;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5v14M5 12h14"/></svg></span>
 <span style="position:relative;font-size:16px;font-weight:600">Add another site</span>
 <span style="position:relative;font-size:13px;color:#6B5A52">One script tag. One DNS record.</span>
 </a>

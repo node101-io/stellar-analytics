@@ -10,7 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
 <style>
-body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#D7EAF1;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#491B08;background:#F2F2F2;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -28,7 +28,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .logo{display:inline-flex;align-items:baseline;text-decoration:none;color:#2B1408;font-size:15px;font-weight:600;letter-spacing:.16em}
 .logo:hover{color:#2B1408}.logo .l101{font-weight:700}.logo .ldot{margin:0 3px;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
-.btn-primary{background:#2B1408;color:#fff}.btn-primary:hover{background:#43210f;color:#fff}
+.btn-primary{background:#F9A260;color:#2B1408}.btn-primary:hover{background:#F28E44;color:#2B1408}
 .btn-secondary{background:#fff;color:#491B08;border-color:#D9CEC7}.btn-secondary:hover{border-color:#B8A9A0;background:#FDFBFA;color:#491B08}
 .btn-danger{background:#fff;color:#A3320B;border-color:#E6B7A3}.btn-danger:hover{background:#FFF3EE;color:#A3320B}
 .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:10px}
@@ -37,7 +37,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .lift{transition:transform .18s ease,box-shadow .18s ease}
 .lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,20,8,.08)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#D7EAF1;color:#17587D}
+.pill-ok{background:#E3F2EE;color:#0F5C4A}.pill-warn{background:#FFEBD0;color:#8A4B00}.pill-neutral{background:#F0EBE7;color:#5F5347}.pill-dark{background:#2B1408;color:#fff}.pill-sky{background:#E5E5E5;color:#17587D}
 .dotp{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6B5A52;cursor:pointer;padding:0;transition:background .15s}
 .iconbtn:hover{background:#F1ECE8;color:#2B1408}
@@ -57,9 +57,9 @@ a{color:#491B08}a:hover{color:#2B1408}
 .menu button:hover{background:#F5F1EE}
 .seg{display:inline-flex;padding:3px;gap:2px;background:#fff;border:1px solid #D9CEC7;border-radius:12px}
 .seg button,.seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
-.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#2B1408;color:#fff}
+.seg button[aria-pressed="true"],.seg a[aria-current="true"]{background:#FFD2B0;color:#2B1408}
 .seg button:not([aria-pressed="true"]):hover{background:#F5F1EE}
-.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#D7EAF1;color:#491B08}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:#F2F2F2;color:#491B08}
 .panel{flex:999 1 560px;min-width:0;margin:24px 24px 24px 0;padding:28px 40px 36px;background:#FAFAFA;border-radius:24px;min-height:calc(100vh - 48px);animation:fadeUp .4s ease both}
 .topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:22px}
 .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5A52;margin-bottom:10px}
@@ -68,7 +68,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 .tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B5A52;padding:10px 12px;border-bottom:1px solid #ECE5E0;white-space:nowrap}
 .tbl td{padding:14px 12px;border-bottom:1px solid #F1ECE8;vertical-align:middle}
 .tbl tbody tr:hover td{background:#FBF9F7}
-.code{background:#2B1408;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code{background:#1F1D1C;color:#F4E9E2;border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
 .code .t{color:#FFB86B}.code .a{color:#9FD6EE}.code .s{color:#FFD9A8}.code .c{color:#B9A79C}
 .pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF9404;flex:none}
 .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF9404;opacity:0;animation:pulse 1.8s ease-out infinite}
@@ -135,8 +135,8 @@ a{color:#491B08}a:hover{color:#2B1408}
 <td class="mono" style="font-size:13px;padding-left:0">{{ e.name }}</td>
 <td class="num" style="text-align:right;font-weight:500">{{ e.count }}</td>
 <td class="num" style="text-align:right">{{ e.unique }}</td>
-<td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:8px;border-radius:4px;background:#D7EAF1;overflow:hidden"><div style="height:100%;border-radius:4px;background:#2F9FD0;width:{{ e.bar }}%"></div></div><span class="num" style="width:32px;text-align:right;font-size:13px;color:#5F5347">{{ e.share }}</span></div></td>
-<td><svg width="104" height="30" viewBox="0 0 104 30" aria-hidden="true" style="display:block;overflow:visible"><path d="{{ e.line }}" fill="none" stroke="#2F9FD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+<td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:8px;border-radius:4px;background:#E5E5E5;overflow:hidden"><div style="height:100%;border-radius:4px;background:#FF9404;width:{{ e.bar }}%"></div></div><span class="num" style="width:32px;text-align:right;font-size:13px;color:#5F5347">{{ e.share }}</span></div></td>
+<td><svg width="104" height="30" viewBox="0 0 104 30" aria-hidden="true" style="display:block;overflow:visible"><path d="{{ e.line }}" fill="none" stroke="#FF9404" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
 <td style="text-align:right;color:#6B5A52;font-size:13px;white-space:nowrap">{{ e.last }}</td>
 </tr>
 </sc-for>
@@ -153,7 +153,7 @@ a{color:#491B08}a:hover{color:#2B1408}
 <span class="a">window.n101</span>.<span class="t">track</span>(<span class="s">'swap_completed'</span>)</div>
 <p style="font-size:13px;color:#6B5A52">Use short snake_case names. Names only, no values.</p>
 </div>
-<div style="display:flex;gap:12px;padding:18px 20px;border-radius:16px;background:#EAF4F8;border:1px solid #BFD9E5"><span style="color:#1D6FA0;padding-top:1px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><div style="font-size:14px;font-weight:600">Keep wallets out of names</div><p style="font-size:13px;color:#5F5347;margin-top:2px">Names that look like Stellar addresses are rejected, so a wallet can never end up in your data.</p></div></div>
+<div style="display:flex;gap:12px;padding:18px 20px;border-radius:16px;background:#FCE9DA;border:1px solid #F4DECD"><span style="color:#1D6FA0;padding-top:1px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><div style="font-size:14px;font-weight:600">Keep wallets out of names</div><p style="font-size:13px;color:#5F5347;margin-top:2px">Names that look like Stellar addresses are rejected, so a wallet can never end up in your data.</p></div></div>
 </aside>
 </div>
 
