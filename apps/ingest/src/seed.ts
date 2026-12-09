@@ -5,6 +5,7 @@ import { loadSecretKey } from './dev-secret.ts'
 import { collect } from './ingest.ts'
 import { randomAlnum } from './ids.ts'
 import { RateLimiter } from './rate-limit.ts'
+import { pbkdf2Hasher } from './pbkdf2-hasher.ts'
 import { scryptHasher } from './scrypt-hasher.ts'
 import { encryptSecret } from './secrets.ts'
 import { newTotpSecret, otpauthUri } from './totp.ts'
@@ -145,6 +146,9 @@ if (process.env.NODE_ENV === 'production') {
 
 // A demo account that can sign in. Its two-factor key is fixed and printed, so
 // you can add it to an authenticator app once and keep using it.
+// SEED_HASHER=pbkdf2 when the data goes to D1 (export-sql.ts): Workers cannot check scrypt.
+const hasher =
+  process.env.SEED_HASHER === 'pbkdf2' ? pbkdf2Hasher() : scryptHasher()
 const DEMO_EMAIL = process.env.SEED_EMAIL ?? 'owner@example.org'
 const DEMO_PASSWORD =
   process.env.SEED_PASSWORD ?? 'correct horse battery staple'
@@ -167,7 +171,7 @@ if (!(await storage.userByEmail(DEMO_EMAIL))) {
     tenantId: 't_local',
     name: 'Local owner',
     email: DEMO_EMAIL,
-    passwordHash: await scryptHasher().hash(DEMO_PASSWORD),
+    passwordHash: await hasher.hash(DEMO_PASSWORD),
     role: 'owner',
     totpSecretEnc: await encryptSecret(secretKey, DEMO_TOTP_SECRET),
     createdAt: Date.now(),
@@ -184,7 +188,7 @@ if (!(await storage.userByEmail(READONLY_EMAIL))) {
     tenantId: 't_local',
     name: 'Demo visitor',
     email: READONLY_EMAIL,
-    passwordHash: await scryptHasher().hash(randomAlnum(48)),
+    passwordHash: await hasher.hash(randomAlnum(48)),
     role: 'member',
     totpSecretEnc: await encryptSecret(secretKey, newTotpSecret()),
     createdAt: Date.now(),

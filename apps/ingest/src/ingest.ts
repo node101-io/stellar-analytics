@@ -1,7 +1,7 @@
 import { containsStrkey, normalizeUrl } from '@n101/path-rules'
 import { CountryCode, IngestEvent } from '@n101/schemas'
 import type { TrustClass } from '@n101/schemas'
-import type { RateLimiter } from './rate-limit.ts'
+import type { Limiter } from './rate-limit.ts'
 import type { SaltService } from './salts.ts'
 import type { Storage, StoredEvent } from './storage.ts'
 import { looksAutomated, parseUserAgent } from './ua.ts'
@@ -38,7 +38,7 @@ export type CollectResult =
 export interface IngestDeps {
   storage: Storage
   salts: SaltService
-  rateLimiter: RateLimiter
+  rateLimiter: Limiter
   /** Count of refused requests (origin mismatch, hard rate limit). Counters only. */
   onRejected?: (reason: 'origin' | 'rate') => void
 }
@@ -126,7 +126,7 @@ export async function collect(
     site.id,
   )
 
-  const rate = deps.rateLimiter.hit(key, input.nowMs)
+  const rate = await deps.rateLimiter.hit(key, input.nowMs)
   if (rate === 'reject') {
     deps.onRejected?.('rate')
     return { ok: false, status: 429, error: 'Too many events.' }

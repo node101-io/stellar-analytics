@@ -72,19 +72,9 @@ describe('no IP, no raw user agent at rest', () => {
   })
 
   it('has no column that could hold one', () => {
-    const columns = new Set<string>()
-    const probe = h.storage as unknown as {
-      db: { prepare: (s: string) => { all: () => { name: string }[] } }
-    }
-    for (const table of [
-      'tenants',
-      'members',
-      'sites',
-      'events',
-      'daily_salts',
-    ])
-      for (const c of probe.db.prepare(`PRAGMA table_info(${table})`).all())
-        columns.add(c.name)
+    // Every table, whichever storage runs the suite (TEST_STORAGE=d1 too).
+    const columns = new Set(Object.values(h.storage.columns()).flat())
+    expect(columns.has('visitor_key')).toBe(true)
     for (const bad of [
       'ip',
       'ip_address',

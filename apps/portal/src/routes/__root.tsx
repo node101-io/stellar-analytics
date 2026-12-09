@@ -20,6 +20,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { title: APP_NAME_PLAIN },
         { name: 'description', content: APP_TAGLINE },
+        // Not for search engines (the server also sends X-Robots-Tag).
+        { name: 'robots', content: 'noindex, nofollow, noarchive' },
       ],
       links: [{ rel: 'stylesheet', href: appCss }],
     }),

@@ -1,0 +1,55 @@
+{
+  // The ingest service on Cloudflare Workers: collect (/e), the portal API (/api/*),
+  // the tracker file (/v/*) and the demo page (/demo). Node entry: src/server.ts.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stellar-analytics-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "stellar-analytics-api.node101.io", "custom_domain": true },
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Observability stays off: invocation logs would record request metadata
+  // (addresses, user agents) that the privacy rules say we never keep.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stellar-analytics",
+      "database_id": "34468938-af53-48c3-bd8a-b54b8ec55bde",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // The tracker build, read through the ASSETS binding (src/asset-tracker-assets.ts).
+  // Build it first: pnpm --filter @n101/tracker build
+  "assets": {
+    "directory": "../../packages/tracker/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+  },
+  // Hard limits that hold across isolates (the in-memory ones are per isolate).
+  // Same numbers as DEFAULT_RATE_LIMIT; the binding only has 10 s and 60 s periods.
+  "ratelimits": [
+    {
+      "name": "COLLECT_LIMIT",
+      "namespace_id": "910101",
+      "simple": { "limit": 300, "period": 60 },
+    },
+    {
+      "name": "AUTH_LIMIT",
+      "namespace_id": "910102",
+      "simple": { "limit": 10, "period": 60 },
+    },
+  ],
+  "vars": {
+    "PORTAL_ORIGINS": "https://stellar-analytics.node101.io",
+    "PORTAL_URL": "https://stellar-analytics.node101.io",
+    // Cloudflare sets CF-Connecting-IP and CF-IPCountry; a client cannot forge them here.
+    "TRUST_PROXY": "true",
+    // Hosted demo: the /demo page and the "Try the demo" button.
+    "ENABLE_DEMO": "true",
+    "DEMO_LOGIN": "true",
+    "DEMO_EMAIL": "demo@example.org",
+  },
+  // Secret (wrangler secret put AUTH_SECRET_KEY): 64 hex characters, openssl rand -hex 32.
+}

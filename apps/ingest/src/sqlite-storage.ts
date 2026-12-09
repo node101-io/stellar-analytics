@@ -182,6 +182,23 @@ export class SqliteStorage implements Storage {
     )
   }
 
+  /** Test helper: the column names of every table. */
+  columns(): Record<string, string[]> {
+    const tables = this.db
+      .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+      .all() as { name: string }[]
+    return Object.fromEntries(
+      tables.map(({ name }) => [
+        name,
+        (
+          this.db.prepare(`PRAGMA table_info(${name})`).all() as {
+            name: string
+          }[]
+        ).map((c) => c.name),
+      ]),
+    )
+  }
+
   // ---- tenants ----
 
   async hasUsers(): Promise<boolean> {

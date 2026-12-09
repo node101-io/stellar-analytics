@@ -128,7 +128,7 @@ export function createAuth(deps: AppDeps) {
   /** Count an attempt against a hashed key; true when it is over the limit. */
   async function throttled(kind: string, value: string): Promise<boolean> {
     const key = await sha256Hex(`${kind}:${value}`)
-    return deps.authLimiter.hit(key, deps.clock()) === 'reject'
+    return (await deps.authLimiter.hit(key, deps.clock())) === 'reject'
   }
 
   function addressOf(c: Context<Env>): string {

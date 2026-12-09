@@ -5,8 +5,9 @@ import type { RateLimitOptions } from './rate-limit.ts'
 import { SaltService } from './salts.ts'
 import { scryptHasher } from './scrypt-hasher.ts'
 import { encryptSecret } from './secrets.ts'
+import { D1TestStorage } from './d1-test-storage.ts'
 import { SqliteStorage } from './sqlite-storage.ts'
-import type { SiteRecord, UserRecord } from './storage.ts'
+import type { SiteRecord, Storage, UserRecord } from './storage.ts'
 import { stepOf, totpCode } from './totp.ts'
 import { devVerifier } from './verifier.ts'
 import { sha256Hex } from './visitor-key.ts'
@@ -33,9 +34,21 @@ export type Actor = 'a' | 'a-member' | 'b' | null
 /** Fast to hash, same code path as production. */
 export const testHasher = scryptHasher({ N: 1 << 10, r: 8, p: 1 })
 
+/** Storage under test, with a way to read every stored row. */
+export type TestStorage = Storage & {
+  dump: () => Record<string, Record<string, string | number | null>[]>
+  columns: () => Record<string, string[]>
+}
+
+/** `TEST_STORAGE=d1` runs the suite on D1Storage (d1-test-storage.ts) instead of SQLite. */
+export const newTestStorage = (): TestStorage =>
+  process.env.TEST_STORAGE === 'd1'
+    ? new D1TestStorage()
+    : new SqliteStorage(':memory:')
+
 export interface Harness {
   app: ReturnType<typeof createApp>
-  storage: SqliteStorage
+  storage: TestStorage
   salts: SaltService
   deps: AppDeps
   /** Move the injected clock. */
@@ -77,7 +90,7 @@ export async function harness(
     demoEmail?: string | null
   } = {},
 ): Promise<Harness> {
-  const storage = new SqliteStorage(':memory:')
+  const storage = newTestStorage()
   const clock = { now: T0 }
   const sites: Record<string, SiteRecord> = {}
   const tokens = { a: 'sess-a', 'a-member': 'sess-a-member', b: 'sess-b' }
