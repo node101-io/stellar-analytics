@@ -7,6 +7,9 @@
     "dev:api": "DEMO_LOGIN=true node --env-file-if-exists=.env --watch src/server.ts",
     "start": "node --env-file-if-exists=.env src/server.ts",
     "seed": "node --env-file-if-exists=.env src/seed.ts",
+    "dev:worker": "pnpm --filter @n101/tracker build && wrangler d1 migrations apply DB --local && wrangler dev --var ENVIRONMENT:development",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "deploy": "pnpm --filter @n101/tracker build && wrangler d1 migrations apply DB --remote && wrangler deploy",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write . && eslint --fix .",
@@ -30,6 +33,7 @@
     "jsdom": "^31.0.1",
     "prettier": "^3.8.1",
     "typescript": "^6.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.70.0"
   }
 }

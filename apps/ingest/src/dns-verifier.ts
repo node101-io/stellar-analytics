@@ -1,12 +1,9 @@
 import { verifyRecord } from '@n101/schemas'
-import { Resolver } from 'node:dns/promises'
 import type { SiteRecord } from './storage.ts'
 import type { DomainVerifier } from './verifier.ts'
 
 /** Returns the TXT records of a name, each as the list of chunks DNS split it into. */
 export type ResolveTxt = (name: string) => Promise<string[][]>
-
-const defaultResolver = new Resolver({ timeout: 4000, tries: 2 })
 
 /**
  * Real ownership check: the tenant publishes
@@ -15,10 +12,11 @@ const defaultResolver = new Resolver({ timeout: 4000, tries: 2 })
  *
  * and the site counts as verified once that exact value is visible in DNS.
  * "Not found", "no data" and timeouts all mean "not verified yet".
+ *
+ * The resolver is passed in: node:dns in server.ts, DNS-over-HTTPS on Workers
+ * (doh-resolver.ts). This file has no runtime-specific import.
  */
-export function dnsVerifier(
-  resolveTxt: ResolveTxt = (name) => defaultResolver.resolveTxt(name),
-): DomainVerifier {
+export function dnsVerifier(resolveTxt: ResolveTxt): DomainVerifier {
   return {
     mode: 'dns (checks the _node101-verify TXT record)',
     async check(site: SiteRecord) {

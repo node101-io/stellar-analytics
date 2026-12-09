@@ -1,4 +1,4 @@
-import type { RateLimiter } from './rate-limit.ts'
+import type { Limiter } from './rate-limit.ts'
 import type { PasswordHasher } from './password.ts'
 import type { SaltService } from './salts.ts'
 import type { Storage, TenantRecord, UserRecord } from './storage.ts'
@@ -9,9 +9,9 @@ export interface AppDeps {
   storage: Storage
   salts: SaltService
   /** Collect endpoint: per visitor key. */
-  rateLimiter: RateLimiter
+  rateLimiter: Limiter
   /** Sign-in and sign-up attempts, keyed by a hash of the email or address. */
-  authLimiter: RateLimiter
+  authLimiter: Limiter
   hasher: PasswordHasher
   /** 32 bytes as hex. Encrypts TOTP secrets at rest. */
   secretKey: string

@@ -1,4 +1,5 @@
 import { serve } from '@hono/node-server'
+import { Resolver } from 'node:dns/promises'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,12 +40,14 @@ if (verifyMode !== 'dns' && verifyMode !== 'dev')
   throw new Error('VERIFY_MODE must be "dns" or "dev".')
 if (verifyMode === 'dev' && production)
   throw new Error('VERIFY_MODE=dev is not allowed in production.')
+const resolver = new Resolver({ timeout: 4000, tries: 2 })
+const realDns = () => dnsVerifier((name) => resolver.resolveTxt(name))
 const verifier =
   verifyMode === 'dev'
     ? devVerifier
     : production || env.VERIFY_ALLOW_LOCALHOST === 'false'
-      ? dnsVerifier()
-      : allowLocalhost(dnsVerifier())
+      ? realDns()
+      : allowLocalhost(realDns())
 
 const portalOrigins = (env.PORTAL_ORIGINS ?? 'http://localhost:3000')
   .split(',')

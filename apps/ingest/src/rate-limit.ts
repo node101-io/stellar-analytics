@@ -14,13 +14,18 @@ export interface RateLimitOptions {
 
 export type RateVerdict = 'ok' | 'suspect' | 'reject'
 
+/** What the app needs from a limiter. RateLimiter is the in-memory one; Workers add an edge limit (worker.ts). */
+export interface Limiter {
+  hit: (key: string, nowMs: number) => RateVerdict | Promise<RateVerdict>
+}
+
 export const DEFAULT_RATE_LIMIT: RateLimitOptions = {
   windowMs: 60_000,
   suspectAfter: 30,
   rejectAfter: 300,
 }
 
-export class RateLimiter {
+export class RateLimiter implements Limiter {
   private readonly windows = new Map<string, { start: number; count: number }>()
   private readonly opts: RateLimitOptions
 

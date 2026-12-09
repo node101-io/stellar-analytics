@@ -51,6 +51,22 @@ The Hono app (`app.ts`, `auth-routes.ts`, `team-routes.ts`, `site-routes.ts`, `i
 
 Also: the collect rate limiter (`rate-limit.ts`, per visitor key) and the sign-in throttle are **in memory per Worker isolate**, so limits are per isolate, not global. Use a Durable Object, KV or Cloudflare's rate limiting binding. The daily salt cache is per isolate too but is safe (D1 is the source of truth; `getOrCreateSalt` is `INSERT OR IGNORE` then `SELECT`). Statistics are computed in TypeScript from `eventsInRange` (ranges capped at 400 days); fine for the MVP, move to SQL aggregation if sites get big. Behind Cloudflare set `TRUST_PROXY=true`: the visitor's address comes from `CF-Connecting-IP` and the country from `CF-IPCountry` (empty locally, filled for real there).
 
+## Deployed on Cloudflare Workers (December 2026)
+
+The port above is done and live on the node101 account. Neither host is indexed by search engines (`X-Robots-Tag: noindex` on every response, plus a robots meta tag in the portal).
+
+| What | Where |
+|---|---|
+| Portal (Worker `stellar-analytics`) | https://stellar-analytics.node101.io |
+| Ingest (Worker `stellar-analytics-api`) | https://stellar-analytics-api.node101.io (collect, API, `/v/1.0.0/sc.js`, `/demo`) |
+| Database | D1 `stellar-analytics`, schema in `apps/ingest/migrations` |
+
+- Worker entry `apps/ingest/src/worker.ts`; `D1Storage`, `pbkdf2Hasher`, `dohResolveTxt`, `bindingTrackerAssets` replace the Node-only edges. Rate limits: in-memory per isolate for "suspect", plus the Workers rate limiting binding for hard 429s.
+- `TEST_STORAGE=d1 pnpm --filter @n101/ingest test` runs the whole ingest suite on `D1Storage` (over an in-memory SQLite that behaves like D1, built from the migrations).
+- Deploy: `pnpm --filter @n101/ingest deploy` (tracker build, D1 migrations, Worker) and `pnpm --filter @n101/portal deploy:prod` (bakes in the production `VITE_*` values). The secret `AUTH_SECRET_KEY` is set on the ingest Worker.
+- Demo data was seeded with `SEED_HASHER=pbkdf2 DEMO_DOMAIN=stellar-analytics-api.node101.io` and loaded with `src/export-sql.ts` + `wrangler d1 execute --remote` (recipe at the top of that file).
+- Local Workers run: `pnpm --filter @n101/ingest dev:worker`. Note `wrangler dev` rewrites the Host and Origin to the custom domain, so a locally seeded demo site needs that domain.
+
 ## Environment variables
 
 Ingest: `AUTH_SECRET_KEY` (required in production), `PORTAL_ORIGINS` (CORS, comma separated), `PORTAL_URL` (invite links), `TRUST_PROXY`, `VERIFY_MODE` (`dns` default, `dev` accepts every domain and is refused in production), `VERIFY_ALLOW_LOCALHOST`, `DEMO_LOGIN`, `DEMO_EMAIL`, `ENABLE_DEMO`, `DEMO_DOMAIN` (seed). The session cookie is `__Host-` and `Secure` whenever `NODE_ENV=production`. Full list with comments: `apps/ingest/.env.example`.

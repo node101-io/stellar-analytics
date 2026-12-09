@@ -3,5 +3,12 @@
   "name": "stellar-analytics",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry",
+  // TanStack Start's handler plus a noindex header (src/server.ts).
+  "main": "src/server.ts",
+  // Same site as the ingest (stellar-analytics-api.node101.io), so its session cookie is sent.
+  "routes": [
+    { "pattern": "stellar-analytics.node101.io", "custom_domain": true },
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
 }

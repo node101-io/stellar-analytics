@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "deploy": "pnpm run build && wrangler deploy"
+    "deploy": "pnpm run build && wrangler deploy",
+    "deploy:prod": "pnpm --filter @n101/tracker build && VITE_DATA_SOURCE=api VITE_API_URL=https://stellar-analytics-api.node101.io VITE_TRACKER_ORIGIN=https://stellar-analytics-api.node101.io VITE_DEMO_LOGIN=true pnpm run deploy"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
