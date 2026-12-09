@@ -63,7 +63,10 @@ The port above is done and live on the node101 account. Neither host is indexed 
 
 - Worker entry `apps/ingest/src/worker.ts`; `D1Storage`, `pbkdf2Hasher`, `dohResolveTxt`, `bindingTrackerAssets` replace the Node-only edges. Rate limits: in-memory per isolate for "suspect", plus the Workers rate limiting binding for hard 429s.
 - `TEST_STORAGE=d1 pnpm --filter @n101/ingest test` runs the whole ingest suite on `D1Storage` (over an in-memory SQLite that behaves like D1, built from the migrations).
-- Deploy: `pnpm --filter @n101/ingest deploy` (tracker build, D1 migrations, Worker) and `pnpm --filter @n101/portal deploy:prod` (bakes in the production `VITE_*` values). The secret `AUTH_SECRET_KEY` is set on the ingest Worker.
+- Deploy is automatic: every push to `main` deploys both Workers through Cloudflare Workers Builds (Worker → Settings → Builds), one trigger per Worker:
+  - Portal (root `apps/portal`): build `pnpm --filter @n101/tracker build && pnpm run build`, deploy `pnpm exec wrangler deploy`. The production `VITE_*` values are build variables on the trigger (`VITE_DATA_SOURCE=api`, `VITE_API_URL` and `VITE_TRACKER_ORIGIN` = `https://stellar-analytics-api.node101.io`, `VITE_DEMO_LOGIN=true`). Without them the build silently falls back to mock data and hides the demo button, so change them there, not only in a local `.env`.
+  - Ingest (root `apps/ingest`): build `pnpm --filter @n101/tracker build`, deploy `pnpm exec wrangler d1 migrations apply DB --remote && pnpm exec wrangler deploy`. A new migration in `apps/ingest/migrations` runs before the new code goes live, so keep migrations backward compatible with the running version.
+- Manual deploy, when needed: `pnpm --filter @n101/ingest deploy` and `pnpm --filter @n101/portal deploy:prod` (same steps and values). The secret `AUTH_SECRET_KEY` is set on the ingest Worker and survives deploys.
 - Demo data was seeded with `SEED_HASHER=pbkdf2 DEMO_DOMAIN=stellar-analytics-api.node101.io` and loaded with `src/export-sql.ts` + `wrangler d1 execute --remote` (recipe at the top of that file).
 - Local Workers run: `pnpm --filter @n101/ingest dev:worker`. Note `wrangler dev` rewrites the Host and Origin to the custom domain, so a locally seeded demo site needs that domain.
 
